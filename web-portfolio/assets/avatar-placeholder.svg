@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#F4FAF7"/>
+  <rect x="28" y="28" width="584" height="424" rx="20" stroke="#0D0E10" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M52 78V52H78M562 52H588V78M588 402V428H562M78 428H52V402" stroke="#0D0E10" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="96" cy="82" r="7" fill="#FF3B5C"/>
+  <text x="114" y="87" fill="#0D0E10" font-family="monospace" font-weight="700" font-size="14">REC · TM STUDIO</text>
+  <circle cx="515" cy="135" r="95" fill="#38C69A" fill-opacity="0.22"/>
+  <circle cx="135" cy="360" r="82" fill="#FF3B5C" fill-opacity="0.14"/>
+  <g transform="translate(215, 78)">
+    <circle cx="105" cy="86" r="56" fill="#0D0E10"/>
+    <path d="M12 276C12 206 54 164 105 164C156 164 198 206 198 276V304H12V276Z" fill="#0D0E10"/>
+    <circle cx="105" cy="86" r="44" fill="#38C69A" fill-opacity="0.18"/>
+  </g>
+  <rect x="86" y="382" width="468" height="46" rx="14" fill="#0D0E10"/>
+  <rect x="102" y="395" width="38" height="20" rx="6" fill="#38C69A"/>
+  <text x="121" y="409" text-anchor="middle" fill="#0D0E10" font-family="monospace" font-weight="700" font-size="11">V1</text>
+  <text x="156" y="410" fill="#FFFFFF" font-family="monospace" font-weight="600" font-size="13" letter-spacing="1">TƯỜNG MEDIA · TUONGMEDIA.VN</text>
+</svg>

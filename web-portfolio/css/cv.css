@@ -1,0 +1,649 @@
+/* ==========================================================================
+   Printable A4 CV Stylesheet + Live Inline Editor
+   ========================================================================== */
+
+:root {
+  --cv-backdrop: #f2f9f6;
+  --cv-paper: #ffffff;
+  --cv-ink: #0d0e10;
+  --cv-muted: #4c5258;
+  --cv-faint: #7b838b;
+  --cv-border: rgba(13, 14, 16, 0.14);
+  --cv-accent: #ff3b5c;
+  --cv-mint: #38c69a;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cv-backdrop);
+  color: var(--cv-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Top Toolbar
+   ========================================================================== */
+
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-toolbar-inner {
+  width: min(100% - 28px, 210mm);
+  margin-inline: auto;
+  min-height: 60px;
+  padding-block: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.cv-back-link {
+  text-decoration: none;
+  color: var(--cv-ink);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.cv-back-link:hover {
+  color: var(--cv-accent);
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-save-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #0f8a63;
+  font-weight: 500;
+}
+
+.cv-tool-btn,
+.cv-print-btn {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.cv-edit-btn {
+  border: 1.5px solid var(--cv-mint);
+  background: rgba(56, 198, 154, 0.14);
+  color: var(--cv-ink);
+}
+
+.cv-edit-btn:hover {
+  background: var(--cv-mint);
+}
+
+.cv-edit-btn.is-active {
+  background: var(--cv-mint);
+  border-color: var(--cv-ink);
+  color: var(--cv-ink);
+}
+
+.cv-secondary-btn {
+  border: 1px solid var(--cv-border);
+  background: #ffffff;
+  color: var(--cv-ink);
+}
+
+.cv-secondary-btn:hover {
+  border-color: var(--cv-ink);
+}
+
+.cv-danger-btn {
+  border: 1px solid rgba(255, 59, 92, 0.35);
+  background: rgba(255, 59, 92, 0.08);
+  color: #c91839;
+}
+
+.cv-danger-btn:hover {
+  background: var(--cv-accent);
+  color: #ffffff;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--cv-border);
+  background: #ffffff;
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cv-muted);
+  cursor: pointer;
+}
+
+.lang-btn.is-active {
+  background: var(--cv-ink);
+  color: #ffffff;
+}
+
+.cv-print-btn {
+  border: 0;
+  padding: 8px 16px;
+  background: var(--cv-ink);
+  color: #ffffff;
+}
+
+.cv-print-btn:hover {
+  background: var(--cv-accent);
+}
+
+/* Edit Mode Banner */
+.cv-edit-banner {
+  width: min(100% - 28px, 210mm);
+  margin: 16px auto 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cv-mint);
+  background: rgba(56, 198, 154, 0.14);
+  font-size: 13px;
+  color: var(--cv-ink);
+}
+
+.cv-edit-banner p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Printable A4 Sheet
+   ========================================================================== */
+
+.cv-page-wrap {
+  padding: 24px 16px 52px;
+}
+
+.cv-sheet {
+  width: min(100%, 210mm);
+  min-height: 297mm;
+  margin-inline: auto;
+  background: var(--cv-paper);
+  padding: 16mm 16mm 14mm;
+  border: 1px solid var(--cv-border);
+  box-shadow: 0 18px 46px rgba(13, 14, 16, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--cv-ink);
+}
+
+.cv-identity {
+  flex: 1 1 280px;
+}
+
+.cv-name {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.cv-role {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--cv-accent);
+  font-weight: 500;
+}
+
+.cv-contact-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.cv-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cv-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cv-contact-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.cv-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent);
+}
+
+.cv-summary {
+  margin: 0;
+  color: var(--cv-muted);
+  font-size: 13.5px;
+}
+
+.cv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-item {
+  position: relative;
+  break-inside: avoid;
+}
+
+.cv-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cv-item-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+
+.cv-item-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cv-item-org {
+  font-weight: 500;
+  color: var(--cv-muted);
+}
+
+.cv-item-period {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cv-faint);
+}
+
+.cv-item-desc {
+  margin: 3px 0 5px;
+  font-size: 13px;
+  color: var(--cv-muted);
+}
+
+.cv-bullets {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.8px;
+  color: var(--cv-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-bullet-row {
+  position: relative;
+}
+
+.cv-two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+.cv-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cv-skill-group {
+  position: relative;
+}
+
+.cv-skill-group strong {
+  display: block;
+  font-size: 12.8px;
+  margin-bottom: 2px;
+}
+
+.cv-skill-group span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--cv-muted);
+}
+
+.cv-sheet-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--cv-border);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--cv-faint);
+}
+
+/* ==========================================================================
+   Inline Edit Mode Controls & Highlights
+   ========================================================================== */
+
+.cv-inline-add,
+.cv-inline-del,
+.cv-inline-add-bullet {
+  display: none;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+body.is-editing .cv-inline-add,
+body.is-editing .cv-inline-add-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px dashed var(--cv-mint);
+  background: rgba(56, 198, 154, 0.12);
+  color: var(--cv-ink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+body.is-editing .cv-inline-add:hover,
+body.is-editing .cv-inline-add-bullet:hover {
+  background: var(--cv-mint);
+}
+
+body.is-editing .cv-inline-add-bullet {
+  margin-top: 5px;
+}
+
+body.is-editing .cv-inline-del {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 59, 92, 0.35);
+  background: rgba(255, 59, 92, 0.08);
+  color: #c91839;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+body.is-editing .cv-inline-del:hover {
+  background: var(--cv-accent);
+  color: #ffffff;
+}
+
+body.is-editing .cv-item,
+body.is-editing .cv-skill-group {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(13, 14, 16, 0.16);
+  background: rgba(242, 249, 246, 0.45);
+}
+
+body.is-editing .cv-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cv-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.is-editing [contenteditable="true"] {
+  outline: none;
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+body.is-editing [contenteditable="true"]:hover {
+  background: rgba(56, 198, 154, 0.14);
+}
+
+body.is-editing [contenteditable="true"]:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--cv-mint);
+}
+
+body.is-editing .cv-bullet-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.is-editing .cv-bullet-text {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Owner-Only Unlock Modal
+   ========================================================================== */
+
+.cv-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(13, 14, 16, 0.56);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.cv-auth-backdrop[hidden] {
+  display: none;
+}
+
+.cv-auth-dialog {
+  width: min(100%, 400px);
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid var(--cv-border);
+  box-shadow: 0 24px 60px rgba(13, 14, 16, 0.24);
+  padding: 22px 24px;
+}
+
+.cv-auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cv-auth-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cv-auth-close {
+  border: 1px solid var(--cv-border);
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cv-auth-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--cv-muted);
+}
+
+.cv-auth-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--cv-border);
+  font: inherit;
+  font-size: 14px;
+}
+
+.cv-auth-input:focus {
+  outline: none;
+  border-color: var(--cv-mint);
+  box-shadow: 0 0 0 3px rgba(56, 198, 154, 0.2);
+}
+
+.cv-auth-error {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #c91839;
+  font-weight: 500;
+}
+
+.cv-auth-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .cv-sheet {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .cv-contact-wrap {
+    align-items: flex-start;
+  }
+
+  .cv-contact-list {
+    text-align: left;
+  }
+
+  .cv-contact-item {
+    justify-content: flex-start;
+  }
+
+  .cv-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .cv-toolbar,
+  .cv-edit-banner,
+  .cv-auth-backdrop,
+  .cv-inline-add,
+  .cv-inline-del,
+  .cv-inline-add-bullet {
+    display: none !important;
+  }
+
+  .cv-page-wrap {
+    padding: 0;
+  }
+
+  .cv-sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  body.is-editing .cv-item,
+  body.is-editing .cv-skill-group {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  body.is-editing [contenteditable="true"] {
+    padding: 0;
+    margin: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

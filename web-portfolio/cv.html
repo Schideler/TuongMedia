@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Nguyễn Như Tường | tuongmedia.vn</title>
+  <link rel="canonical" href="https://tuongmedia.vn/cv.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/cv.css" />
+</head>
+<body>
+  <!-- Toolbar (ẩn hoàn toàn khi in / lưu PDF) -->
+  <header class="cv-toolbar">
+    <div class="cv-toolbar-inner">
+      <a href="index.html" class="cv-back-link" id="cv-back-link">← Quay lại Portfolio</a>
+
+      <div class="cv-toolbar-actions">
+        <span class="cv-save-status" id="cv-save-status" aria-live="polite"></span>
+
+        <button type="button" class="cv-tool-btn cv-edit-btn" id="cv-edit-btn" aria-pressed="false" hidden>Chỉnh sửa CV</button>
+        <button type="button" class="cv-tool-btn cv-secondary-btn" id="cv-export-btn" hidden>Tải bản lưu</button>
+        <button type="button" class="cv-tool-btn cv-danger-btn" id="cv-reset-btn" hidden>Khôi phục gốc</button>
+        <button type="button" class="cv-tool-btn cv-secondary-btn" id="cv-lock-btn" hidden>Khóa lại</button>
+
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-btn is-active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="cv-print-btn" id="cv-print-btn">In / Lưu PDF (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Edit Mode Helper Banner (ẩn khi không sửa và khi in) -->
+  <div class="cv-edit-banner" id="cv-edit-banner" hidden>
+    <p id="cv-edit-hint">
+      Chế độ chỉnh sửa đang bật — bấm trực tiếp vào bất kỳ dòng chữ nào trên trang CV để sửa. Mọi thay đổi tự động lưu trên trình duyệt của bạn.
+    </p>
+  </div>
+
+  <!-- Printable A4 Sheet -->
+  <main class="cv-page-wrap">
+    <article class="cv-sheet">
+      <header class="cv-header">
+        <div class="cv-identity">
+          <h1 class="cv-name" id="cv-name">Nguyễn Như Tường</h1>
+          <p class="cv-role" id="cv-role">Creative Media · UI/UX &amp; Web Dev</p>
+        </div>
+
+        <div class="cv-contact-wrap">
+          <ul class="cv-contact-list" id="cv-contact-list"></ul>
+          <button type="button" class="cv-inline-add" id="cv-add-contact">+ Thêm liên hệ</button>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <div class="cv-section-bar">
+          <h2 class="cv-section-title" id="cv-summary-heading">Tóm tắt chuyên môn</h2>
+        </div>
+        <p class="cv-summary" id="cv-summary"></p>
+      </section>
+
+      <section class="cv-section">
+        <div class="cv-section-bar">
+          <h2 class="cv-section-title" id="cv-experience-heading">Kinh nghiệm làm việc</h2>
+          <button type="button" class="cv-inline-add" id="cv-add-experience">+ Thêm kinh nghiệm</button>
+        </div>
+        <div class="cv-stack" id="cv-experience-list"></div>
+      </section>
+
+      <section class="cv-section">
+        <div class="cv-section-bar">
+          <h2 class="cv-section-title" id="cv-projects-heading">Dự án tiêu biểu</h2>
+          <button type="button" class="cv-inline-add" id="cv-add-project">+ Thêm dự án</button>
+        </div>
+        <div class="cv-stack" id="cv-projects-list"></div>
+      </section>
+
+      <div class="cv-two-col">
+        <section class="cv-section">
+          <div class="cv-section-bar">
+            <h2 class="cv-section-title" id="cv-skills-heading">Kỹ năng &amp; Công cụ</h2>
+            <button type="button" class="cv-inline-add" id="cv-add-skill">+ Thêm nhóm</button>
+          </div>
+          <div class="cv-skills-list" id="cv-skills-list"></div>
+        </section>
+
+        <section class="cv-section">
+          <div class="cv-section-bar">
+            <h2 class="cv-section-title" id="cv-education-heading">Học vấn &amp; Chứng chỉ</h2>
+            <button type="button" class="cv-inline-add" id="cv-add-education">+ Thêm học vấn</button>
+          </div>
+          <div class="cv-stack" id="cv-education-list"></div>
+        </section>
+      </div>
+
+      <footer class="cv-sheet-footer">
+        <span id="cv-updated-note">Cập nhật từ portfolio-config.js</span>
+        <span id="cv-portfolio-url"></span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Owner-Only Unlock Modal (ẩn hoàn toàn với khách xem, chỉ mở qua Ctrl+Shift+E hoặc ?admin=1) -->
+  <div class="cv-auth-backdrop" id="cv-auth-modal" role="dialog" aria-modal="true" aria-labelledby="cv-auth-title" hidden>
+    <form class="cv-auth-dialog" id="cv-auth-form" novalidate>
+      <div class="cv-auth-head">
+        <h2 class="cv-auth-title" id="cv-auth-title">Xác nhận chủ sở hữu CV</h2>
+        <button type="button" class="cv-auth-close" id="cv-auth-close" aria-label="Đóng">×</button>
+      </div>
+      <p class="cv-auth-desc" id="cv-auth-desc">
+        Nhập mã khóa cá nhân để mở quyền chỉnh sửa trực tiếp trên trang CV này.
+      </p>
+      <input type="password" class="cv-auth-input" id="cv-auth-input" autocomplete="current-password" placeholder="Nhập mã khóa..." required />
+      <p class="cv-auth-error" id="cv-auth-error" hidden></p>
+      <div class="cv-auth-actions">
+        <button type="button" class="cv-tool-btn cv-secondary-btn" id="cv-auth-cancel">Hủy</button>
+        <button type="submit" class="cv-print-btn" id="cv-auth-submit">Mở khóa sửa CV</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/portfolio-config.js"></script>
+  <script src="js/cv.js"></script>
+</body>
+</html>

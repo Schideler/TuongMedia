@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tường Media — Portfolio &amp; Creative Studio | tuongmedia.vn</title>
+  <meta name="description" content="Tường Media (tuongmedia.vn) — Creative Media, Product Design &amp; Web Development Portfolio." />
+  <link rel="canonical" href="https://tuongmedia.vn/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="tuongmedia.vn" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://tuongmedia.vn/" />
+  <meta property="og:title" content="Tường Media — Portfolio &amp; Creative Studio" />
+  <meta property="og:description" content="Creative Media, UI/UX Design &amp; Frontend Development — tuongmedia.vn" />
+  <meta property="og:image" content="https://tuongmedia.vn/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tường Media — Portfolio &amp; Creative Studio" />
+  <meta name="twitter:description" content="Creative Media, UI/UX Design &amp; Frontend Development — tuongmedia.vn" />
+  <meta name="twitter:image" content="https://tuongmedia.vn/assets/og-cover.png" />
+
+  <!-- Google Fonts with full Vietnamese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Graphic Design Canvas Background (Light: Risograph Poster | Dark: Swiss Print Specimen) -->
+  <div class="graphic-bg" aria-hidden="true">
+    <span class="gb-orb gb-orb--coral"></span>
+    <span class="gb-orb gb-orb--mint"></span>
+    <span class="gb-orb gb-orb--yellow"></span>
+    <span class="gb-orb gb-orb--cobalt"></span>
+    <span class="gb-orb gb-orb--violet"></span>
+    <span class="gb-shape gb-shape--ring"></span>
+    <span class="gb-shape gb-shape--pill"></span>
+    <span class="gb-shape gb-shape--stripes"></span>
+    <span class="gb-halftone"></span>
+
+    <!-- Dark Mode Swiss Editorial & Print Specimen Graphic Elements -->
+    <span class="gd-specimen-type">TM—26</span>
+    <div class="gd-proof-rail">
+      <svg class="gd-reg-target" viewBox="0 0 28 28" width="22" height="22" fill="none">
+        <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="1.25" />
+        <line x1="14" y1="1" x2="14" y2="27" stroke="currentColor" stroke-width="1.25" />
+        <line x1="1" y1="14" x2="27" y2="14" stroke="currentColor" stroke-width="1.25" />
+      </svg>
+      <div class="gd-swatches">
+        <span class="gd-swatch gd-swatch--100"></span>
+        <span class="gd-swatch gd-swatch--75"></span>
+        <span class="gd-swatch gd-swatch--50"></span>
+        <span class="gd-swatch gd-swatch--25"></span>
+        <span class="gd-swatch gd-swatch--spot"></span>
+      </div>
+      <span class="gd-rail-label">SPECIMEN // TM-26 · SPOT #FF4229</span>
+    </div>
+    <div class="gd-reg-corner gd-reg-corner--tr">
+      <span class="gd-crop-plus">+</span>
+      <span class="gd-crop-code">GRID 12C · 24FPS</span>
+    </div>
+    <div class="gd-reg-corner gd-reg-corner--br">
+      <span class="gd-crop-code">PRINT PROOF · 01/26</span>
+      <span class="gd-crop-plus">+</span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content" id="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Trang chủ">
+        <span class="brand-mark" id="brand-mark">TM.</span>
+        <span class="brand-name" id="brand-name">Tường Media</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <a href="#work" class="nav-link" data-nav="work">Dự án</a>
+        <a href="#services" class="nav-link" data-nav="services">Dịch vụ</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Kinh nghiệm</a>
+        <a href="#writing" class="nav-link" data-nav="writing">Bài viết</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-btn is-active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển giao diện sáng tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Điều hướng di động">
+        <a href="#work" class="mobile-nav-link" data-nav="work">Dự án</a>
+        <a href="#services" class="mobile-nav-link" data-nav="services">Dịch vụ</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">Giới thiệu</a>
+        <a href="#experience" class="mobile-nav-link" data-nav="experience">Kinh nghiệm</a>
+        <a href="#writing" class="mobile-nav-link" data-nav="writing">Bài viết</a>
+        <a href="#contact" class="mobile-nav-link" data-nav="contact">Liên hệ</a>
+        <a href="cv.html" class="mobile-nav-link" id="mobile-cv-link" data-nav="cv">Xem CV ↗</a>
+      </nav>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section — Original Tường Media Director's Viewfinder -->
+    <section class="hero section" id="hero">
+      <div class="container">
+        <div class="viewfinder-stage">
+          <!-- Camera viewfinder corner brackets -->
+          <span class="vf-bracket vf-bracket--tl" aria-hidden="true"></span>
+          <span class="vf-bracket vf-bracket--tr" aria-hidden="true"></span>
+          <span class="vf-bracket vf-bracket--bl" aria-hidden="true"></span>
+          <span class="vf-bracket vf-bracket--br" aria-hidden="true"></span>
+
+          <!-- Top HUD Strip (REC + Live Timecode) -->
+          <div class="vf-hud">
+            <span class="vf-rec">
+              <span class="vf-rec-dot" aria-hidden="true"></span>
+              <span>REC · STUDIO 2026</span>
+            </span>
+            <span class="mono-meta vf-domain">TUONGMEDIA.VN</span>
+            <span class="mono-meta vf-timecode" id="hero-timecode">24FPS · 00:00:00:00</span>
+          </div>
+
+          <div class="poster-content">
+            <!-- Original Kinetic Typographic Wordmark -->
+            <h1 class="studio-wordmark" aria-label="Tường Media — Creative Portfolio 2026">
+              <span class="wordmark-row wordmark-row--top">
+                <span class="wordmark-solid" id="hero-wordmark-top">TƯỜNG</span>
+                <span class="aperture-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="3.5" />
+                    <circle cx="40" cy="40" r="14" stroke="currentColor" stroke-width="3" />
+                    <path d="M40 5L51 28M75 40L52 51M40 75L29 52M5 40L28 29" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </span>
+              <span class="wordmark-row wordmark-row--bottom">
+                <a href="#work" class="play-pill" id="hero-play-pill" aria-label="Xem dự án tiêu biểu">
+                  <span class="play-pill-icon" aria-hidden="true">▶</span>
+                  <span class="play-pill-text" id="hero-play-label">SHOWREEL</span>
+                </a>
+                <span class="wordmark-outline" id="hero-wordmark-bottom">MEDIA</span>
+                <span class="wordmark-dot" aria-hidden="true">.</span>
+              </span>
+            </h1>
+
+            <p class="hero-tagline" id="hero-title">
+              Thiết kế &amp; xây dựng những sản phẩm số <em class="editorial-em">tinh gọn</em>, có chiều sâu.
+            </p>
+
+            <p class="hero-subtitle hero-subtitle--centered" id="hero-subtitle">
+              Tường Media kết hợp tư duy hình ảnh, thiết kế hệ thống và kỹ thuật web hiện đại.
+            </p>
+
+            <!-- Interactive Editing Timeline Discipline Tracks -->
+            <div class="studio-timeline" id="hero-timeline" aria-label="Lĩnh vực chuyên môn">
+              <div class="timeline-ruler" aria-hidden="true">
+                <span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span>
+              </div>
+              <div class="timeline-playhead" aria-hidden="true"></div>
+              <div class="timeline-tracks" id="hero-stickers"></div>
+            </div>
+
+            <div class="hero-actions hero-actions--centered">
+              <a href="#work" class="btn btn-primary" id="hero-cta-primary">Xem dự án tiêu biểu</a>
+              <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary">Trao đổi công việc</a>
+              <a href="cv.html" class="btn btn-ghost" id="hero-cv-link">Xem &amp; In CV ↗</a>
+            </div>
+
+            <div class="hero-meta-bar">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-availability">Sẵn sàng nhận dự án</span>
+              </span>
+              <span class="mono-meta" id="hero-location">Việt Nam · Làm việc từ xa</span>
+            </div>
+
+            <dl class="stats-grid stats-grid--centered" id="hero-stats"></dl>
+            <ul class="social-inline social-inline--centered" id="hero-socials" aria-label="Liên kết mạng xã hội"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Strip -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- Section: Selected Work -->
+    <section class="section section--studio-grid" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="section-index">01 /</span>
+            <h2 class="section-title" id="work-title">Dự án tiêu biểu</h2>
+          </div>
+
+          <div class="filter-bar" id="project-filters" role="group" aria-label="Lọc dự án theo danh mục"></div>
+        </div>
+
+        <div class="projects-carousel" id="projects-carousel" aria-roledescription="carousel">
+          <div class="carousel-stage">
+            <button type="button" class="carousel-arrow carousel-arrow--prev" id="projects-prev" aria-label="Dự án trước">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="M12 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+
+            <div class="carousel-viewport" id="projects-viewport">
+              <div class="carousel-track" id="projects-grid"></div>
+            </div>
+
+            <button type="button" class="carousel-arrow carousel-arrow--next" id="projects-next" aria-label="Dự án tiếp theo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-footer" id="projects-controls">
+            <div class="carousel-dots" id="projects-dots" role="tablist" aria-label="Chọn dự án"></div>
+            <div class="carousel-status">
+              <span class="mono-meta carousel-counter" id="projects-counter">01 / 04</span>
+              <div class="carousel-mobile-arrows">
+                <button type="button" class="icon-btn carousel-mini-arrow" id="projects-prev-mobile" aria-label="Dự án trước">←</button>
+                <button type="button" class="icon-btn carousel-mini-arrow" id="projects-next-mobile" aria-label="Dự án tiếp theo">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="section-index">02 /</span>
+            <div>
+              <h2 class="section-title" id="services-title">Dịch vụ &amp; Hợp tác</h2>
+              <p class="section-desc" id="services-desc">Các gói công việc tôi thường đảm nhận cho startup, đội ngũ sản phẩm và thương hiệu cá nhân.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid reveal" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: About & Capabilities -->
+    <section class="section" id="about">
+      <div class="container about-layout">
+        <div class="about-narrative reveal">
+          <div class="section-heading-group">
+            <span class="section-index">03 /</span>
+            <h2 class="section-title" id="about-title">Giới thiệu &amp; Chuyên môn</h2>
+          </div>
+
+          <figure class="portrait-frame portrait-frame--about" id="portrait-frame">
+            <div class="portrait-media portrait-media--about">
+              <img id="hero-avatar" src="assets/avatar-placeholder.svg" alt="Hình ảnh đại diện Tường Media" width="640" height="800" />
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="mono-meta" id="portrait-role">Creative Media · UI/UX &amp; Web Dev</span>
+              <span class="mono-meta" id="portrait-handle">@tuongmedia.vn</span>
+            </figcaption>
+          </figure>
+
+          <div class="about-paragraphs" id="about-paragraphs"></div>
+
+          <blockquote class="editorial-quote" id="about-quote"></blockquote>
+        </div>
+
+        <div class="capabilities-list reveal" id="capabilities-list"></div>
+      </div>
+    </section>
+
+    <!-- Section: Experience & Education -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="section-index">04 /</span>
+            <div>
+              <h2 class="section-title" id="experience-title">Kinh nghiệm &amp; Học vấn</h2>
+              <p class="section-desc" id="experience-desc">Quá trình làm việc cùng các đội ngũ sản phẩm và nền tảng học thuật.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-list" id="experience-list"></div>
+
+        <div class="education-block reveal">
+          <h3 class="subsection-title" id="education-heading">Học vấn &amp; Chứng chỉ</h3>
+          <div class="education-grid" id="education-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Writing / Blog -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="section-index">05 /</span>
+            <div>
+              <h2 class="section-title" id="writing-title">Bài viết &amp; Ghi chú</h2>
+              <p class="section-desc" id="writing-desc">Những ghi chép thực tế về thiết kế hệ thống, tối ưu frontend và quy trình làm sản phẩm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="writing-list reveal" id="writing-list"></div>
+      </div>
+    </section>
+
+    <!-- Section: Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="section-index">06 /</span>
+            <div>
+              <h2 class="section-title" id="testimonials-title">Nhận xét đồng hành</h2>
+              <p class="section-desc" id="testimonials-desc">Chia sẻ từ đồng nghiệp, quản lý sản phẩm và khách hàng đã từng làm việc chung.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-grid reveal" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: Contact -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <div class="section-heading-group">
+            <span class="section-index">07 /</span>
+            <h2 class="section-title" id="contact-title">Kết nối &amp; Hợp tác</h2>
+          </div>
+
+          <p class="contact-lead" id="contact-lead">
+            Bạn đang tìm kiếm người đồng hành cho sản phẩm mới hoặc vị trí Frontend / Product Designer? Hãy gửi lời nhắn cho tôi.
+          </p>
+
+          <div class="email-card">
+            <span class="mono-meta" id="email-label">EMAIL TRỰC TIẾP</span>
+            <div class="email-row">
+              <a href="mailto:contact@tuongmedia.vn" class="email-address" id="contact-email">contact@tuongmedia.vn</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Sao chép</button>
+            </div>
+          </div>
+
+          <div class="contact-socials-wrap">
+            <span class="mono-meta" id="socials-label">MẠNG XÃ HỘI &amp; HỒ SƠ</span>
+            <div class="contact-socials" id="contact-socials"></div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="input-name" id="label-name">Họ và tên</label>
+              <input type="text" id="input-name" name="name" required autocomplete="name" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="form-field">
+              <label for="input-email" id="label-email">Email của bạn</label>
+              <input type="email" id="input-email" name="email" required autocomplete="email" placeholder="ban@example.com" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="input-subject" id="label-subject">Chủ đề</label>
+            <input type="text" id="input-subject" name="subject" required placeholder="Hợp tác thiết kế / Tuyển dụng..." />
+          </div>
+
+          <div class="form-field">
+            <label for="input-message" id="label-message">Nội dung</label>
+            <textarea id="input-message" name="message" rows="5" required placeholder="Mô tả ngắn về dự án hoặc cơ hội bạn muốn trao đổi..."></textarea>
+          </div>
+
+          <div class="form-footer">
+            <p class="form-note" id="form-note">Phản hồi thường trong vòng 24 giờ làm việc.</p>
+            <button type="submit" class="btn btn-primary" id="submit-btn">Gửi tin nhắn</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 Tường Media · tuongmedia.vn</p>
+      <p class="mono-meta footer-clock" id="footer-clock">Hà Nội · --:-- GMT+7</p>
+      <div class="footer-links">
+        <a href="cv.html" class="footer-top" id="footer-cv-link">Bản CV in A4</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="#top" class="footer-top" id="footer-top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="mono-meta" id="modal-year">2026</span>
+          <span class="meta-sep">·</span>
+          <span class="mono-meta" id="modal-category">Web App</span>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Đóng cửa sổ chi tiết">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-cover">
+          <img id="modal-image" src="" alt="" />
+          <iframe id="modal-embed" class="modal-embed" title="Xem trước Google Drive" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+        </div>
+
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <dl class="modal-specs">
+          <div>
+            <dt id="modal-role-label">Vai trò</dt>
+            <dd id="modal-role"></dd>
+          </div>
+          <div>
+            <dt id="modal-client-label">Đối tác / Loại</dt>
+            <dd id="modal-client"></dd>
+          </div>
+          <div>
+            <dt id="modal-timeline-label">Thời gian</dt>
+            <dd id="modal-timeline"></dd>
+          </div>
+        </dl>
+
+        <div class="modal-sections">
+          <div>
+            <h3 id="modal-challenge-label">Bài toán</h3>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h3 id="modal-solution-label">Giải pháp &amp; Kết quả</h3>
+            <p id="modal-solution"></p>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+        </div>
+
+        <div class="modal-tags" id="modal-tags"></div>
+
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" hidden>
+    <div class="modal-dialog modal-dialog--article" role="document">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="project-badge" id="article-modal-tag">Typography</span>
+          <span class="mono-meta" id="article-modal-date">2026-09</span>
+          <span class="meta-sep">·</span>
+          <span class="mono-meta" id="article-modal-readtime">5 min</span>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="article-modal-close" aria-label="Đóng bài viết">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <article class="article-reader">
+        <h2 class="modal-title" id="article-modal-title"></h2>
+        <p class="article-reader-excerpt" id="article-modal-excerpt"></p>
+        <div class="article-reader-body" id="article-modal-body"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts: Load config first so file:// works without CORS -->
+  <script src="js/portfolio-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

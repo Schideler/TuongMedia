@@ -1,0 +1,1467 @@
+/**
+ * ============================================================================
+ * PORTFOLIO RUNTIME CONTROLLER
+ * Renders all sections from window.PORTFOLIO_DATA, manages bilingual switching
+ * (VI/EN), Light/Dark theme persistence, project filtering, accessible modals
+ * (Project Case Study & Article Reader), copy-email, live clock & contact form.
+ * ============================================================================
+ */
+
+(function () {
+  "use strict";
+
+  const config = window.PORTFOLIO_DATA;
+  if (!config) return;
+
+  const state = {
+    lang: getInitialLang(),
+    category: "all",
+    projectSlideIndex: 0,
+    visibleProjectsCount: 0,
+    didSwipeProject: false,
+    activeModalProjectId: null,
+    activeModalArticleId: null,
+    lastFocusedElement: null,
+    toastTimer: null,
+    toastHideTimer: null,
+    modalCloseTimer: null,
+    hasAnimatedStats: false
+  };
+
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const els = {
+    html: document.documentElement,
+    scrollProgress: document.getElementById("scroll-progress"),
+    skipLink: document.getElementById("skip-link"),
+    brandMark: document.getElementById("brand-mark"),
+    brandName: document.getElementById("brand-name"),
+    langButtons: document.querySelectorAll(".lang-btn"),
+    themeToggle: document.getElementById("theme-toggle"),
+    menuToggle: document.getElementById("menu-toggle"),
+    mobileDrawer: document.getElementById("mobile-drawer"),
+    navLinks: document.querySelectorAll("[data-nav]"),
+
+    // Hero
+    heroTimecode: document.getElementById("hero-timecode"),
+    heroWordmarkTop: document.getElementById("hero-wordmark-top"),
+    heroWordmarkBottom: document.getElementById("hero-wordmark-bottom"),
+    heroPlayLabel: document.getElementById("hero-play-label"),
+    heroStickers: document.getElementById("hero-stickers"),
+    heroAvailability: document.getElementById("hero-availability"),
+    heroLocation: document.getElementById("hero-location"),
+    heroTitle: document.getElementById("hero-title"),
+    heroSubtitle: document.getElementById("hero-subtitle"),
+    heroCtaPrimary: document.getElementById("hero-cta-primary"),
+    heroCtaSecondary: document.getElementById("hero-cta-secondary"),
+    heroCvLink: document.getElementById("hero-cv-link"),
+    mobileCvLink: document.getElementById("mobile-cv-link"),
+    heroSocials: document.getElementById("hero-socials"),
+    heroAvatar: document.getElementById("hero-avatar"),
+    portraitFrame: document.getElementById("portrait-frame"),
+    portraitRole: document.getElementById("portrait-role"),
+    portraitHandle: document.getElementById("portrait-handle"),
+    heroStats: document.getElementById("hero-stats"),
+    marqueeTrack: document.getElementById("marquee-track"),
+
+    // Work
+    workTitle: document.getElementById("work-title"),
+    projectFilters: document.getElementById("project-filters"),
+    projectsCarousel: document.getElementById("projects-carousel"),
+    projectsViewport: document.getElementById("projects-viewport"),
+    projectsGrid: document.getElementById("projects-grid"),
+    projectsPrev: document.getElementById("projects-prev"),
+    projectsNext: document.getElementById("projects-next"),
+    projectsPrevMobile: document.getElementById("projects-prev-mobile"),
+    projectsNextMobile: document.getElementById("projects-next-mobile"),
+    projectsDots: document.getElementById("projects-dots"),
+    projectsCounter: document.getElementById("projects-counter"),
+    projectsControls: document.getElementById("projects-controls"),
+
+    // Services
+    servicesSection: document.getElementById("services"),
+    servicesTitle: document.getElementById("services-title"),
+    servicesDesc: document.getElementById("services-desc"),
+    servicesGrid: document.getElementById("services-grid"),
+
+    // About
+    aboutTitle: document.getElementById("about-title"),
+    aboutParagraphs: document.getElementById("about-paragraphs"),
+    aboutQuote: document.getElementById("about-quote"),
+    capabilitiesList: document.getElementById("capabilities-list"),
+
+    // Experience & Education
+    experienceTitle: document.getElementById("experience-title"),
+    experienceDesc: document.getElementById("experience-desc"),
+    experienceList: document.getElementById("experience-list"),
+    educationHeading: document.getElementById("education-heading"),
+    educationGrid: document.getElementById("education-grid"),
+
+    // Writing
+    writingSection: document.getElementById("writing"),
+    writingTitle: document.getElementById("writing-title"),
+    writingDesc: document.getElementById("writing-desc"),
+    writingList: document.getElementById("writing-list"),
+
+    // Testimonials
+    testimonialsSection: document.getElementById("testimonials"),
+    testimonialsTitle: document.getElementById("testimonials-title"),
+    testimonialsDesc: document.getElementById("testimonials-desc"),
+    testimonialsGrid: document.getElementById("testimonials-grid"),
+
+    // Contact
+    contactTitle: document.getElementById("contact-title"),
+    contactLead: document.getElementById("contact-lead"),
+    emailLabel: document.getElementById("email-label"),
+    contactEmail: document.getElementById("contact-email"),
+    copyEmailBtn: document.getElementById("copy-email-btn"),
+    socialsLabel: document.getElementById("socials-label"),
+    contactSocials: document.getElementById("contact-socials"),
+    contactForm: document.getElementById("contact-form"),
+    labelName: document.getElementById("label-name"),
+    inputName: document.getElementById("input-name"),
+    labelEmail: document.getElementById("label-email"),
+    inputEmail: document.getElementById("input-email"),
+    labelSubject: document.getElementById("label-subject"),
+    inputSubject: document.getElementById("input-subject"),
+    labelMessage: document.getElementById("label-message"),
+    inputMessage: document.getElementById("input-message"),
+    formNote: document.getElementById("form-note"),
+    submitBtn: document.getElementById("submit-btn"),
+
+    // Footer
+    footerCopy: document.getElementById("footer-copy"),
+    footerClock: document.getElementById("footer-clock"),
+    footerCvLink: document.getElementById("footer-cv-link"),
+    footerTop: document.getElementById("footer-top"),
+
+    // Project Modal
+    modal: document.getElementById("project-modal"),
+    modalClose: document.getElementById("modal-close"),
+    modalYear: document.getElementById("modal-year"),
+    modalCategory: document.getElementById("modal-category"),
+    modalImage: document.getElementById("modal-image"),
+    modalEmbed: document.getElementById("modal-embed"),
+    modalTitle: document.getElementById("modal-title"),
+    modalSummary: document.getElementById("modal-summary"),
+    modalRoleLabel: document.getElementById("modal-role-label"),
+    modalRole: document.getElementById("modal-role"),
+    modalClientLabel: document.getElementById("modal-client-label"),
+    modalClient: document.getElementById("modal-client"),
+    modalTimelineLabel: document.getElementById("modal-timeline-label"),
+    modalTimeline: document.getElementById("modal-timeline"),
+    modalChallengeLabel: document.getElementById("modal-challenge-label"),
+    modalChallenge: document.getElementById("modal-challenge"),
+    modalSolutionLabel: document.getElementById("modal-solution-label"),
+    modalSolution: document.getElementById("modal-solution"),
+    modalHighlights: document.getElementById("modal-highlights"),
+    modalTags: document.getElementById("modal-tags"),
+    modalActions: document.getElementById("modal-actions"),
+
+    // Article Modal
+    articleModal: document.getElementById("article-modal"),
+    articleModalClose: document.getElementById("article-modal-close"),
+    articleModalTag: document.getElementById("article-modal-tag"),
+    articleModalDate: document.getElementById("article-modal-date"),
+    articleModalReadtime: document.getElementById("article-modal-readtime"),
+    articleModalTitle: document.getElementById("article-modal-title"),
+    articleModalExcerpt: document.getElementById("article-modal-excerpt"),
+    articleModalBody: document.getElementById("article-modal-body"),
+
+    toast: document.getElementById("toast")
+  };
+
+  function getInitialLang() {
+    try {
+      const saved = localStorage.getItem("portfolio_lang");
+      if (saved === "vi" || saved === "en") return saved;
+    } catch (e) {}
+    return "vi";
+  }
+
+  function createEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function isSafeUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    const trimmed = url.trim();
+    if (!trimmed || trimmed === "#") return false;
+    return (
+      trimmed.startsWith("https://") ||
+      trimmed.startsWith("http://") ||
+      trimmed.startsWith("assets/") ||
+      trimmed.startsWith("./") ||
+      trimmed === "cv.html"
+    );
+  }
+
+  function isExternalHttpUrl(url) {
+    return typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"));
+  }
+
+  function isGoogleDriveUrl(url) {
+    return typeof url === "string" && /^https?:\/\/drive\.google\.com\//i.test(url.trim());
+  }
+
+  function getGoogleDriveEmbedUrl(url) {
+    if (!isGoogleDriveUrl(url)) return null;
+    const trimmed = url.trim();
+    const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (fileMatch) {
+      return "https://drive.google.com/file/d/" + fileMatch[1] + "/preview";
+    }
+    const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/i);
+    if (idMatch && !/\/folders\//i.test(trimmed)) {
+      return "https://drive.google.com/file/d/" + idMatch[1] + "/preview";
+    }
+    return null;
+  }
+
+  function showToast(message) {
+    if (!els.toast) return;
+    clearTimeout(state.toastTimer);
+    clearTimeout(state.toastHideTimer);
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    void els.toast.offsetWidth;
+    els.toast.classList.add("is-visible");
+    state.toastTimer = setTimeout(function () {
+      els.toast.classList.remove("is-visible");
+      state.toastHideTimer = setTimeout(function () {
+        els.toast.hidden = true;
+      }, prefersReducedMotion ? 0 : 240);
+    }, 3000);
+  }
+
+  function getCategoryLabel(key) {
+    const found = config.categories.find(function (item) {
+      return item.key === key;
+    });
+    return found ? found[state.lang] : key;
+  }
+
+  function applySectionVisibilityAndNumbering() {
+    const secFlags = config.sections || {};
+    const toggles = [
+      { id: "services", el: els.servicesSection, enabled: secFlags.services !== false },
+      { id: "writing", el: els.writingSection, enabled: secFlags.writing !== false },
+      { id: "testimonials", el: els.testimonialsSection, enabled: secFlags.testimonials !== false }
+    ];
+
+    toggles.forEach(function (item) {
+      if (item.el) {
+        item.el.hidden = !item.enabled;
+      }
+      document.querySelectorAll('[data-nav="' + item.id + '"]').forEach(function (link) {
+        link.hidden = !item.enabled;
+      });
+    });
+
+    const contentSections = Array.prototype.slice
+      .call(document.querySelectorAll("main > section:not(#hero)"))
+      .filter(function (sec) {
+        return !sec.hidden;
+      });
+
+    contentSections.forEach(function (sec, idx) {
+      sec.classList.toggle("section-tinted", idx % 2 === 1);
+      const indexBadge = sec.querySelector(".section-index");
+      if (indexBadge) {
+        const num = idx + 1;
+        indexBadge.textContent = (num < 10 ? "0" + num : String(num)) + " /";
+      }
+    });
+  }
+
+  function renderAll() {
+    const lang = state.lang;
+    const p = config.profile;
+    const pLoc = p[lang];
+    const ui = config.ui[lang];
+
+    els.html.setAttribute("lang", lang);
+    document.title = pLoc.pageTitle;
+    els.skipLink.textContent = ui.skipLink;
+
+    // Header
+    els.brandMark.textContent = p.brandMark;
+    els.brandName.textContent = p.brandName;
+    els.navLinks.forEach(function (link) {
+      const key = link.getAttribute("data-nav");
+      if (ui.nav[key]) link.textContent = ui.nav[key];
+    });
+    els.langButtons.forEach(function (btn) {
+      const isCurrent = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", isCurrent);
+      btn.setAttribute("aria-pressed", String(isCurrent));
+    });
+    els.themeToggle.setAttribute("aria-label", ui.themeToggleLabel);
+    els.menuToggle.setAttribute("aria-label", ui.menuToggleLabel);
+    els.modalClose.setAttribute("aria-label", ui.modalCloseLabel);
+    els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
+
+    // Hero
+    if (els.heroWordmarkTop) els.heroWordmarkTop.textContent = lang === "en" ? "TUONG" : "TƯỜNG";
+    if (els.heroWordmarkBottom) els.heroWordmarkBottom.textContent = "MEDIA";
+    if (els.heroPlayLabel) els.heroPlayLabel.textContent = lang === "en" ? "VIEW WORK" : "XEM DỰ ÁN";
+    els.heroAvailability.textContent = pLoc.availability;
+    els.heroLocation.textContent = pLoc.location;
+    els.heroTitle.textContent = "";
+    els.heroTitle.appendChild(document.createTextNode(pLoc.headline.before));
+    els.heroTitle.appendChild(createEl("em", "editorial-em", pLoc.headline.em));
+    els.heroTitle.appendChild(document.createTextNode(pLoc.headline.after));
+    els.heroSubtitle.textContent = pLoc.subtitle;
+
+    els.heroCtaPrimary.textContent = ui.hero.ctaPrimary;
+    els.heroCtaSecondary.textContent = ui.hero.ctaSecondary;
+    els.heroCvLink.textContent = ui.hero.cvLabel;
+
+    if (isSafeUrl(p.cvUrl)) {
+      els.heroCvLink.href = p.cvUrl;
+      if (els.mobileCvLink) els.mobileCvLink.href = p.cvUrl;
+      if (isExternalHttpUrl(p.cvUrl)) {
+        els.heroCvLink.target = "_blank";
+        els.heroCvLink.rel = "noopener noreferrer";
+      } else {
+        els.heroCvLink.removeAttribute("target");
+        els.heroCvLink.removeAttribute("rel");
+      }
+    } else {
+      els.heroCvLink.href = "#";
+    }
+
+    els.heroAvatar.src = p.avatar;
+    els.heroAvatar.alt = pLoc.avatarAlt;
+    els.portraitRole.textContent = pLoc.role;
+    els.portraitHandle.textContent = p.handle;
+
+    applySectionVisibilityAndNumbering();
+    renderHeroStickers();
+    renderSocials();
+    renderStats(!state.hasAnimatedStats);
+    state.hasAnimatedStats = true;
+    renderMarquee();
+    renderWorkSection();
+    renderServicesSection();
+    renderAboutSection();
+    renderExperienceSection();
+    renderWritingSection();
+    renderTestimonialsSection();
+    renderContactSection();
+    renderFooter();
+
+    if (state.activeModalProjectId) {
+      openProjectModal(state.activeModalProjectId, false);
+    }
+    if (state.activeModalArticleId) {
+      openArticleModal(state.activeModalArticleId, false);
+    }
+  }
+
+  function renderHeroStickers() {
+    if (!els.heroStickers) return;
+    const clips = config.timelineClips || [];
+    els.heroStickers.textContent = "";
+    clips.forEach(function (clip) {
+      const btn = createEl("button", "timeline-clip timeline-clip--" + (clip.style || "mint"));
+      btn.type = "button";
+      btn.appendChild(createEl("span", "timeline-clip-code", clip.code));
+      btn.appendChild(createEl("span", null, clip.label));
+      btn.addEventListener("click", function () {
+        if (clip.categoryKey) {
+          state.category = clip.categoryKey;
+          state.projectSlideIndex = 0;
+          renderWorkSection();
+        }
+        const workSec = document.getElementById("work");
+        if (workSec) workSec.scrollIntoView({ behavior: "smooth" });
+      });
+      els.heroStickers.appendChild(btn);
+    });
+  }
+
+  function renderSocials() {
+    els.heroSocials.textContent = "";
+    els.contactSocials.textContent = "";
+
+    config.profile.socials.forEach(function (item) {
+      const href = isSafeUrl(item.url) ? item.url : "#";
+      const li = createEl("li");
+      const a = createEl("a", null, item.label + " ↗");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      els.heroSocials.appendChild(li);
+
+      const chip = createEl("a", "social-chip", item.label + " ↗");
+      chip.href = href;
+      chip.target = "_blank";
+      chip.rel = "noopener noreferrer";
+      els.contactSocials.appendChild(chip);
+    });
+  }
+
+  function renderStats(shouldAnimate) {
+    const stats = config.profile[state.lang].stats;
+    els.heroStats.textContent = "";
+    stats.forEach(function (stat) {
+      const card = createEl("div", "stat-card");
+      card.appendChild(createEl("dt", "stat-label", stat.label));
+      const dd = createEl("dd", "stat-value", stat.value);
+      card.appendChild(dd);
+      els.heroStats.appendChild(card);
+
+      if (shouldAnimate && !prefersReducedMotion) {
+        animateStatValue(dd, stat.value);
+      }
+    });
+  }
+
+  function animateStatValue(node, rawValue) {
+    const match = String(rawValue).match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || "";
+    const duration = 700;
+    const start = performance.now();
+
+    function step(now) {
+      const elapsed = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      node.textContent = Math.round(target * eased) + suffix;
+      if (elapsed < 1) {
+        requestAnimationFrame(step);
+      } else {
+        node.textContent = rawValue;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderMarquee() {
+    if (!els.marqueeTrack) return;
+    const items = (config.marquee && config.marquee[state.lang]) || [];
+    els.marqueeTrack.textContent = "";
+    if (!items.length) return;
+
+    // Repeat 6x so short keyword lists always cover ultrawide screens smoothly
+    const repeated = [];
+    for (let i = 0; i < 6; i++) {
+      items.forEach(function (label) {
+        repeated.push(label);
+      });
+    }
+    repeated.forEach(function (label) {
+      const item = createEl("span", "marquee-item");
+      item.appendChild(createEl("span", null, label));
+      item.appendChild(createEl("span", "marquee-dot"));
+      els.marqueeTrack.appendChild(item);
+    });
+  }
+
+  function formatSlideNum(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function updateProjectCarouselPosition() {
+    const count = state.visibleProjectsCount;
+    const isSingle = count <= 1;
+
+    [els.projectsPrev, els.projectsNext, els.projectsPrevMobile, els.projectsNextMobile].forEach(function (btn) {
+      if (btn) btn.disabled = isSingle;
+    });
+
+    if (count === 0) {
+      if (els.projectsCounter) els.projectsCounter.textContent = "00 / 00";
+      if (els.projectsControls) els.projectsControls.hidden = true;
+      return;
+    }
+
+    if (els.projectsControls) els.projectsControls.hidden = false;
+    state.projectSlideIndex = Math.max(0, Math.min(state.projectSlideIndex, count - 1));
+
+    if (els.projectsCounter) {
+      els.projectsCounter.textContent =
+        formatSlideNum(state.projectSlideIndex + 1) + " / " + formatSlideNum(count);
+    }
+
+    const activeIdx = state.projectSlideIndex;
+    const prevIdx =
+      count >= 3 ? (activeIdx - 1 + count) % count : count === 2 && activeIdx === 1 ? 0 : -1;
+    const nextIdx =
+      count >= 3 ? (activeIdx + 1) % count : count === 2 && activeIdx === 0 ? 1 : -1;
+
+    const slides = els.projectsGrid.querySelectorAll(".project-slide");
+    slides.forEach(function (slide, idx) {
+      const isCurrent = idx === activeIdx;
+      const isPrev = idx === prevIdx;
+      const isNext = idx === nextIdx;
+
+      slide.classList.toggle("is-active", isCurrent);
+      slide.classList.toggle("is-prev", isPrev);
+      slide.classList.toggle("is-next", isNext);
+      slide.classList.toggle("is-hidden-slide", !isCurrent && !isPrev && !isNext);
+      slide.setAttribute("aria-hidden", String(!isCurrent));
+
+      const card = slide.querySelector(".project-card");
+      if (card) card.tabIndex = isCurrent ? 0 : -1;
+    });
+
+    if (els.projectsDots) {
+      els.projectsDots.querySelectorAll(".carousel-dot").forEach(function (dot, idx) {
+        const isCurrent = idx === state.projectSlideIndex;
+        dot.classList.toggle("is-active", isCurrent);
+        dot.setAttribute("aria-selected", String(isCurrent));
+      });
+    }
+  }
+
+  function goToProjectSlide(nextIndex) {
+    const count = state.visibleProjectsCount;
+    if (count <= 1) return;
+    state.projectSlideIndex = ((nextIndex % count) + count) % count;
+    updateProjectCarouselPosition();
+  }
+
+  function renderWorkSection() {
+    const ui = config.ui[state.lang].work;
+    els.workTitle.textContent = ui.title;
+
+    [els.projectsPrev, els.projectsPrevMobile].forEach(function (btn) {
+      if (btn) btn.setAttribute("aria-label", ui.prevProject);
+    });
+    [els.projectsNext, els.projectsNextMobile].forEach(function (btn) {
+      if (btn) btn.setAttribute("aria-label", ui.nextProject);
+    });
+    if (els.projectsDots) {
+      els.projectsDots.setAttribute("aria-label", ui.selectProject);
+    }
+
+    els.projectFilters.textContent = "";
+    const filterItems = [{ key: "all", label: ui.filterAll }].concat(
+      config.categories.map(function (c) {
+        return { key: c.key, label: c[state.lang] };
+      })
+    );
+
+    filterItems.forEach(function (f) {
+      const btn = createEl(
+        "button",
+        "filter-btn" + (state.category === f.key ? " is-active" : ""),
+        f.label
+      );
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(state.category === f.key));
+      btn.addEventListener("click", function () {
+        state.category = f.key;
+        state.projectSlideIndex = 0;
+        renderWorkSection();
+      });
+      els.projectFilters.appendChild(btn);
+    });
+
+    const visibleProjects = config.projects.filter(function (proj) {
+      return state.category === "all" || proj.categoryKey === state.category;
+    });
+
+    state.visibleProjectsCount = visibleProjects.length;
+    els.projectsGrid.textContent = "";
+    if (els.projectsDots) els.projectsDots.textContent = "";
+
+    if (visibleProjects.length === 0) {
+      const emptyMsg =
+        state.lang === "vi"
+          ? "Chưa có dự án nào trong danh mục này."
+          : "No projects found in this category yet.";
+      els.projectsGrid.appendChild(createEl("p", "empty-state", emptyMsg));
+      updateProjectCarouselPosition();
+      return;
+    }
+
+    visibleProjects.forEach(function (proj, idx) {
+      const loc = proj[state.lang];
+      const slide = createEl("div", "project-slide");
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-roledescription", "slide");
+
+      const card = createEl("article", "project-card project-card--slide");
+      card.tabIndex = idx === state.projectSlideIndex ? 0 : -1;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", loc.title);
+
+      const thumb = createEl("div", "project-thumb");
+      const img = document.createElement("img");
+      img.src = proj.image;
+      img.alt = loc.title;
+      img.loading = idx === 0 ? "eager" : "lazy";
+      thumb.appendChild(img);
+
+      const body = createEl("div", "project-body");
+      const top = createEl("div");
+
+      const meta = createEl("div", "project-meta");
+      const projIndexLabel =
+        (state.lang === "vi" ? "DỰ ÁN " : "PROJECT ") + formatSlideNum(idx + 1) + " · " + proj.year;
+      meta.appendChild(createEl("span", "mono-meta", projIndexLabel));
+      meta.appendChild(createEl("span", "project-badge", getCategoryLabel(proj.categoryKey)));
+
+      const title = createEl("h3", "project-title", loc.title);
+      const roleSub = createEl("p", "project-role-sub", loc.role + " — " + loc.client);
+      const summary = createEl("p", "project-summary", loc.summary);
+
+      top.appendChild(meta);
+      top.appendChild(title);
+      top.appendChild(roleSub);
+      top.appendChild(summary);
+
+      if (loc.highlights && loc.highlights.length) {
+        const hlList = createEl("ul", "project-highlights");
+        loc.highlights.slice(0, 2).forEach(function (point) {
+          hlList.appendChild(createEl("li", null, point));
+        });
+        top.appendChild(hlList);
+      }
+
+      const footer = createEl("div", "project-footer");
+      const tagList = createEl("div", "tag-list");
+      proj.tags.slice(0, 4).forEach(function (tag) {
+        tagList.appendChild(createEl("span", "tag", tag));
+      });
+      const cta = createEl("span", "project-cta", ui.viewDetail);
+
+      footer.appendChild(tagList);
+      footer.appendChild(cta);
+
+      body.appendChild(top);
+      body.appendChild(footer);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+
+      card.addEventListener("click", function () {
+        if (state.didSwipeProject) return;
+        if (idx !== state.projectSlideIndex) {
+          goToProjectSlide(idx);
+          return;
+        }
+        openProjectModal(proj.id, true);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(proj.id, true);
+        }
+      });
+
+      slide.appendChild(card);
+      els.projectsGrid.appendChild(slide);
+
+      if (els.projectsDots) {
+        const dot = createEl("button", "carousel-dot");
+        dot.type = "button";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", formatSlideNum(idx + 1) + ": " + loc.title);
+        dot.addEventListener("click", function () {
+          goToProjectSlide(idx);
+        });
+        els.projectsDots.appendChild(dot);
+      }
+    });
+
+    updateProjectCarouselPosition();
+  }
+
+  function renderServicesSection() {
+    if (!els.servicesSection || els.servicesSection.hidden) return;
+    const lang = state.lang;
+    const ui = config.ui[lang].services;
+    els.servicesTitle.textContent = ui.title;
+    els.servicesDesc.textContent = ui.desc;
+
+    els.servicesGrid.textContent = "";
+    (config.services || []).forEach(function (svc, idx) {
+      const loc = svc[lang];
+      const card = createEl("article", "service-card is-entering");
+      card.style.setProperty("--stagger", String(idx));
+      const top = createEl("div");
+
+      const header = createEl("div", "service-top");
+      header.appendChild(createEl("span", "capability-num", svc.number));
+      header.appendChild(createEl("span", "project-badge", loc.badge));
+
+      top.appendChild(header);
+      top.appendChild(createEl("h3", "service-title", loc.title));
+      top.appendChild(createEl("p", "service-summary", loc.summary));
+      top.appendChild(createEl("span", "mono-meta service-deliverables-label", ui.deliverablesLabel.toUpperCase()));
+
+      const ul = createEl("ul", "service-list");
+      loc.deliverables.forEach(function (d) {
+        ul.appendChild(createEl("li", null, d));
+      });
+      top.appendChild(ul);
+
+      const cta = createEl("button", "service-cta", ui.ctaLabel);
+      cta.type = "button";
+      cta.addEventListener("click", function () {
+        els.inputSubject.value = loc.title;
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        setTimeout(function () {
+          els.inputName.focus();
+        }, 350);
+      });
+
+      card.appendChild(top);
+      card.appendChild(cta);
+      els.servicesGrid.appendChild(card);
+    });
+  }
+
+  function renderAboutSection() {
+    const lang = state.lang;
+    const pLoc = config.profile[lang];
+    els.aboutTitle.textContent = config.ui[lang].about.title;
+
+    els.aboutParagraphs.textContent = "";
+    pLoc.aboutParagraphs.forEach(function (text) {
+      els.aboutParagraphs.appendChild(createEl("p", null, text));
+    });
+    els.aboutQuote.textContent = pLoc.quote;
+
+    els.capabilitiesList.textContent = "";
+    config.capabilities.forEach(function (cap, idx) {
+      const loc = cap[lang];
+      const card = createEl("article", "capability-card is-entering");
+      card.style.setProperty("--stagger", String(idx));
+
+      const head = createEl("div", "capability-head");
+      head.appendChild(createEl("span", "capability-num", cap.number));
+      head.appendChild(createEl("h3", "capability-title", loc.title));
+
+      const desc = createEl("p", "capability-desc", loc.desc);
+      const tags = createEl("div", "tag-list");
+      cap.skills.forEach(function (skill) {
+        tags.appendChild(createEl("span", "tag", skill));
+      });
+
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(tags);
+      els.capabilitiesList.appendChild(card);
+    });
+  }
+
+  function renderExperienceSection() {
+    const lang = state.lang;
+    const ui = config.ui[lang].experience;
+    els.experienceTitle.textContent = ui.title;
+    els.experienceDesc.textContent = ui.desc;
+    els.educationHeading.textContent = ui.educationHeading;
+
+    els.experienceList.textContent = "";
+    config.experience.forEach(function (item) {
+      const loc = item[lang];
+      const row = createEl("article", "timeline-item");
+
+      const left = createEl("div", "timeline-period");
+      left.appendChild(document.createTextNode(lang === "en" && item.periodEn ? item.periodEn : item.period));
+      left.appendChild(createEl("span", "timeline-company-type", loc.type));
+
+      const right = createEl("div");
+      const role = createEl("h3", "timeline-role");
+      role.appendChild(document.createTextNode(loc.role + " · "));
+      role.appendChild(createEl("span", "timeline-org", loc.company));
+
+      const summary = createEl("p", "timeline-summary", loc.summary);
+      const ul = createEl("ul", "timeline-bullets");
+      loc.bullets.forEach(function (b) {
+        ul.appendChild(createEl("li", null, b));
+      });
+
+      const tags = createEl("div", "tag-list");
+      item.tags.forEach(function (t) {
+        tags.appendChild(createEl("span", "tag", t));
+      });
+
+      right.appendChild(role);
+      right.appendChild(summary);
+      right.appendChild(ul);
+      right.appendChild(tags);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      els.experienceList.appendChild(row);
+    });
+
+    els.educationGrid.textContent = "";
+    config.education.forEach(function (edu) {
+      const loc = edu[lang];
+      const card = createEl("article", "education-card");
+      card.appendChild(createEl("span", "mono-meta", edu.period));
+      card.appendChild(createEl("h4", null, loc.degree));
+      card.appendChild(createEl("p", null, loc.school + " — " + loc.detail));
+      els.educationGrid.appendChild(card);
+    });
+  }
+
+  function renderWritingSection() {
+    if (!els.writingSection || els.writingSection.hidden) return;
+    const lang = state.lang;
+    const ui = config.ui[lang].writing;
+    els.writingTitle.textContent = ui.title;
+    els.writingDesc.textContent = ui.desc;
+
+    els.writingList.textContent = "";
+    (config.articles || []).forEach(function (article, idx) {
+      const loc = article[lang];
+      const readTime = lang === "en" ? article.readTimeEn : article.readTimeVi;
+
+      const row = createEl("button", "writing-row is-entering");
+      row.style.setProperty("--stagger", String(idx));
+      row.type = "button";
+      row.addEventListener("click", function () {
+        openArticleModal(article.id, true);
+      });
+
+      const meta = createEl("div", "writing-meta");
+      meta.appendChild(createEl("span", "project-badge", article.tag));
+      meta.appendChild(createEl("span", "mono-meta", article.date + " · " + readTime));
+
+      const content = createEl("div");
+      content.appendChild(createEl("h3", "writing-title", loc.title));
+      content.appendChild(createEl("p", "writing-excerpt", loc.excerpt));
+
+      const action = createEl("span", "writing-action", ui.readMore);
+
+      row.appendChild(meta);
+      row.appendChild(content);
+      row.appendChild(action);
+      els.writingList.appendChild(row);
+    });
+  }
+
+  function renderTestimonialsSection() {
+    if (!els.testimonialsSection || els.testimonialsSection.hidden) return;
+    const lang = state.lang;
+    const ui = config.ui[lang].testimonials;
+    els.testimonialsTitle.textContent = ui.title;
+    els.testimonialsDesc.textContent = ui.desc;
+
+    els.testimonialsGrid.textContent = "";
+    (config.testimonials || []).forEach(function (item, idx) {
+      const loc = item[lang];
+      const card = createEl("figure", "testimonial-card is-entering");
+      card.style.setProperty("--stagger", String(idx));
+      card.style.margin = "0";
+      card.appendChild(createEl("blockquote", "testimonial-quote", loc.quote));
+
+      const author = createEl("figcaption", "testimonial-author");
+      author.appendChild(createEl("span", "testimonial-name", loc.author));
+      author.appendChild(createEl("span", "testimonial-role", loc.role));
+
+      card.appendChild(author);
+      els.testimonialsGrid.appendChild(card);
+    });
+  }
+
+  function renderContactSection() {
+    const lang = state.lang;
+    const ui = config.ui[lang].contact;
+    const email = config.profile.email;
+
+    els.contactTitle.textContent = ui.title;
+    els.contactLead.textContent = ui.lead;
+    els.emailLabel.textContent = ui.emailLabel;
+    els.contactEmail.textContent = email;
+    els.contactEmail.href = "mailto:" + email;
+    els.copyEmailBtn.textContent = ui.copyBtn;
+    els.socialsLabel.textContent = ui.socialsLabel;
+
+    els.labelName.textContent = ui.form.nameLabel;
+    els.inputName.placeholder = ui.form.namePlaceholder;
+    els.labelEmail.textContent = ui.form.emailLabel;
+    els.inputEmail.placeholder = ui.form.emailPlaceholder;
+    els.labelSubject.textContent = ui.form.subjectLabel;
+    els.inputSubject.placeholder = ui.form.subjectPlaceholder;
+    els.labelMessage.textContent = ui.form.messageLabel;
+    els.inputMessage.placeholder = ui.form.messagePlaceholder;
+    els.formNote.textContent = ui.form.note;
+    els.submitBtn.textContent = ui.form.submit;
+  }
+
+  function renderFooter() {
+    const ui = config.ui[state.lang].footer;
+    els.footerCopy.textContent = ui.copy;
+    els.footerCvLink.textContent = ui.cvLink;
+    els.footerTop.textContent = ui.backToTop;
+    updateClock();
+  }
+
+  function updateClock() {
+    const city = config.ui[state.lang].footer.city;
+    const tzLabel = config.profile.timezoneLabel || "GMT+7";
+    try {
+      const timeStr = new Intl.DateTimeFormat("en-GB", {
+        timeZone: config.profile.timezone || "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(new Date());
+      els.footerClock.textContent = city + " · " + timeStr + " " + tzLabel;
+    } catch (e) {
+      els.footerClock.textContent = city + " · " + tzLabel;
+    }
+  }
+
+  function openProjectModal(projectId, shouldFocus) {
+    const proj = config.projects.find(function (p) {
+      return p.id === projectId;
+    });
+    if (!proj) return;
+
+    const lang = state.lang;
+    const loc = proj[lang];
+    const ui = config.ui[lang].work;
+
+    if (shouldFocus) {
+      state.lastFocusedElement = document.activeElement;
+    }
+    state.activeModalProjectId = projectId;
+
+    els.modalYear.textContent = proj.year;
+    els.modalCategory.textContent = getCategoryLabel(proj.categoryKey);
+    if (els.modalEmbed) {
+      els.modalEmbed.hidden = true;
+      els.modalEmbed.src = "about:blank";
+    }
+    els.modalImage.hidden = false;
+    els.modalImage.src = proj.image;
+    els.modalImage.alt = loc.title;
+    els.modalTitle.textContent = loc.title;
+    els.modalSummary.textContent = loc.summary;
+
+    els.modalRoleLabel.textContent = ui.roleLabel;
+    els.modalRole.textContent = loc.role;
+    els.modalClientLabel.textContent = ui.clientLabel;
+    els.modalClient.textContent = loc.client;
+    els.modalTimelineLabel.textContent = ui.timelineLabel;
+    els.modalTimeline.textContent = loc.timeline;
+
+    els.modalChallengeLabel.textContent = ui.challengeLabel;
+    els.modalChallenge.textContent = loc.challenge;
+    els.modalSolutionLabel.textContent = ui.solutionLabel;
+    els.modalSolution.textContent = loc.solution;
+
+    els.modalHighlights.textContent = "";
+    (loc.highlights || []).forEach(function (point) {
+      els.modalHighlights.appendChild(createEl("li", null, point));
+    });
+
+    els.modalTags.textContent = "";
+    proj.tags.forEach(function (t) {
+      els.modalTags.appendChild(createEl("span", "tag", t));
+    });
+
+    els.modalActions.textContent = "";
+    const hasLive = isSafeUrl(proj.liveUrl);
+    const hasRepo = isSafeUrl(proj.repoUrl);
+    const isDrive = isGoogleDriveUrl(proj.liveUrl);
+    const driveEmbedUrl = getGoogleDriveEmbedUrl(proj.liveUrl);
+
+    const customLiveLabel = lang === "en" ? proj.liveLabelEn : proj.liveLabelVi;
+    const primaryLabel = customLiveLabel || (isDrive ? ui.driveOpen : ui.liveDemo);
+    els.modalActions.appendChild(
+      createLinkOrPlaceholderBtn(proj.liveUrl, primaryLabel, "btn btn-primary")
+    );
+
+    if (driveEmbedUrl && els.modalEmbed) {
+      const previewBtn = createEl("button", "btn btn-secondary", ui.driveEmbedPlay);
+      previewBtn.type = "button";
+      previewBtn.addEventListener("click", function () {
+        const isShowingEmbed = !els.modalEmbed.hidden;
+        if (isShowingEmbed) {
+          els.modalEmbed.hidden = true;
+          els.modalEmbed.src = "about:blank";
+          els.modalImage.hidden = false;
+          previewBtn.textContent = ui.driveEmbedPlay;
+        } else {
+          els.modalEmbed.src = driveEmbedUrl;
+          els.modalEmbed.hidden = false;
+          els.modalImage.hidden = true;
+          previewBtn.textContent = ui.driveEmbedClose;
+        }
+      });
+      els.modalActions.appendChild(previewBtn);
+    }
+
+    if (hasRepo || !hasLive) {
+      els.modalActions.appendChild(
+        createLinkOrPlaceholderBtn(proj.repoUrl, ui.sourceCode, "btn btn-secondary")
+      );
+    }
+
+    clearTimeout(state.modalCloseTimer);
+    openModalAnimated(els.modal);
+    if (shouldFocus) {
+      els.modalClose.focus();
+    }
+  }
+
+  function openModalAnimated(modalEl) {
+    if (!modalEl) return;
+    modalEl.hidden = false;
+    void modalEl.offsetWidth;
+    modalEl.classList.add("is-open");
+    document.body.classList.add("modal-open");
+  }
+
+  function openArticleModal(articleId, shouldFocus) {
+    const article = (config.articles || []).find(function (a) {
+      return a.id === articleId;
+    });
+    if (!article) return;
+
+    const lang = state.lang;
+    const loc = article[lang];
+    const readTime = lang === "en" ? article.readTimeEn : article.readTimeVi;
+
+    if (shouldFocus) {
+      state.lastFocusedElement = document.activeElement;
+    }
+    state.activeModalArticleId = articleId;
+
+    els.articleModalTag.textContent = article.tag;
+    els.articleModalDate.textContent = article.date;
+    els.articleModalReadtime.textContent = readTime;
+    els.articleModalTitle.textContent = loc.title;
+    els.articleModalExcerpt.textContent = loc.excerpt;
+
+    els.articleModalBody.textContent = "";
+    (loc.paragraphs || []).forEach(function (para) {
+      els.articleModalBody.appendChild(createEl("p", null, para));
+    });
+
+    clearTimeout(state.modalCloseTimer);
+    openModalAnimated(els.articleModal);
+    if (shouldFocus) {
+      els.articleModalClose.focus();
+    }
+  }
+
+  function createLinkOrPlaceholderBtn(url, label, className) {
+    const a = createEl("a", className, label);
+    if (isSafeUrl(url)) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    } else {
+      a.href = "#";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        showToast(config.ui[state.lang].work.linkPlaceholderToast);
+      });
+    }
+    return a;
+  }
+
+  function closeAllModals() {
+    const openModals = [];
+    if (!els.modal.hidden) {
+      els.modal.classList.remove("is-open");
+      state.activeModalProjectId = null;
+      if (els.modalEmbed) {
+        els.modalEmbed.hidden = true;
+        els.modalEmbed.src = "about:blank";
+      }
+      if (els.modalImage) {
+        els.modalImage.hidden = false;
+      }
+      openModals.push(els.modal);
+    }
+    if (!els.articleModal.hidden) {
+      els.articleModal.classList.remove("is-open");
+      state.activeModalArticleId = null;
+      openModals.push(els.articleModal);
+    }
+    if (!openModals.length) return;
+
+    document.body.classList.remove("modal-open");
+    clearTimeout(state.modalCloseTimer);
+    state.modalCloseTimer = setTimeout(function () {
+      openModals.forEach(function (m) {
+        m.hidden = true;
+      });
+    }, prefersReducedMotion ? 0 : 240);
+
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus();
+    }
+  }
+
+  function trapModalTab(modalEl, e) {
+    const focusables = modalEl.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function setupEvents() {
+    // Language Switcher
+    els.langButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nextLang = btn.getAttribute("data-lang");
+        if (nextLang === state.lang) return;
+        state.lang = nextLang;
+        try {
+          localStorage.setItem("portfolio_lang", nextLang);
+        } catch (e) {}
+        renderAll();
+      });
+    });
+
+    // Theme Toggle
+    els.themeToggle.addEventListener("click", function () {
+      const current = els.html.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      els.html.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("portfolio_theme", next);
+      } catch (e) {}
+    });
+
+    // Mobile Menu Drawer
+    els.menuToggle.addEventListener("click", function () {
+      const isOpen = !els.mobileDrawer.hidden;
+      els.mobileDrawer.hidden = isOpen;
+      els.menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    els.mobileDrawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        els.mobileDrawer.hidden = true;
+        els.menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // CV link fallback toast
+    els.heroCvLink.addEventListener("click", function (e) {
+      if (!isSafeUrl(config.profile.cvUrl)) {
+        e.preventDefault();
+        showToast(config.ui[state.lang].hero.cvMissingToast);
+      }
+    });
+
+    // Copy Email
+    els.copyEmailBtn.addEventListener("click", function () {
+      const email = config.profile.email;
+      const msg = config.ui[state.lang].contact.copiedToast;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          function () {
+            showToast(msg);
+          },
+          function () {
+            fallbackCopyText(email, msg);
+          }
+        );
+      } else {
+        fallbackCopyText(email, msg);
+      }
+    });
+
+    // Contact Form
+    els.contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formUi = config.ui[state.lang].contact.form;
+      const name = els.inputName.value.trim();
+      const email = els.inputEmail.value.trim();
+      const subject = els.inputSubject.value.trim();
+      const message = els.inputMessage.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !emailPattern.test(email) || !subject || !message) {
+        showToast(formUi.validationError);
+        return;
+      }
+
+      if (isExternalHttpUrl(config.profile.formEndpoint)) {
+        els.submitBtn.disabled = true;
+        els.submitBtn.textContent = formUi.sending;
+        fetch(config.profile.formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({ name: name, email: email, subject: subject, message: message })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Request failed");
+            els.contactForm.reset();
+            showToast(formUi.endpointSuccessToast);
+          })
+          .catch(function () {
+            showToast(formUi.endpointErrorToast);
+          })
+          .finally(function () {
+            els.submitBtn.disabled = false;
+            els.submitBtn.textContent = formUi.submit;
+          });
+      } else {
+        const mailBody = message + "\n\n---\nFrom: " + name + " (" + email + ")";
+        const mailtoHref =
+          "mailto:" +
+          encodeURIComponent(config.profile.email) +
+          "?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent(mailBody);
+        showToast(formUi.demoSentToast);
+        window.location.href = mailtoHref;
+      }
+    });
+
+    // Project Carousel Arrows, Swipe & Keyboard Support
+    [els.projectsPrev, els.projectsPrevMobile].forEach(function (btn) {
+      if (btn) {
+        btn.addEventListener("click", function () {
+          goToProjectSlide(state.projectSlideIndex - 1);
+        });
+      }
+    });
+    [els.projectsNext, els.projectsNextMobile].forEach(function (btn) {
+      if (btn) {
+        btn.addEventListener("click", function () {
+          goToProjectSlide(state.projectSlideIndex + 1);
+        });
+      }
+    });
+
+    if (els.projectsCarousel) {
+      els.projectsCarousel.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToProjectSlide(state.projectSlideIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToProjectSlide(state.projectSlideIndex + 1);
+        }
+      });
+    }
+
+    if (els.projectsViewport) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      els.projectsViewport.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      els.projectsViewport.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+            state.didSwipeProject = true;
+            if (dx < 0) goToProjectSlide(state.projectSlideIndex + 1);
+            else goToProjectSlide(state.projectSlideIndex - 1);
+            setTimeout(function () {
+              state.didSwipeProject = false;
+            }, 120);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Modal closing & keyboard support
+    els.modalClose.addEventListener("click", closeAllModals);
+    els.modal.addEventListener("click", function (e) {
+      if (e.target === els.modal) closeAllModals();
+    });
+
+    els.articleModalClose.addEventListener("click", closeAllModals);
+    els.articleModal.addEventListener("click", function (e) {
+      if (e.target === els.articleModal) closeAllModals();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAllModals();
+        if (!els.mobileDrawer.hidden) {
+          els.mobileDrawer.hidden = true;
+          els.menuToggle.setAttribute("aria-expanded", "false");
+        }
+        return;
+      }
+
+      if (e.key === "Tab") {
+        if (!els.modal.hidden) trapModalTab(els.modal, e);
+        else if (!els.articleModal.hidden) trapModalTab(els.articleModal, e);
+      }
+    });
+  }
+
+  function fallbackCopyText(text, successMessage) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.setAttribute("readonly", "");
+    temp.style.position = "absolute";
+    temp.style.left = "-9999px";
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMessage);
+    } catch (e) {}
+    document.body.removeChild(temp);
+  }
+
+  function setupObservers() {
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      const sections = document.querySelectorAll("main section[id]");
+      const navObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll(".site-nav .nav-link").forEach(function (link) {
+                link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -50% 0px" }
+      );
+      sections.forEach(function (sec) {
+        navObserver.observe(sec);
+      });
+    } else {
+      revealEls.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    }
+  }
+
+  function setupVisualEffects() {
+    // Reading progress bar
+    if (els.scrollProgress) {
+      let progressTicking = false;
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        els.scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        progressTicking = false;
+      }
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!progressTicking) {
+            progressTicking = true;
+            requestAnimationFrame(updateScrollProgress);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollProgress();
+    }
+
+    // Delegated interactive ambient spotlight across cards & timeline milestones
+    const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+    const mainEl = document.getElementById("main-content");
+    if (mainEl && canHover) {
+      mainEl.addEventListener("pointermove", function (e) {
+        const card = e.target.closest(
+          ".project-card, .service-card, .testimonial-card, .capability-card, .timeline-item, .education-card"
+        );
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+      });
+    }
+
+    if (prefersReducedMotion) return;
+
+    // Subtle 3D tilt on Hero portrait frame (hover-capable pointers only)
+    if (els.portraitFrame && canHover) {
+      els.portraitFrame.addEventListener("pointermove", function (e) {
+        const rect = els.portraitFrame.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-py * 6).toFixed(2);
+        const ry = (px * 6).toFixed(2);
+        els.portraitFrame.style.transform =
+          "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-2px)";
+      });
+      els.portraitFrame.addEventListener("pointerleave", function () {
+        els.portraitFrame.style.transform = "";
+      });
+    }
+  }
+
+  function startViewfinderTimecode() {
+    if (!els.heroTimecode) return;
+    let frameCount = 0;
+    function pad2(num) {
+      return num < 10 ? "0" + num : String(num);
+    }
+    function tick() {
+      frameCount += 3;
+      const totalSeconds = Math.floor(frameCount / 24);
+      const frames = frameCount % 24;
+      const secs = totalSeconds % 60;
+      const mins = Math.floor(totalSeconds / 60) % 60;
+      els.heroTimecode.textContent =
+        "24FPS · 00:" + pad2(mins) + ":" + pad2(secs) + ":" + pad2(frames);
+    }
+    tick();
+    setInterval(tick, 125);
+  }
+
+  // Initialize
+  renderAll();
+  setupEvents();
+  setupObservers();
+  setupVisualEffects();
+  startViewfinderTimecode();
+  setInterval(updateClock, 30000);
+})();
