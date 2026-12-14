@@ -2043,9 +2043,9 @@ button {
 
 .email-address {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
   font-weight: 500;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .email-address:hover {

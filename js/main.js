@@ -870,16 +870,79 @@
     });
   }
 
+  function buildGmailComposeUrl(toEmail, subject, body) {
+    const params = [
+      "view=cm",
+      "fs=1",
+      "to=" + encodeURIComponent(toEmail || ""),
+      "su=" + encodeURIComponent(subject || ""),
+      "body=" + encodeURIComponent(body || "")
+    ];
+    return "https://mail.google.com/mail/?" + params.join("&");
+  }
+
+  function buildPreFilledEmailDraft(lang, fields) {
+    const name = fields && fields.name ? fields.name.trim() : "";
+    const senderEmail = fields && fields.email ? fields.email.trim() : "";
+    const subjectInput = fields && fields.subject ? fields.subject.trim() : "";
+    const messageInput = fields && fields.message ? fields.message.trim() : "";
+    const isEn = lang === "en";
+
+    const subject =
+      subjectInput ||
+      (isEn
+        ? "[Portfolio Inquiry] Collaboration with Tuong Media"
+        : "[Liên hệ Portfolio] Trao đổi hợp tác cùng Tường Media");
+
+    let body = "";
+    if (messageInput) {
+      body = messageInput;
+      const footerLines = [];
+      if (name) footerLines.push((isEn ? "Name: " : "Họ và tên: ") + name);
+      if (senderEmail) footerLines.push((isEn ? "Reply email: " : "Email liên hệ: ") + senderEmail);
+      if (footerLines.length) {
+        body += "\n\n---\n" + footerLines.join("\n");
+      }
+    } else if (isEn) {
+      body =
+        "Hi Tuong,\n\n" +
+        "I just viewed your portfolio and would love to discuss an upcoming project or collaboration.\n\n" +
+        "- Project type (Photography / Videography / UX UI / Video Editor): \n" +
+        "- Expected timeline: \n" +
+        "- Brief details: \n\n" +
+        "Looking forward to hearing from you!\n\n" +
+        "Best regards,\n" +
+        (name || "[Your Name]") +
+        (senderEmail ? "\nEmail: " + senderEmail : "");
+    } else {
+      body =
+        "Chào Tường,\n\n" +
+        "Mình vừa xem Portfolio của bạn và muốn trao đổi về cơ hội hợp tác / dự án sắp tới.\n\n" +
+        "- Hạng mục quan tâm (Photography / Videography / UX UI / Video Editor): \n" +
+        "- Thời gian dự kiến: \n" +
+        "- Yêu cầu ngắn gọn: \n\n" +
+        "Mong sớm nhận được phản hồi từ bạn!\n\n" +
+        "Trân trọng,\n" +
+        (name || "[Tên của bạn]") +
+        (senderEmail ? "\nEmail: " + senderEmail : "");
+    }
+
+    return { subject: subject, body: body };
+  }
+
   function renderContactSection() {
     const lang = state.lang;
     const ui = config.ui[lang].contact;
     const email = config.profile.email;
+    const defaultDraft = buildPreFilledEmailDraft(lang, {});
 
     els.contactTitle.textContent = ui.title;
     els.contactLead.textContent = ui.lead;
     els.emailLabel.textContent = ui.emailLabel;
     els.contactEmail.textContent = email;
-    els.contactEmail.href = "mailto:" + email;
+    els.contactEmail.href = buildGmailComposeUrl(email, defaultDraft.subject, defaultDraft.body);
+    els.contactEmail.target = "_blank";
+    els.contactEmail.rel = "noopener noreferrer";
     els.copyEmailBtn.textContent = ui.copyBtn;
     els.socialsLabel.textContent = ui.socialsLabel;
 
@@ -1184,7 +1247,7 @@
       }
     });
 
-    // Contact Form
+    // Contact Form — Immediately open Gmail compose with a ready-to-send draft
     els.contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const formUi = config.ui[state.lang].contact.form;
@@ -1192,47 +1255,19 @@
       const email = els.inputEmail.value.trim();
       const subject = els.inputSubject.value.trim();
       const message = els.inputMessage.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      if (!name || !emailPattern.test(email) || !subject || !message) {
-        showToast(formUi.validationError);
-        return;
-      }
+      const draft = buildPreFilledEmailDraft(state.lang, {
+        name: name,
+        email: email,
+        subject: subject,
+        message: message
+      });
+      const gmailUrl = buildGmailComposeUrl(config.profile.email, draft.subject, draft.body);
 
-      if (isExternalHttpUrl(config.profile.formEndpoint)) {
-        els.submitBtn.disabled = true;
-        els.submitBtn.textContent = formUi.sending;
-        fetch(config.profile.formEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({ name: name, email: email, subject: subject, message: message })
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error("Request failed");
-            els.contactForm.reset();
-            showToast(formUi.endpointSuccessToast);
-          })
-          .catch(function () {
-            showToast(formUi.endpointErrorToast);
-          })
-          .finally(function () {
-            els.submitBtn.disabled = false;
-            els.submitBtn.textContent = formUi.submit;
-          });
-      } else {
-        const mailBody = message + "\n\n---\nFrom: " + name + " (" + email + ")";
-        const mailtoHref =
-          "mailto:" +
-          encodeURIComponent(config.profile.email) +
-          "?subject=" +
-          encodeURIComponent(subject) +
-          "&body=" +
-          encodeURIComponent(mailBody);
-        showToast(formUi.demoSentToast);
-        window.location.href = mailtoHref;
+      showToast(formUi.demoSentToast);
+      const popup = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      if (!popup) {
+        window.location.href = gmailUrl;
       }
     });
 

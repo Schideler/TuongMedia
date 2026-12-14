@@ -45,7 +45,7 @@ window.PORTFOLIO_DATA = {
     fullNameVi: "Nguyễn Như Tường",
     fullNameEn: "Nhu Tuong Nguyen",
     handle: "@tuongmedia.vn",
-    email: "contact@tuongmedia.vn",
+    email: "nguyennhutuong7890@gmail.com",
     phone: "+84 912 345 678",
     website: "tuongmedia.vn",
     avatar: "assets/avatar-placeholder.svg",
@@ -191,11 +191,11 @@ window.PORTFOLIO_DATA = {
           subjectPlaceholder: "Hợp tác dự án / Tuyển dụng...",
           messageLabel: "Nội dung",
           messagePlaceholder: "Mô tả ngắn về dự án, thời gian hoặc cơ hội bạn muốn trao đổi...",
-          note: "Phản hồi thường trong vòng 24 giờ làm việc.",
+          note: "Bấm Gửi tin nhắn để mở Gmail với bản thư soạn sẵn (phản hồi trong 24h).",
           submit: "Gửi tin nhắn",
           sending: "Đang gửi...",
           validationError: "Vui lòng điền đầy đủ thông tin và email hợp lệ.",
-          demoSentToast: "Đang mở ứng dụng email của bạn với nội dung đã soạn sẵn.",
+          demoSentToast: "Đang mở Gmail với bản thư đã soạn sẵn...",
           endpointSuccessToast: "Đã gửi tin nhắn thành công! Cảm ơn bạn đã liên hệ.",
           endpointErrorToast: "Không thể gửi qua server lúc này. Bạn có thể gửi email trực tiếp nhé."
         }
@@ -297,11 +297,11 @@ window.PORTFOLIO_DATA = {
           subjectPlaceholder: "Project inquiry / Full-time role...",
           messageLabel: "Message",
           messagePlaceholder: "Tell me briefly about your project, timeline, or opportunity...",
-          note: "Usually replies within 24 business hours.",
+          note: "Click Send Message to open a pre-filled Gmail draft (replies within 24h).",
           submit: "Send Message",
           sending: "Sending...",
           validationError: "Please fill out all fields with a valid email address.",
-          demoSentToast: "Opening your email client with the pre-filled message.",
+          demoSentToast: "Opening Gmail with a ready-to-send email draft...",
           endpointSuccessToast: "Message sent successfully! Thank you for reaching out.",
           endpointErrorToast: "Unable to send via server right now. Please email directly."
         }
