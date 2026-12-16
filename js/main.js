@@ -380,7 +380,7 @@
           renderWorkSection();
         }
         const workSec = document.getElementById("work");
-        if (workSec) workSec.scrollIntoView({ behavior: "smooth" });
+        if (workSec) smoothScrollToElement(workSec, 1100);
       });
       els.heroStickers.appendChild(btn);
     });
@@ -1183,7 +1183,130 @@
     }
   }
 
+  let activeScrollAnim = null;
+
+  function cancelSmoothScroll() {
+    if (!activeScrollAnim) return;
+    cancelAnimationFrame(activeScrollAnim.rafId);
+    activeScrollAnim.cleanup();
+    activeScrollAnim = null;
+  }
+
+  function smoothScrollToElement(targetEl, customDuration) {
+    if (!targetEl) return;
+    cancelSmoothScroll();
+
+    const headerEl = document.querySelector(".site-header");
+    const headerOffset = targetEl.id === "top" || targetEl.id === "hero"
+      ? 0
+      : (headerEl ? headerEl.offsetHeight : 72) + 16;
+
+    const startY = window.scrollY || window.pageYOffset || 0;
+    const rawTargetY = targetEl.id === "top"
+      ? 0
+      : targetEl.getBoundingClientRect().top + startY - headerOffset;
+    const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const targetY = Math.min(maxScrollY, Math.max(0, rawTargetY));
+    const distance = targetY - startY;
+
+    if (Math.abs(distance) < 2) return;
+
+    const duration =
+      typeof customDuration === "number"
+        ? customDuration
+        : Math.min(1150, Math.max(720, Math.abs(distance) * 0.45));
+
+    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+
+    function onUserInterrupt() {
+      cancelSmoothScroll();
+    }
+
+    function onKeyInterrupt(e) {
+      if (
+        e.key === "ArrowUp" ||
+        e.key === "ArrowDown" ||
+        e.key === "PageUp" ||
+        e.key === "PageDown" ||
+        e.key === "Home" ||
+        e.key === "End" ||
+        e.key === " "
+      ) {
+        cancelSmoothScroll();
+      }
+    }
+
+    window.addEventListener("wheel", onUserInterrupt, { passive: true });
+    window.addEventListener("touchstart", onUserInterrupt, { passive: true });
+    window.addEventListener("keydown", onKeyInterrupt);
+
+    function cleanup() {
+      document.documentElement.style.scrollBehavior = prevScrollBehavior;
+      window.removeEventListener("wheel", onUserInterrupt);
+      window.removeEventListener("touchstart", onUserInterrupt);
+      window.removeEventListener("keydown", onKeyInterrupt);
+    }
+
+    const startTime = performance.now();
+
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      // Smooth cubic ease-in-out: gentle start, steady glide, soft landing
+      const eased =
+        progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        activeScrollAnim.rafId = requestAnimationFrame(tick);
+      } else {
+        cleanup();
+        activeScrollAnim = null;
+        if (targetEl.id && history.replaceState) {
+          try {
+            history.replaceState(null, "", "#" + targetEl.id);
+          } catch (e) {}
+        }
+        if (targetEl.id === "work") {
+          const activeCard = targetEl.querySelector(".project-slide.is-active .project-card");
+          if (activeCard) {
+            activeCard.classList.remove("is-scroll-focus");
+            void activeCard.offsetWidth;
+            activeCard.classList.add("is-scroll-focus");
+            setTimeout(function () {
+              activeCard.classList.remove("is-scroll-focus");
+            }, 900);
+          }
+        }
+      }
+    }
+
+    activeScrollAnim = {
+      rafId: requestAnimationFrame(tick),
+      cleanup: cleanup
+    };
+  }
+
   function setupEvents() {
+    // Smooth eased scrolling for all in-page anchor links (including ▶ XEM DỰ ÁN)
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      const targetId = href.slice(1);
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      const isHeroWorkTrigger =
+        link.id === "hero-play-pill" || link.id === "hero-cta-primary";
+      smoothScrollToElement(targetEl, isHeroWorkTrigger ? 1150 : undefined);
+    });
+
     // Language Switcher
     els.langButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {

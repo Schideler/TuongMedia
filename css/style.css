@@ -1375,6 +1375,23 @@ button {
   border-color: var(--border-strong);
 }
 
+.project-card.is-scroll-focus {
+  animation: work-arrival-pulse 860ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes work-arrival-pulse {
+  0% {
+    transform: translateY(10px) scale(0.985);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.012);
+    border-color: var(--accent);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
 .project-slide.is-prev {
   z-index: 2;
   opacity: 0.38;
