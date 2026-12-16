@@ -3,14 +3,14 @@
    ========================================================================== */
 
 :root {
-  --cv-backdrop: #f2f9f6;
+  --cv-backdrop: #e5e5e5;
   --cv-paper: #ffffff;
-  --cv-ink: #0d0e10;
-  --cv-muted: #4c5258;
-  --cv-faint: #7b838b;
-  --cv-border: rgba(13, 14, 16, 0.14);
-  --cv-accent: #ff3b5c;
-  --cv-mint: #38c69a;
+  --cv-ink: #000000;
+  --cv-muted: #14213d;
+  --cv-faint: #4b5670;
+  --cv-border: rgba(20, 33, 61, 0.18);
+  --cv-accent: #14213d;
+  --cv-mint: #fca311;
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Lora", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
