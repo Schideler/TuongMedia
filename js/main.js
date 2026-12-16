@@ -170,6 +170,13 @@
     articleModalExcerpt: document.getElementById("article-modal-excerpt"),
     articleModalBody: document.getElementById("article-modal-body"),
 
+    // Ambient Background Music Dock
+    bgmDock: document.getElementById("bgm-dock"),
+    bgmToggle: document.getElementById("bgm-toggle"),
+    bgmLabel: document.getElementById("bgm-label"),
+    bgmSlider: document.getElementById("bgm-slider"),
+    bgmYtHost: document.getElementById("bgm-yt-host"),
+
     toast: document.getElementById("toast")
   };
 
@@ -355,6 +362,7 @@
     renderTestimonialsSection();
     renderContactSection();
     renderFooter();
+    updateBgmUi();
 
     if (state.activeModalProjectId) {
       openProjectModal(state.activeModalProjectId, false);
@@ -1632,11 +1640,242 @@
     window.addEventListener("resize", updateSpec, { passive: true });
   }
 
+  function extractYouTubeId(url) {
+    if (!url || typeof url !== "string") return null;
+    const trimmed = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : null;
+  }
+
+  const bgmState = {
+    enabled: false,
+    videoId: null,
+    player: null,
+    ready: false,
+    isPlaying: false,
+    userPaused: false,
+    volume: 10
+  };
+
+  function updateBgmUi() {
+    if (!bgmState.enabled || !els.bgmDock || !els.bgmLabel || !els.bgmToggle) return;
+    const isEn = state.lang === "en";
+    const activeLabel = isEn
+      ? (config.bgm && config.bgm.labelEn) || "BGM"
+      : (config.bgm && config.bgm.labelVi) || "Nhạc nền";
+    const pausedLabel = isEn ? "Play BGM" : "Bật nhạc";
+    const displayText = bgmState.isPlaying
+      ? activeLabel + " · " + bgmState.volume + "%"
+      : pausedLabel + " · " + bgmState.volume + "%";
+
+    els.bgmDock.classList.toggle("is-playing", bgmState.isPlaying);
+    els.bgmToggle.setAttribute("aria-pressed", String(bgmState.isPlaying));
+    els.bgmLabel.textContent = displayText;
+    if (els.bgmSlider && Number(els.bgmSlider.value) !== bgmState.volume) {
+      els.bgmSlider.value = String(bgmState.volume);
+    }
+  }
+
+  function setupBackgroundMusic() {
+    const bgmCfg = config.bgm;
+    if (!bgmCfg || bgmCfg.enabled === false || !els.bgmDock || !els.bgmYtHost) return;
+
+    const videoId = extractYouTubeId(bgmCfg.youtubeUrl);
+    if (!videoId) return;
+
+    const defaultVol = Math.min(100, Math.max(0, Number(bgmCfg.volume != null ? bgmCfg.volume : 10)));
+    let initialVol = defaultVol;
+    try {
+      const savedVol = localStorage.getItem("portfolio_bgm_vol");
+      if (savedVol !== null && !isNaN(Number(savedVol))) {
+        initialVol = Math.min(100, Math.max(0, Math.round(Number(savedVol))));
+      }
+    } catch (e) {}
+
+    bgmState.enabled = true;
+    bgmState.videoId = videoId;
+    bgmState.volume = initialVol;
+    els.bgmDock.hidden = false;
+    if (els.bgmSlider) els.bgmSlider.value = String(initialVol);
+    updateBgmUi();
+
+    function playAtConfiguredVolume() {
+      if (!bgmState.player || !bgmState.ready) return;
+      try {
+        if (bgmState.volume === 0) {
+          bgmState.volume = defaultVol || 10;
+        }
+        bgmState.player.unMute();
+        bgmState.player.setVolume(bgmState.volume);
+        bgmState.player.playVideo();
+      } catch (e) {}
+    }
+
+    function detachGestureUnlock() {
+      document.removeEventListener("pointerdown", onFirstGesture, true);
+      document.removeEventListener("keydown", onFirstGesture, true);
+    }
+
+    function onFirstGesture(e) {
+      if (bgmState.userPaused || bgmState.isPlaying) {
+        detachGestureUnlock();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("#bgm-dock")) {
+        return;
+      }
+      if (bgmState.ready) {
+        playAtConfiguredVolume();
+      }
+    }
+
+    document.addEventListener("pointerdown", onFirstGesture, true);
+    document.addEventListener("keydown", onFirstGesture, true);
+
+    if (els.bgmToggle) {
+      els.bgmToggle.addEventListener("click", function () {
+        if (!bgmState.ready) {
+          bgmState.userPaused = false;
+          showToast(
+            state.lang === "en"
+              ? "Loading background music..."
+              : "Đang tải nhạc nền, vui lòng chờ 1 giây..."
+          );
+          return;
+        }
+        if (bgmState.isPlaying) {
+          bgmState.userPaused = true;
+          detachGestureUnlock();
+          try {
+            bgmState.player.pauseVideo();
+          } catch (e) {}
+        } else {
+          bgmState.userPaused = false;
+          playAtConfiguredVolume();
+        }
+      });
+    }
+
+    if (els.bgmSlider) {
+      els.bgmSlider.addEventListener("input", function () {
+        const nextVol = Math.min(100, Math.max(0, Math.round(Number(els.bgmSlider.value))));
+        bgmState.volume = nextVol;
+        try {
+          localStorage.setItem("portfolio_bgm_vol", String(nextVol));
+        } catch (e) {}
+        if (bgmState.player && bgmState.ready) {
+          try {
+            bgmState.player.setVolume(nextVol);
+            if (nextVol === 0) {
+              bgmState.player.mute();
+            } else {
+              bgmState.player.unMute();
+              if (!bgmState.isPlaying && !bgmState.userPaused) {
+                bgmState.player.playVideo();
+              }
+            }
+          } catch (e) {}
+        }
+        updateBgmUi();
+      });
+    }
+
+    function mountYouTubePlayer() {
+      if (!window.YT || !window.YT.Player || bgmState.player) return;
+      const playerVars = {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        modestbranding: 1,
+        playlist: videoId,
+        playsinline: 1,
+        rel: 0
+      };
+      if (window.location && /^https?:/.test(window.location.protocol)) {
+        playerVars.origin = window.location.origin;
+      }
+
+      bgmState.player = new window.YT.Player("bgm-yt-host", {
+        width: "200",
+        height: "200",
+        videoId: videoId,
+        playerVars: playerVars,
+        events: {
+          onReady: function (event) {
+            bgmState.ready = true;
+            try {
+              event.target.setVolume(bgmState.volume);
+              if (!bgmState.userPaused) {
+                event.target.unMute();
+                event.target.playVideo();
+              }
+            } catch (e) {}
+            updateBgmUi();
+          },
+          onStateChange: function (event) {
+            if (!window.YT || !window.YT.PlayerState) return;
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              bgmState.isPlaying = true;
+              detachGestureUnlock();
+              try {
+                event.target.setVolume(bgmState.volume);
+              } catch (e) {}
+              updateBgmUi();
+            } else if (
+              event.data === window.YT.PlayerState.PAUSED ||
+              event.data === window.YT.PlayerState.CUED
+            ) {
+              bgmState.isPlaying = false;
+              updateBgmUi();
+            } else if (event.data === window.YT.PlayerState.ENDED) {
+              if (!bgmState.userPaused) {
+                try {
+                  event.target.seekTo(0, true);
+                  event.target.playVideo();
+                } catch (e) {}
+              }
+            }
+          },
+          onError: function () {
+            bgmState.isPlaying = false;
+            updateBgmUi();
+            showToast(
+              state.lang === "en"
+                ? "Unable to play embedded YouTube audio right now."
+                : "Trình duyệt không phát được nhạc nhúng YouTube lúc này."
+            );
+          }
+        }
+      });
+    }
+
+    if (window.YT && window.YT.Player) {
+      mountYouTubePlayer();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevReady === "function") prevReady();
+        mountYouTubePlayer();
+      };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+  }
+
   // Initialize
   renderAll();
   setupEvents();
   setupObservers();
   setupVisualEffects();
   startCanvasSpecReadout();
+  setupBackgroundMusic();
   setInterval(updateClock, 30000);
 })();

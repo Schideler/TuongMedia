@@ -17,6 +17,14 @@ window.PORTFOLIO_DATA = {
     testimonials: true
   },
 
+  bgm: {
+    enabled: true,
+    youtubeUrl: "https://www.youtube.com/watch?v=ZX2mjf9dFH8",
+    volume: 10, // Âm lượng mặc định 10%
+    labelVi: "Nhạc nền",
+    labelEn: "BGM"
+  },
+
   marquee: {
     vi: [
       "Photography",

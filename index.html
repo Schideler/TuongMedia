@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261216i" />
+  <link rel="stylesheet" href="css/style.css?v=20261216j" />
 
   <!-- Apply saved theme before paint to prevent flash -->
   <script>
@@ -544,11 +544,27 @@
     </div>
   </div>
 
+  <!-- Ambient Background Music Control (YouTube IFrame API, default 10% volume) -->
+  <div class="bgm-dock" id="bgm-dock" aria-label="Điều khiển nhạc nền" hidden>
+    <button type="button" class="bgm-toggle" id="bgm-toggle" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">
+      <span class="bgm-eq" aria-hidden="true">
+        <span class="bgm-bar"></span>
+        <span class="bgm-bar"></span>
+        <span class="bgm-bar"></span>
+      </span>
+      <span class="bgm-label" id="bgm-label">Nhạc nền · 10%</span>
+    </button>
+    <div class="bgm-volume-wrap">
+      <input type="range" class="bgm-slider" id="bgm-slider" min="0" max="100" value="10" aria-label="Âm lượng nhạc nền" />
+    </div>
+  </div>
+  <div class="bgm-yt-host" id="bgm-yt-host" aria-hidden="true"></div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts: Load config first so file:// works without CORS -->
-  <script src="js/portfolio-config.js?v=20261216h"></script>
-  <script src="js/main.js?v=20261216h"></script>
+  <script src="js/portfolio-config.js?v=20261216j"></script>
+  <script src="js/main.js?v=20261216j"></script>
 </body>
 </html>

@@ -2999,7 +2999,7 @@ button {
 }
 
 [data-theme="dark"] .gd-reg-corner--br {
-  bottom: 20px;
+  bottom: 78px;
 }
 
 [data-theme="dark"] .gd-crop-plus {
@@ -3377,6 +3377,189 @@ button {
   background: #fca311;
 }
 
+/* ==========================================================================
+   Floating Ambient Background Music Dock (#FFFFFF · #E5E5E5 · #FCA311 · #14213D · #000000)
+   ========================================================================== */
+
+.bgm-yt-host {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  left: -9999px;
+  bottom: 0;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgm-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 10px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 4px 4px 0 #14213d;
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease);
+}
+
+.bgm-dock[hidden] {
+  display: none;
+}
+
+.bgm-dock:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 5px 0 #fca311;
+}
+
+.bgm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.bgm-toggle:hover {
+  background: rgba(252, 163, 17, 0.16);
+}
+
+.bgm-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  width: 14px;
+}
+
+.bgm-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 1px;
+  background: #14213d;
+  transition: height 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.bgm-dock.is-playing .bgm-bar {
+  background: #fca311;
+  animation: bgm-eq-pulse 0.85s ease-in-out infinite alternate;
+}
+
+.bgm-dock.is-playing .bgm-bar:nth-child(2) {
+  animation-delay: 0.22s;
+  animation-duration: 0.68s;
+}
+
+.bgm-dock.is-playing .bgm-bar:nth-child(3) {
+  animation-delay: 0.42s;
+  animation-duration: 0.92s;
+}
+
+@keyframes bgm-eq-pulse {
+  0% { height: 4px; }
+  100% { height: 14px; }
+}
+
+.bgm-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.bgm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e5e5;
+  outline: none;
+  cursor: pointer;
+}
+
+.bgm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #fca311;
+  border: 1.5px solid #000000;
+  cursor: pointer;
+}
+
+.bgm-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #fca311;
+  border: 1.5px solid #000000;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .bgm-dock {
+  background: #14213d;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 4px 4px 0 #fca311;
+}
+
+[data-theme="dark"] .bgm-dock:hover {
+  border-color: #ffffff;
+  box-shadow: 5px 5px 0 #fca311;
+}
+
+[data-theme="dark"] .bgm-bar {
+  background: #e5e5e5;
+}
+
+[data-theme="dark"] .bgm-dock.is-playing .bgm-bar {
+  background: #fca311;
+}
+
+[data-theme="dark"] .bgm-slider {
+  background: rgba(229, 229, 229, 0.25);
+}
+
+[data-theme="dark"] .bgm-slider::-webkit-slider-thumb {
+  border-color: #ffffff;
+}
+
+[data-theme="dark"] .bgm-slider::-moz-range-thumb {
+  border-color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .bgm-dock {
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 8px;
+  }
+
+  .bgm-slider {
+    width: 48px;
+  }
+
+  .toast {
+    bottom: 68px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3421,6 +3604,8 @@ button {
   .contact-form,
   .hero-actions,
   .footer-top,
+  .bgm-dock,
+  .bgm-yt-host,
   .modal-backdrop,
   .toast {
     display: none !important;
