@@ -748,12 +748,6 @@ button {
   gap: clamp(14px, 2.2vw, 30px);
 }
 
-.wordmark-media-group {
-  display: inline-flex;
-  align-items: baseline;
-  white-space: nowrap;
-}
-
 .wordmark-play-wrap {
   display: flex;
   justify-content: center;
@@ -772,11 +766,6 @@ button {
 
 .studio-wordmark:hover .wordmark-outline {
   color: var(--text);
-}
-
-.wordmark-dot {
-  color: var(--accent-pop);
-  margin-left: 0.04em;
 }
 
 .play-pill {
@@ -2990,10 +2979,6 @@ button {
 [data-theme="dark"] .studio-wordmark:hover .wordmark-outline {
   color: #ff4229;
   -webkit-text-stroke-color: #ff4229;
-}
-
-[data-theme="dark"] .wordmark-dot {
-  color: #ff4229;
 }
 
 [data-theme="dark"] .play-pill {
