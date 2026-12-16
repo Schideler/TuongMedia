@@ -1192,9 +1192,20 @@
     activeScrollAnim = null;
   }
 
+  function setActiveNavLink(sectionId) {
+    if (!sectionId) return;
+    document.querySelectorAll(".site-nav .nav-link").forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("href") === "#" + sectionId);
+    });
+  }
+
   function smoothScrollToElement(targetEl, customDuration) {
     if (!targetEl) return;
     cancelSmoothScroll();
+
+    if (targetEl.id) {
+      setActiveNavLink(targetEl.id);
+    }
 
     const headerEl = document.querySelector(".site-header");
     const headerOffset = targetEl.id === "top" || targetEl.id === "hero"
@@ -1214,7 +1225,7 @@
     const duration =
       typeof customDuration === "number"
         ? customDuration
-        : Math.min(1150, Math.max(720, Math.abs(distance) * 0.45));
+        : Math.min(1550, Math.max(1050, 820 + Math.abs(distance) * 0.22));
 
     const prevScrollBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = "auto";
@@ -1252,11 +1263,11 @@
 
     function tick(now) {
       const progress = Math.min(1, (now - startTime) / duration);
-      // Smooth cubic ease-in-out: gentle start, steady glide, soft landing
+      // Silky quartic ease-in-out: gentle takeoff, smooth glide, feather-soft landing
       const eased =
         progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+          ? 8 * progress * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 4) / 2;
 
       window.scrollTo(0, startY + distance * eased);
 
@@ -1265,10 +1276,22 @@
       } else {
         cleanup();
         activeScrollAnim = null;
-        if (targetEl.id && history.replaceState) {
-          try {
-            history.replaceState(null, "", "#" + targetEl.id);
-          } catch (e) {}
+        if (targetEl.id) {
+          setActiveNavLink(targetEl.id);
+          if (history.replaceState) {
+            try {
+              history.replaceState(null, "", "#" + targetEl.id);
+            } catch (e) {}
+          }
+        }
+        const headingGroup = targetEl.querySelector(".section-heading-group");
+        if (headingGroup) {
+          headingGroup.classList.remove("is-section-arrived");
+          void headingGroup.offsetWidth;
+          headingGroup.classList.add("is-section-arrived");
+          setTimeout(function () {
+            headingGroup.classList.remove("is-section-arrived");
+          }, 900);
         }
         if (targetEl.id === "work") {
           const activeCard = targetEl.querySelector(".project-slide.is-active .project-card");
@@ -1291,7 +1314,7 @@
   }
 
   function setupEvents() {
-    // Smooth eased scrolling for all in-page anchor links (including ▶ XEM DỰ ÁN)
+    // Smooth eased scrolling for all in-page anchor links (navbar, ▶ XEM DỰ ÁN, footer, etc.)
     document.addEventListener("click", function (e) {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -1302,9 +1325,13 @@
       if (!targetEl) return;
 
       e.preventDefault();
+      if (!els.mobileDrawer.hidden && link.closest("#mobile-drawer")) {
+        els.mobileDrawer.hidden = true;
+        els.menuToggle.setAttribute("aria-expanded", "false");
+      }
       const isHeroWorkTrigger =
         link.id === "hero-play-pill" || link.id === "hero-cta-primary";
-      smoothScrollToElement(targetEl, isHeroWorkTrigger ? 1150 : undefined);
+      smoothScrollToElement(targetEl, isHeroWorkTrigger ? 1200 : undefined);
     });
 
     // Language Switcher
@@ -1517,12 +1544,10 @@
       const sections = document.querySelectorAll("main section[id]");
       const navObserver = new IntersectionObserver(
         function (entries) {
+          if (activeScrollAnim) return;
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              const id = entry.target.id;
-              document.querySelectorAll(".site-nav .nav-link").forEach(function (link) {
-                link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
-              });
+              setActiveNavLink(entry.target.id);
             }
           });
         },
