@@ -55,10 +55,10 @@ window.PORTFOLIO_DATA = {
     formEndpoint: "", // Tùy chọn: dán URL Formspree hoặc Web3Forms để nhận tin nhắn trực tiếp
 
     socials: [
-      { label: "GitHub", url: "https://github.com/" },
-      { label: "LinkedIn", url: "https://linkedin.com/" },
-      { label: "Behance", url: "https://behance.net/" },
-      { label: "Dribbble", url: "https://dribbble.com/" }
+      { label: "GitHub", url: "https://github.com/Schideler" },
+      { label: "Facebook", url: "https://www.facebook.com/" },
+      { label: "Instagram", url: "https://www.instagram.com/" },
+      { label: "Behance", url: "https://www.behance.net/" }
     ],
 
     vi: {
