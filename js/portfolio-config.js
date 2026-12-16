@@ -56,9 +56,9 @@ window.PORTFOLIO_DATA = {
 
     socials: [
       { label: "GitHub", url: "https://github.com/Schideler" },
-      { label: "Facebook", url: "https://www.facebook.com/" },
-      { label: "Instagram", url: "https://www.instagram.com/" },
-      { label: "Behance", url: "https://www.behance.net/" }
+      { label: "Facebook", url: "https://www.facebook.com/nhutuongnnt/" },
+      { label: "Instagram", url: "https://www.instagram.com/itizmer/" },
+      { label: "Behance", url: "https://www.behance.net/nguyntng108" }
     ],
 
     vi: {
