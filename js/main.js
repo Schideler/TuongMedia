@@ -1621,23 +1621,15 @@
     }
   }
 
-  function startViewfinderTimecode() {
+  function startCanvasSpecReadout() {
     if (!els.heroTimecode) return;
-    let frameCount = 0;
-    function pad2(num) {
-      return num < 10 ? "0" + num : String(num);
+    function updateSpec() {
+      const w = Math.round(window.innerWidth || 1440);
+      const h = Math.round(window.innerHeight || 900);
+      els.heroTimecode.textContent = "CANVAS " + w + "×" + h + " · 300DPI";
     }
-    function tick() {
-      frameCount += 3;
-      const totalSeconds = Math.floor(frameCount / 24);
-      const frames = frameCount % 24;
-      const secs = totalSeconds % 60;
-      const mins = Math.floor(totalSeconds / 60) % 60;
-      els.heroTimecode.textContent =
-        "24FPS · 00:" + pad2(mins) + ":" + pad2(secs) + ":" + pad2(frames);
-    }
-    tick();
-    setInterval(tick, 125);
+    updateSpec();
+    window.addEventListener("resize", updateSpec, { passive: true });
   }
 
   // Initialize
@@ -1645,6 +1637,6 @@
   setupEvents();
   setupObservers();
   setupVisualEffects();
-  startViewfinderTimecode();
+  startCanvasSpecReadout();
   setInterval(updateClock, 30000);
 })();

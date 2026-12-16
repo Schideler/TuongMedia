@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261216g" />
+  <link rel="stylesheet" href="css/style.css?v=20261216h" />
 
   <!-- Apply saved theme before paint to prevent flash -->
   <script>
@@ -78,7 +78,7 @@
     </div>
     <div class="gd-reg-corner gd-reg-corner--tr">
       <span class="gd-crop-plus">+</span>
-      <span class="gd-crop-code">GRID 12C · 24FPS</span>
+      <span class="gd-crop-code">GRID 12C · 300DPI</span>
     </div>
     <div class="gd-reg-corner gd-reg-corner--br">
       <span class="gd-crop-code">PRINT PROOF · 01/26</span>
@@ -147,38 +147,52 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section — Original Tường Media Director's Viewfinder -->
+    <!-- Hero Section — Graphic Design Artboard & Brand Identity Specimen -->
     <section class="hero section" id="hero">
       <div class="container">
-        <div class="viewfinder-stage">
-          <!-- Camera viewfinder corner brackets -->
+        <div class="viewfinder-stage artboard-stage">
+          <!-- Vector Artboard Transform Corner Handles -->
           <span class="vf-bracket vf-bracket--tl" aria-hidden="true"></span>
           <span class="vf-bracket vf-bracket--tr" aria-hidden="true"></span>
           <span class="vf-bracket vf-bracket--bl" aria-hidden="true"></span>
           <span class="vf-bracket vf-bracket--br" aria-hidden="true"></span>
 
-          <!-- Top HUD Strip (REC + Live Timecode) -->
+          <!-- Top Artboard Spec Bar (CMYK Registration + Domain + Live Canvas Size) -->
           <div class="vf-hud">
             <span class="vf-rec">
-              <span class="vf-rec-dot" aria-hidden="true"></span>
-              <span>REC · STUDIO 2026</span>
+              <span class="cmyk-marks" aria-hidden="true">
+                <span class="cmyk-dot cmyk-dot--c"></span>
+                <span class="cmyk-dot cmyk-dot--m"></span>
+                <span class="cmyk-dot cmyk-dot--y"></span>
+                <span class="cmyk-dot cmyk-dot--k"></span>
+              </span>
+              <span>ARTBOARD 01 · STUDIO 2026</span>
             </span>
             <span class="mono-meta vf-domain">TUONGMEDIA.VN</span>
-            <span class="mono-meta vf-timecode" id="hero-timecode">24FPS · 00:00:00:00</span>
+            <span class="mono-meta vf-timecode" id="hero-timecode">CANVAS · 300DPI · CMYK</span>
           </div>
 
           <div class="poster-content">
-            <!-- Original Kinetic Typographic Wordmark: TƯỜNG MEDIA with ▶ XEM DỰ ÁN centered below -->
-            <h1 class="studio-wordmark" aria-label="Tường Media — Creative Portfolio 2026">
-              <span class="wordmark-row wordmark-row--inline">
-                <span class="wordmark-solid" id="hero-wordmark-top">TƯỜNG</span>
-                <span class="wordmark-outline" id="hero-wordmark-bottom">MEDIA</span>
-              </span>
-            </h1>
+            <!-- Graphic Design Vector Bounding-Box Wordmark -->
+            <div class="wordmark-frame">
+              <span class="wm-node wm-node--tl" aria-hidden="true"></span>
+              <span class="wm-node wm-node--tr" aria-hidden="true"></span>
+              <span class="wm-node wm-node--bl" aria-hidden="true"></span>
+              <span class="wm-node wm-node--br" aria-hidden="true"></span>
+              <span class="wm-spec-tag wm-spec-tag--top" aria-hidden="true">TYPE · ANTON / DISPLAY</span>
+              <span class="wm-spec-tag wm-spec-tag--bottom" aria-hidden="true">SWISS GRID · 12 COL</span>
+
+              <h1 class="studio-wordmark" aria-label="Tường Media — Creative Portfolio 2026">
+                <span class="wordmark-row wordmark-row--inline">
+                  <span class="wordmark-solid" id="hero-wordmark-top">TƯỜNG</span>
+                  <span class="wordmark-outline" id="hero-wordmark-bottom">MEDIA</span>
+                </span>
+              </h1>
+            </div>
 
             <div class="wordmark-play-wrap">
               <a href="#work" class="play-pill" id="hero-play-pill" aria-label="Xem dự án tiêu biểu">
-                <span class="play-pill-icon" aria-hidden="true">▶</span>
+                <span class="play-pill-icon" aria-hidden="true">↓</span>
                 <span class="play-pill-text" id="hero-play-label">XEM DỰ ÁN</span>
               </a>
             </div>
@@ -191,12 +205,11 @@
               Tường Media kết hợp tư duy hình ảnh, thiết kế hệ thống và kỹ thuật web hiện đại.
             </p>
 
-            <!-- Interactive Editing Timeline Discipline Tracks -->
-            <div class="studio-timeline" id="hero-timeline" aria-label="Lĩnh vực chuyên môn">
-              <div class="timeline-ruler" aria-hidden="true">
-                <span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span>
+            <!-- Interactive Graphic Design Drafting Ruler & Swatch Discipline Dock -->
+            <div class="studio-timeline design-dock" id="hero-timeline" aria-label="Lĩnh vực chuyên môn">
+              <div class="timeline-ruler design-ruler" aria-hidden="true">
+                <span>0mm</span><span>50mm</span><span>100mm</span><span>150mm</span><span>200mm</span>
               </div>
-              <div class="timeline-playhead" aria-hidden="true"></div>
               <div class="timeline-tracks" id="hero-stickers"></div>
             </div>
 
@@ -535,7 +548,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts: Load config first so file:// works without CORS -->
-  <script src="js/portfolio-config.js?v=20261216f"></script>
-  <script src="js/main.js?v=20261216"></script>
+  <script src="js/portfolio-config.js?v=20261216h"></script>
+  <script src="js/main.js?v=20261216h"></script>
 </body>
 </html>

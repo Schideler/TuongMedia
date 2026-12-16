@@ -33,10 +33,10 @@ window.PORTFOLIO_DATA = {
   },
 
   timelineClips: [
-    { code: "V1", label: "Photography", style: "mint", categoryKey: "photography" },
-    { code: "V2", label: "Videography", style: "coral", categoryKey: "videographer" },
-    { code: "UI", label: "UX / UI Design", style: "ink", categoryKey: "ux-ui-project" },
-    { code: "FX", label: "Video Editor", style: "outline", categoryKey: "videographer" }
+    { code: "01", label: "Photography", style: "mint", categoryKey: "photography" },
+    { code: "02", label: "Videography", style: "coral", categoryKey: "videographer" },
+    { code: "03", label: "UX / UI Design", style: "ink", categoryKey: "ux-ui-project" },
+    { code: "04", label: "Video Editor", style: "outline", categoryKey: "videographer" }
   ],
 
   profile: {

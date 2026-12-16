@@ -592,7 +592,7 @@ button {
 }
 
 /* ==========================================================================
-   Hero Section — Original Tường Media Director's Viewfinder
+   Hero Section — Graphic Design Artboard & Brand Identity Specimen
    ========================================================================== */
 
 .hero {
@@ -603,107 +603,100 @@ button {
 .viewfinder-stage {
   position: relative;
   padding: clamp(24px, 3.8vw, 44px) clamp(18px, 4vw, 52px) clamp(28px, 4vw, 46px);
-  border-radius: 28px;
+  border-radius: 16px;
   border: 2px solid var(--text);
   background-color: var(--stage-bg);
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(255, 59, 92, 0.16), transparent 44%),
-    radial-gradient(circle at 88% 20%, rgba(34, 211, 168, 0.2), transparent 46%),
-    radial-gradient(circle at 80% 88%, rgba(250, 204, 21, 0.18), transparent 42%),
-    radial-gradient(circle at 18% 84%, rgba(37, 99, 235, 0.14), transparent 44%),
-    radial-gradient(circle, var(--grid-dot) 1.15px, transparent 1.15px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+    linear-gradient(to right, rgba(13, 14, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 14, 16, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 12% 16%, rgba(255, 59, 92, 0.1), transparent 40%),
+    radial-gradient(circle at 88% 84%, rgba(37, 99, 235, 0.1), transparent 42%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
   box-shadow: var(--stage-shadow);
-  overflow: hidden;
+  overflow: visible;
 }
 
-/* Camera Crop-Mark Brackets */
+/* Vector Artboard Corner Selection Handles (Illustrator / Figma aesthetic) */
 .vf-bracket {
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: 12px;
+  height: 12px;
+  background: var(--bg);
+  border: 2px solid var(--text);
   pointer-events: none;
-  border-color: var(--text);
-  border-style: solid;
-  border-width: 0;
-  opacity: 0.72;
+  z-index: 4;
+  transition: background-color 240ms var(--ease), border-color 240ms var(--ease), transform 240ms var(--ease);
+}
+
+.viewfinder-stage:hover .vf-bracket {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.12);
 }
 
 .vf-bracket--tl {
-  top: 16px;
-  left: 16px;
-  border-top-width: 2.5px;
-  border-left-width: 2.5px;
-  border-top-left-radius: 6px;
+  top: -6px;
+  left: -6px;
 }
 
 .vf-bracket--tr {
-  top: 16px;
-  right: 16px;
-  border-top-width: 2.5px;
-  border-right-width: 2.5px;
-  border-top-right-radius: 6px;
+  top: -6px;
+  right: -6px;
 }
 
 .vf-bracket--bl {
-  bottom: 16px;
-  left: 16px;
-  border-bottom-width: 2.5px;
-  border-left-width: 2.5px;
-  border-bottom-left-radius: 6px;
+  bottom: -6px;
+  left: -6px;
 }
 
 .vf-bracket--br {
-  bottom: 16px;
-  right: 16px;
-  border-bottom-width: 2.5px;
-  border-right-width: 2.5px;
-  border-bottom-right-radius: 6px;
+  bottom: -6px;
+  right: -6px;
 }
 
-/* Top Viewfinder HUD */
+/* Top Artboard Specification Bar */
 .vf-hud {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding-bottom: 18px;
-  margin-bottom: clamp(20px, 3vw, 34px);
-  border-bottom: 1px dashed var(--border-strong);
+  padding-bottom: 16px;
+  margin-bottom: clamp(26px, 3.6vw, 42px);
+  border-bottom: 1.5px solid var(--border-strong);
 }
 
 .vf-rec {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--text);
 }
 
-.vf-rec-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: rec-blink 1.4s ease-in-out infinite;
+/* Classic CMYK 4-Color Print Registration Swatches */
+.cmyk-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-@keyframes rec-blink {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-  50% {
-    opacity: 0.35;
-    box-shadow: 0 0 0 0 transparent;
-  }
+.cmyk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
 }
+
+.cmyk-dot--c { background: #06b6d4; }
+.cmyk-dot--m { background: #ec4899; }
+.cmyk-dot--y { background: #facc15; }
+.cmyk-dot--k { background: var(--text); }
 
 .vf-domain {
   font-weight: 600;
@@ -712,8 +705,12 @@ button {
 
 .vf-timecode {
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--text);
   font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
 }
 
 .poster-content {
@@ -725,13 +722,77 @@ button {
   text-align: center;
 }
 
-/* Original Kinetic Studio Wordmark: TƯỜNG MEDIA. centered cleanly with [▶ XEM DỰ ÁN] below */
+/* Graphic Design Vector Bounding-Box Frame around TƯỜNG MEDIA */
+.wordmark-frame {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  padding: clamp(14px, 2.2vw, 24px) clamp(22px, 3.8vw, 46px);
+  margin: 4px 0 clamp(22px, 2.8vw, 30px);
+  border: 1.5px dashed var(--border-strong);
+  transition: border-color 280ms var(--ease), background-color 280ms var(--ease);
+}
+
+.wordmark-frame:hover {
+  border-color: var(--accent);
+  border-style: solid;
+  background: var(--accent-soft);
+}
+
+.wm-node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  transition: background-color 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.wordmark-frame:hover .wm-node {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+
+.wm-node--tl { top: -4.5px; left: -4.5px; }
+.wm-node--tr { top: -4.5px; right: -4.5px; }
+.wm-node--bl { bottom: -4.5px; left: -4.5px; }
+.wm-node--br { bottom: -4.5px; right: -4.5px; }
+
+.wm-spec-tag {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.wm-spec-tag--top {
+  top: -11px;
+  left: 14px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.wm-spec-tag--bottom {
+  bottom: -11px;
+  right: 14px;
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+
+/* Original Kinetic Studio Wordmark: TƯỜNG MEDIA centered cleanly inside Vector Frame */
 .studio-wordmark {
-  margin: 0 0 clamp(20px, 2.6vw, 28px);
+  margin: 0;
   font-family: var(--font-wordmark);
-  font-size: clamp(3.3rem, 9.4vw, 8rem);
+  font-size: clamp(3rem, 8.8vw, 7.6rem);
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.04;
   letter-spacing: 0.03em;
   color: var(--text);
   display: flex;
@@ -764,6 +825,7 @@ button {
   transition: color 320ms var(--ease);
 }
 
+.wordmark-frame:hover .wordmark-outline,
 .studio-wordmark:hover .wordmark-outline {
   color: var(--text);
 }
@@ -798,8 +860,9 @@ button {
   height: 24px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.22);
-  font-size: 11px;
-  padding-left: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .hero-tagline {
@@ -830,61 +893,41 @@ button {
   margin-inline: auto;
 }
 
-/* Interactive Editing Timeline Discipline Tracks */
+/* Graphic Design Drafting Ruler & Interactive Swatch Discipline Dock */
 .studio-timeline {
   position: relative;
   width: min(100%, 760px);
   margin: 0 auto 28px;
-  padding: 12px 16px 16px;
-  border-radius: 20px;
-  border: 1.5px solid var(--border-strong);
+  padding: 0 16px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--text);
   background: var(--bg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 5px 5px 0 var(--border-strong);
   overflow: hidden;
   text-align: left;
 }
 
 .timeline-ruler {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 8px 0 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
   color: var(--text-faint);
-}
-
-.timeline-playhead {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  background: var(--accent);
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0.72;
-  animation: playhead-sweep 11s ease-in-out infinite alternate;
-}
-
-.timeline-playhead::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -5px;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 8px solid var(--accent);
-}
-
-@keyframes playhead-sweep {
-  from {
-    transform: translate3d(24px, 0, 0);
-  }
-  to {
-    transform: translate3d(680px, 0, 0);
-  }
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border-strong) 0,
+    var(--border-strong) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  background-position: bottom left;
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
 }
 
 .timeline-tracks {
@@ -2955,9 +2998,39 @@ button {
 }
 
 [data-theme="dark"] .vf-bracket {
+  background: #0b0b0c;
   border-color: #ff4229;
   border-radius: 0;
-  opacity: 0.95;
+}
+
+[data-theme="dark"] .viewfinder-stage:hover .vf-bracket {
+  background: #ff4229;
+  border-color: #f4f1ea;
+}
+
+[data-theme="dark"] .wordmark-frame {
+  border-color: rgba(244, 241, 234, 0.28);
+}
+
+[data-theme="dark"] .wordmark-frame:hover {
+  border-color: #ff4229;
+  background: rgba(255, 66, 41, 0.06);
+}
+
+[data-theme="dark"] .wm-node {
+  background: #0b0b0c;
+  border-color: #ff4229;
+}
+
+[data-theme="dark"] .wm-spec-tag--top {
+  background: #ff4229;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .wm-spec-tag--bottom {
+  background: #0b0b0c;
+  color: #9f9c95;
+  border-color: rgba(244, 241, 234, 0.28);
 }
 
 [data-theme="dark"] .vf-hud {
@@ -2976,6 +3049,7 @@ button {
   transition: color 260ms var(--ease), -webkit-text-stroke-color 260ms var(--ease);
 }
 
+[data-theme="dark"] .wordmark-frame:hover .wordmark-outline,
 [data-theme="dark"] .studio-wordmark:hover .wordmark-outline {
   color: #ff4229;
   -webkit-text-stroke-color: #ff4229;
@@ -2999,20 +3073,12 @@ button {
   color: #f4f1ea;
 }
 
-/* Cohesive Monochrome + Vermilion Editorial Editing Timeline */
+/* Cohesive Monochrome + Vermilion Graphic Design Swatch Dock */
 [data-theme="dark"] .studio-timeline {
   border-radius: 10px;
   background: #0b0b0c;
-  border: 1.5px solid rgba(244, 241, 234, 0.24);
-  box-shadow: none;
-}
-
-[data-theme="dark"] .timeline-playhead {
-  background: #ff4229;
-}
-
-[data-theme="dark"] .timeline-playhead::before {
-  border-top-color: #ff4229;
+  border: 1.5px solid rgba(244, 241, 234, 0.28);
+  box-shadow: 5px 5px 0 rgba(255, 66, 41, 0.35);
 }
 
 [data-theme="dark"] .timeline-clip {
