@@ -724,19 +724,18 @@ button {
   text-align: center;
 }
 
-/* Original Kinetic Studio Wordmark: TƯỜNG [Aperture] / [▶ SHOWREEL] MEDIA. */
+/* Original Kinetic Studio Wordmark: TƯỜNG MEDIA. [Aperture] with [▶ XEM DỰ ÁN] centered below */
 .studio-wordmark {
-  margin: 0 0 18px;
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 9.2vw, 7.2rem);
+  font-size: clamp(2.25rem, 6.8vw, 5.6rem);
   font-weight: 700;
-  line-height: 0.96;
+  line-height: 1;
   letter-spacing: -0.04em;
   color: var(--text);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.2vw, 14px);
 }
 
 .wordmark-row {
@@ -744,7 +743,19 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2vw, 26px);
+  gap: clamp(10px, 1.8vw, 24px);
+}
+
+.wordmark-media-group {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.wordmark-play-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 clamp(18px, 2.4vw, 24px);
 }
 
 .wordmark-solid {
@@ -753,7 +764,7 @@ button {
 
 .wordmark-outline {
   color: transparent;
-  -webkit-text-stroke: clamp(1.8px, 0.25vw, 3px) var(--text);
+  -webkit-text-stroke: clamp(1.6px, 0.22vw, 2.8px) var(--text);
   transition: color 320ms var(--ease);
 }
 
@@ -763,14 +774,14 @@ button {
 
 .wordmark-dot {
   color: var(--accent-pop);
-  margin-left: -0.18em;
+  margin-left: 0.02em;
 }
 
 .aperture-emblem {
   display: inline-grid;
   place-items: center;
-  width: 0.78em;
-  height: 0.78em;
+  width: 0.68em;
+  height: 0.68em;
   color: var(--accent-pop);
   transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1), color 280ms var(--ease);
 }
