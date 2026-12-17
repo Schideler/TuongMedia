@@ -170,6 +170,14 @@
     articleModalExcerpt: document.getElementById("article-modal-excerpt"),
     articleModalBody: document.getElementById("article-modal-body"),
 
+    // Opening Motion-Graphics Intro
+    siteIntro: document.getElementById("site-intro"),
+    introFlashWord: document.getElementById("intro-flash-word"),
+    introCounter: document.getElementById("intro-counter"),
+    introProgressFill: document.getElementById("intro-progress-fill"),
+    introSkip: document.getElementById("intro-skip"),
+    replayIntroBtn: document.getElementById("replay-intro-btn"),
+
     // Ambient Background Music Dock
     bgmDock: document.getElementById("bgm-dock"),
     bgmToggle: document.getElementById("bgm-toggle"),
@@ -971,6 +979,12 @@
     els.footerCopy.textContent = ui.copy;
     els.footerCvLink.textContent = ui.cvLink;
     els.footerTop.textContent = ui.backToTop;
+    if (els.replayIntroBtn) {
+      els.replayIntroBtn.textContent = state.lang === "en" ? "↻ Replay Intro" : "↻ Xem lại Intro";
+    }
+    if (els.introSkip) {
+      els.introSkip.textContent = state.lang === "en" ? "Skip →" : "Bỏ qua →";
+    }
     updateClock();
   }
 
@@ -1870,6 +1884,147 @@
     }
   }
 
+  function setupOpeningIntro() {
+    if (!els.siteIntro) {
+      document.body.classList.remove("intro-active");
+      return;
+    }
+
+    const introRuntime = {
+      rafId: null,
+      timers: [],
+      isRunning: false,
+      isExiting: false
+    };
+
+    function clearIntroTimers() {
+      if (introRuntime.rafId) {
+        cancelAnimationFrame(introRuntime.rafId);
+        introRuntime.rafId = null;
+      }
+      introRuntime.timers.forEach(function (id) {
+        clearTimeout(id);
+      });
+      introRuntime.timers = [];
+    }
+
+    function dismissIntro() {
+      if (introRuntime.isExiting || els.siteIntro.hidden) return;
+      introRuntime.isExiting = true;
+      introRuntime.isRunning = false;
+      clearIntroTimers();
+
+      if (els.introCounter) els.introCounter.textContent = "100%";
+      if (els.introProgressFill) els.introProgressFill.style.transform = "scaleX(1)";
+
+      document.body.classList.remove("intro-active");
+      els.siteIntro.classList.add("is-exiting");
+
+      const finishId = setTimeout(function () {
+        els.siteIntro.hidden = true;
+        els.siteIntro.classList.remove("is-playing", "is-exiting");
+        introRuntime.isExiting = false;
+      }, 920);
+      introRuntime.timers.push(finishId);
+    }
+
+    function playOpeningIntro() {
+      clearIntroTimers();
+      introRuntime.isRunning = true;
+      introRuntime.isExiting = false;
+
+      const flashList =
+        (config.marquee && config.marquee[state.lang] && config.marquee[state.lang].length)
+          ? config.marquee[state.lang].slice(0, 4)
+          : ["Photography", "Videography", "UX UI Design", "Video Editor"];
+
+      if (els.introSkip) {
+        els.introSkip.textContent = state.lang === "en" ? "Skip →" : "Bỏ qua →";
+      }
+      if (els.introCounter) els.introCounter.textContent = "00%";
+      if (els.introProgressFill) els.introProgressFill.style.transform = "scaleX(0)";
+      if (els.introFlashWord) {
+        els.introFlashWord.textContent = flashList[0];
+        els.introFlashWord.classList.remove("is-pulse");
+      }
+
+      document.body.classList.add("intro-active");
+      els.siteIntro.hidden = false;
+      els.siteIntro.classList.remove("is-playing", "is-exiting");
+      void els.siteIntro.offsetWidth;
+      els.siteIntro.classList.add("is-playing");
+
+      // Phase 1: Rapid rhythmic kinetic discipline flash (like a motion-graphics bumper)
+      flashList.forEach(function (label, idx) {
+        if (idx === 0) return;
+        const tid = setTimeout(function () {
+          if (!els.introFlashWord || !introRuntime.isRunning) return;
+          els.introFlashWord.textContent = label;
+          els.introFlashWord.classList.add("is-pulse");
+          const clearPulse = setTimeout(function () {
+            if (els.introFlashWord) els.introFlashWord.classList.remove("is-pulse");
+          }, 110);
+          introRuntime.timers.push(clearPulse);
+        }, idx * 175);
+        introRuntime.timers.push(tid);
+      });
+
+      const finalBadgeId = setTimeout(function () {
+        if (!els.introFlashWord || !introRuntime.isRunning) return;
+        els.introFlashWord.textContent =
+          state.lang === "en" ? "GRAPHIC DESIGN · PORTFOLIO" : "GRAPHIC DESIGN · PORTFOLIO";
+      }, flashList.length * 175 + 40);
+      introRuntime.timers.push(finalBadgeId);
+
+      // Smooth 00% -> 100% progress bar & numeric counter
+      const progressDuration = 2200;
+      const startTime = performance.now();
+
+      function stepProgress(now) {
+        if (!introRuntime.isRunning) return;
+        const raw = Math.min(1, (now - startTime) / progressDuration);
+        const eased = 1 - Math.pow(1 - raw, 2.2);
+        const pct = Math.min(100, Math.round(eased * 100));
+        if (els.introCounter) {
+          els.introCounter.textContent = (pct < 10 ? "0" : "") + pct + "%";
+        }
+        if (els.introProgressFill) {
+          els.introProgressFill.style.transform = "scaleX(" + eased.toFixed(4) + ")";
+        }
+        if (raw < 1) {
+          introRuntime.rafId = requestAnimationFrame(stepProgress);
+        }
+      }
+      introRuntime.rafId = requestAnimationFrame(stepProgress);
+
+      // Phase 3: Auto-lift dual-layer shutter into the live portfolio
+      const autoExitId = setTimeout(dismissIntro, 2400);
+      introRuntime.timers.push(autoExitId);
+    }
+
+    if (els.introSkip) {
+      els.introSkip.addEventListener("click", dismissIntro);
+    }
+
+    if (els.replayIntroBtn) {
+      els.replayIntroBtn.addEventListener("click", function () {
+        cancelSmoothScroll();
+        window.scrollTo(0, 0);
+        playOpeningIntro();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!introRuntime.isRunning) return;
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        dismissIntro();
+      }
+    });
+
+    playOpeningIntro();
+  }
+
   // Initialize
   renderAll();
   setupEvents();
@@ -1877,5 +2032,6 @@
   setupVisualEffects();
   startCanvasSpecReadout();
   setupBackgroundMusic();
+  setupOpeningIntro();
   setInterval(updateClock, 30000);
 })();

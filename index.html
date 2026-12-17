@@ -30,7 +30,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261216j" />
+  <link rel="stylesheet" href="css/style.css?v=20261217" />
+  <noscript><style>#site-intro{display:none!important;}</style></noscript>
 
   <!-- Apply saved theme before paint to prevent flash -->
   <script>
@@ -46,7 +47,58 @@
     })();
   </script>
 </head>
-<body>
+<body class="intro-active">
+  <!-- Opening Graphic Design Motion Intro (Video-Style Bumper before entering Portfolio) -->
+  <div class="site-intro" id="site-intro" aria-label="Intro Tường Media">
+    <div class="intro-blade" aria-hidden="true"></div>
+    <div class="intro-curtain">
+      <div class="intro-grid" aria-hidden="true"></div>
+      <span class="intro-axis intro-axis--h" aria-hidden="true"></span>
+      <span class="intro-axis intro-axis--v" aria-hidden="true"></span>
+
+      <div class="intro-top">
+        <div class="intro-palette-bar" aria-hidden="true">
+          <span class="ip-1"></span>
+          <span class="ip-2"></span>
+          <span class="ip-3"></span>
+          <span class="ip-4"></span>
+          <span class="ip-5"></span>
+        </div>
+        <span class="intro-meta">ARTBOARD 00 // INTRO</span>
+        <span class="intro-counter" id="intro-counter">00%</span>
+      </div>
+
+      <div class="intro-stage">
+        <div class="intro-flash-wrap">
+          <span class="intro-flash-word" id="intro-flash-word">PHOTOGRAPHY</span>
+        </div>
+
+        <div class="intro-brand-box">
+          <span class="intro-node intro-node--tl" aria-hidden="true"></span>
+          <span class="intro-node intro-node--tr" aria-hidden="true"></span>
+          <span class="intro-node intro-node--bl" aria-hidden="true"></span>
+          <span class="intro-node intro-node--br" aria-hidden="true"></span>
+          <span class="intro-wipe-block" aria-hidden="true"></span>
+          <div class="intro-wordmark-clip">
+            <span class="intro-wordmark">
+              <span class="intro-wm-solid">TƯỜNG</span>
+              <span class="intro-wm-accent">MEDIA</span>
+            </span>
+          </div>
+        </div>
+
+        <p class="intro-sub">CREATIVE STUDIO · GRAPHIC DESIGN · PORTFOLIO 2026</p>
+      </div>
+
+      <div class="intro-bottom">
+        <span class="intro-domain">TUONGMEDIA.VN</span>
+        <div class="intro-progress-track" aria-hidden="true">
+          <span class="intro-progress-fill" id="intro-progress-fill"></span>
+        </div>
+        <button type="button" class="intro-skip" id="intro-skip">Bỏ qua →</button>
+      </div>
+    </div>
+  </div>
   <!-- Graphic Design Canvas Background (Light: Risograph Poster | Dark: Swiss Print Specimen) -->
   <div class="graphic-bg" aria-hidden="true">
     <span class="gb-orb gb-orb--coral"></span>
@@ -451,6 +503,8 @@
       <p class="footer-copy" id="footer-copy">© 2026 Tường Media · tuongmedia.vn</p>
       <p class="mono-meta footer-clock" id="footer-clock">Hà Nội · --:-- GMT+7</p>
       <div class="footer-links">
+        <button type="button" class="footer-top footer-replay-btn" id="replay-intro-btn">↻ Xem lại Intro</button>
+        <span class="meta-sep" aria-hidden="true">·</span>
         <a href="cv.html" class="footer-top" id="footer-cv-link">Bản CV in A4</a>
         <span class="meta-sep" aria-hidden="true">·</span>
         <a href="#top" class="footer-top" id="footer-top">Lên đầu trang ↑</a>
@@ -564,7 +618,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts: Load config first so file:// works without CORS -->
-  <script src="js/portfolio-config.js?v=20261216j"></script>
-  <script src="js/main.js?v=20261216j"></script>
+  <script src="js/portfolio-config.js?v=20261217"></script>
+  <script src="js/main.js?v=20261217"></script>
 </body>
 </html>
