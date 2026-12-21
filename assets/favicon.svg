@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="12" fill="#14213d"/>
-  <rect x="6" y="6" width="52" height="52" rx="6" stroke="#e5e5e5" stroke-opacity="0.28" stroke-width="1.5"/>
-  <rect x="4" y="4" width="5" height="5" fill="#fca311"/>
-  <rect x="55" y="4" width="5" height="5" fill="#ffffff"/>
-  <rect x="4" y="55" width="5" height="5" fill="#ffffff"/>
-  <rect x="55" y="55" width="5" height="5" fill="#fca311"/>
-  <path d="M14 20h18v5h-6.5v19h-5V25H14v-5z" fill="#ffffff"/>
-  <path d="M35 20h5.4l3.6 10.6L47.6 20H53v24h-4.6V29.2L45 39h-2l-3.4-9.8V44H35V20z" fill="#fca311"/>
+  <rect x="4" y="4" width="56" height="56" rx="8" stroke="#e5e5e5" stroke-opacity="0.22" stroke-width="1.25"/>
+  <rect x="54.5" y="4.5" width="4.5" height="4.5" rx="1" fill="#fca311"/>
+  <rect x="5" y="55" width="4.5" height="4.5" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+  <path d="M8 16H26.5L24.5 22.2H20.4V48H14.1V22.2H8V16Z" fill="#ffffff"/>
+  <path d="M29.5 48V16H35.8L42.75 31.2L49.7 16H56V48H50V27.8L44.3 39.8H41.2L35.5 27.8V48H29.5Z" fill="#fca311"/>
 </svg>

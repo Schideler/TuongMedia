@@ -395,22 +395,24 @@ button {
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: var(--text);
-  color: var(--bg);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17px;
-  font-weight: 600;
-  transition: transform 280ms var(--ease), background-color var(--transition);
+  background: transparent;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 #fca311;
+  transition: transform 280ms var(--ease), box-shadow 260ms var(--ease);
+}
+
+.brand-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand:hover .brand-mark {
-  transform: scale(1.06) rotate(-4deg);
-  background: var(--accent-pop);
-  color: var(--accent-pop-ink);
+  transform: translate(-1px, -1px) rotate(-3deg) scale(1.05);
+  box-shadow: 3px 3px 0 #000000;
 }
 
 .brand-name {
@@ -3337,14 +3339,16 @@ button {
 }
 
 [data-theme="dark"] .brand-mark {
-  border-radius: 4px;
-  background: #fca311;
-  color: #000000;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: 2px 2px 0 #fca311;
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 [data-theme="dark"] .brand:hover .brand-mark {
-  background: #ffffff;
-  color: #14213d;
+  background: transparent;
+  border-color: #fca311;
+  box-shadow: 3px 3px 0 #ffffff;
 }
 
 [data-theme="dark"] .project-badge,
@@ -3726,7 +3730,39 @@ button {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: clamp(16px, 2.4vw, 24px);
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.intro-logo-mark {
+  width: clamp(56px, 7vw, 72px);
+  height: clamp(56px, 7vw, 72px);
+  border-radius: 14px;
+  border: 1.5px solid rgba(252, 163, 17, 0.55);
+  box-shadow: 5px 5px 0 #fca311;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.72) rotate(-6deg);
+}
+
+.intro-logo-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-intro.is-playing .intro-logo-mark {
+  animation: intro-logo-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms forwards;
+}
+
+@keyframes intro-logo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 .intro-flash-wrap {

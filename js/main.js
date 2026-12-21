@@ -304,8 +304,10 @@
     document.title = pLoc.pageTitle;
     els.skipLink.textContent = ui.skipLink;
 
-    // Header
-    els.brandMark.textContent = p.brandMark;
+    // Header (preserve bespoke inline SVG monogram inside #brand-mark)
+    if (els.brandMark && !els.brandMark.querySelector("svg")) {
+      els.brandMark.textContent = p.brandMark;
+    }
     els.brandName.textContent = p.brandName;
     els.navLinks.forEach(function (link) {
       const key = link.getAttribute("data-nav");
@@ -1977,13 +1979,13 @@
       introRuntime.timers.push(finalBadgeId);
 
       // Smooth 00% -> 100% progress bar & numeric counter
-      const progressDuration = 2200;
+      const progressDuration = 2700;
       const startTime = performance.now();
 
       function stepProgress(now) {
         if (!introRuntime.isRunning) return;
         const raw = Math.min(1, (now - startTime) / progressDuration);
-        const eased = 1 - Math.pow(1 - raw, 2.2);
+        const eased = 1 - Math.pow(1 - raw, 2.1);
         const pct = Math.min(100, Math.round(eased * 100));
         if (els.introCounter) {
           els.introCounter.textContent = (pct < 10 ? "0" : "") + pct + "%";
@@ -1997,9 +1999,45 @@
       }
       introRuntime.rafId = requestAnimationFrame(stepProgress);
 
-      // Phase 3: Auto-lift dual-layer shutter into the live portfolio
-      const autoExitId = setTimeout(dismissIntro, 2400);
+      // Phase 3: Hold full lockup briefly, then lift dual-layer shutter into portfolio
+      const autoExitId = setTimeout(dismissIntro, 3200);
       introRuntime.timers.push(autoExitId);
+    }
+
+    function launchWhenReady() {
+      let launched = false;
+      function startOnce() {
+        if (launched) return;
+        launched = true;
+        // Wait 2 animation frames so styles & fonts paint cleanly before frame 0
+        requestAnimationFrame(function () {
+          requestAnimationFrame(playOpeningIntro);
+        });
+      }
+
+      function waitFontsThenStart() {
+        if (document.fonts && document.fonts.ready) {
+          const capTimer = setTimeout(startOnce, 650);
+          document.fonts.ready.then(function () {
+            clearTimeout(capTimer);
+            startOnce();
+          });
+        } else {
+          startOnce();
+        }
+      }
+
+      if (document.visibilityState === "visible") {
+        waitFontsThenStart();
+      } else {
+        function onVisible() {
+          if (document.visibilityState === "visible") {
+            document.removeEventListener("visibilitychange", onVisible);
+            waitFontsThenStart();
+          }
+        }
+        document.addEventListener("visibilitychange", onVisible);
+      }
     }
 
     if (els.introSkip) {
@@ -2014,15 +2052,23 @@
       });
     }
 
+    // Only allow Escape to skip (prevents Enter from URL bar accidentally killing intro!)
     document.addEventListener("keydown", function (e) {
       if (!introRuntime.isRunning) return;
-      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+      if (e.key === "Escape") {
         e.preventDefault();
         dismissIntro();
       }
     });
 
-    playOpeningIntro();
+    // Replay intro cleanly if restored from browser back-forward cache
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted && els.siteIntro.hidden) {
+        playOpeningIntro();
+      }
+    });
+
+    launchWhenReady();
   }
 
   // Initialize
