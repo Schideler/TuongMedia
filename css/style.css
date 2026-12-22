@@ -3796,7 +3796,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(14px, 2.4vw, 26px) clamp(24px, 4.4vw, 56px);
+  padding: clamp(10px, 1.6vw, 18px) clamp(24px, 4.4vw, 56px) clamp(14px, 2.2vw, 24px);
   border: 1.5px solid rgba(255, 255, 255, 0);
 }
 
@@ -3874,7 +3874,7 @@ button {
 
 .intro-wordmark-clip {
   overflow: hidden;
-  padding-block: 4px;
+  padding: clamp(22px, 3vw, 42px) 6px 8px;
 }
 
 .intro-wordmark {
@@ -3886,10 +3886,10 @@ button {
   font-family: var(--font-wordmark);
   font-size: clamp(3.2rem, 10.2vw, 8.6rem);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.22;
   letter-spacing: 0.04em;
   opacity: 0;
-  transform: translate3d(0, 108%, 0);
+  transform: translate3d(0, 128%, 0);
 }
 
 .site-intro.is-playing .intro-wordmark {
@@ -3899,7 +3899,7 @@ button {
 @keyframes intro-title-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 108%, 0);
+    transform: translate3d(0, 128%, 0);
   }
   to {
     opacity: 1;
