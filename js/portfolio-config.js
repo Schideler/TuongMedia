@@ -52,7 +52,7 @@ window.PORTFOLIO_DATA = {
     brandName: "Tường Media",
     fullNameVi: "Nguyễn Như Tường",
     fullNameEn: "Nhu Tuong Nguyen",
-    handle: "@tuongmedia.vn",
+    handle: "nguyennhutuong7890@gmail.com",
     email: "nguyennhutuong7890@gmail.com",
     phone: "+84 912 345 678",
     website: "tuongmedia.vn",
@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
 
     vi: {
       pageTitle: "Tường Media — Portfolio & Creative Studio | tuongmedia.vn",
-      role: "Creative Media · UI/UX & Web Dev",
+      role: "Photographer / Videographer",
       location: "Việt Nam · Làm việc từ xa",
       availability: "Sẵn sàng nhận dự án mới",
       headline: {
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
 
     en: {
       pageTitle: "Tuong Media — Portfolio & Creative Studio | tuongmedia.vn",
-      role: "Creative Media · UI/UX & Web Dev",
+      role: "Photographer / Videographer",
       location: "Vietnam · Remote",
       availability: "Available for new projects",
       headline: {

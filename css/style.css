@@ -1339,10 +1339,27 @@ button {
 
 .portrait-caption {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 4px 2px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 4px 2px;
+}
+
+.portrait-email {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.portrait-role {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #14213d;
+}
+
+[data-theme="dark"] .portrait-role {
+  color: #fca311;
 }
 
 .stats-grid {
