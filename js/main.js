@@ -1626,22 +1626,57 @@
       });
     }
 
-    if (prefersReducedMotion) return;
+    // Interactive 3D tilt, inner image parallax, cursor glare & scroll wipe reveal on Portrait
+    if (els.portraitFrame) {
+      if ("IntersectionObserver" in window) {
+        const portraitObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                els.portraitFrame.classList.add("is-portrait-revealed");
+                portraitObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        portraitObserver.observe(els.portraitFrame);
+      } else {
+        els.portraitFrame.classList.add("is-portrait-revealed");
+      }
 
-    // Subtle 3D tilt on Hero portrait frame (hover-capable pointers only)
-    if (els.portraitFrame && canHover) {
-      els.portraitFrame.addEventListener("pointermove", function (e) {
-        const rect = els.portraitFrame.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (-py * 6).toFixed(2);
-        const ry = (px * 6).toFixed(2);
-        els.portraitFrame.style.transform =
-          "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-2px)";
-      });
-      els.portraitFrame.addEventListener("pointerleave", function () {
-        els.portraitFrame.style.transform = "";
-      });
+      if (canHover) {
+        els.portraitFrame.addEventListener("pointerenter", function () {
+          els.portraitFrame.classList.add("is-tilting");
+        });
+
+        els.portraitFrame.addEventListener("pointermove", function (e) {
+          const rect = els.portraitFrame.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          const relY = (e.clientY - rect.top) / rect.height;
+          const px = relX - 0.5;
+          const py = relY - 0.5;
+          const rx = (-py * 11).toFixed(2);
+          const ry = (px * 11).toFixed(2);
+          const imgTx = (-px * 12).toFixed(1) + "px";
+          const imgTy = (-py * 10).toFixed(1) + "px";
+
+          els.portraitFrame.classList.add("is-tilting");
+          els.portraitFrame.style.transform =
+            "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-5px)";
+          els.portraitFrame.style.setProperty("--img-tx", imgTx);
+          els.portraitFrame.style.setProperty("--img-ty", imgTy);
+          els.portraitFrame.style.setProperty("--glare-x", (relX * 100).toFixed(1) + "%");
+          els.portraitFrame.style.setProperty("--glare-y", (relY * 100).toFixed(1) + "%");
+        });
+
+        els.portraitFrame.addEventListener("pointerleave", function () {
+          els.portraitFrame.classList.remove("is-tilting");
+          els.portraitFrame.style.transform = "";
+          els.portraitFrame.style.setProperty("--img-tx", "0px");
+          els.portraitFrame.style.setProperty("--img-ty", "0px");
+        });
+      }
     }
   }
 

@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>.site-intro{position:fixed;inset:0;z-index:9999;}.intro-curtain{width:100%;height:100%;background-color:#000000;}</style>
-  <link rel="stylesheet" href="css/style.css?v=20261222b" />
+  <link rel="stylesheet" href="css/style.css?v=20261222c" />
   <noscript><style>#site-intro{display:none!important;}</style></noscript>
 
   <!-- Apply saved theme before paint to prevent flash -->
@@ -323,8 +323,15 @@
           </div>
 
           <figure class="portrait-frame portrait-frame--about" id="portrait-frame">
+            <span class="pf-node pf-node--tl" aria-hidden="true"></span>
+            <span class="pf-node pf-node--tr" aria-hidden="true"></span>
+            <span class="pf-node pf-node--bl" aria-hidden="true"></span>
+            <span class="pf-node pf-node--br" aria-hidden="true"></span>
+            <span class="pf-badge" aria-hidden="true">PORTRAIT · 01</span>
             <div class="portrait-media portrait-media--about">
               <img id="hero-avatar" src="assets/avatar-placeholder.svg" alt="Hình ảnh đại diện Tường Media" width="640" height="800" />
+              <span class="pf-wipe" aria-hidden="true"></span>
+              <span class="pf-glare" aria-hidden="true"></span>
             </div>
             <figcaption class="portrait-caption">
               <span class="mono-meta" id="portrait-role">Creative Media · UI/UX &amp; Web Dev</span>
@@ -641,6 +648,6 @@
 
   <!-- Scripts: Load config first so file:// works without CORS -->
   <script src="js/portfolio-config.js?v=20261222b"></script>
-  <script src="js/main.js?v=20261221"></script>
+  <script src="js/main.js?v=20261222c"></script>
 </body>
 </html>
