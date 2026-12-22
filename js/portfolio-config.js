@@ -161,10 +161,10 @@ window.PORTFOLIO_DATA = {
         linkPlaceholderToast: "Hãy dán link Google Drive hoặc link dự án của bạn vào mục liveUrl trong js/portfolio-config.js."
       },
       services: {
-        title: "Dịch vụ & Hình thức hợp tác",
-        desc: "Các gói công việc tôi thường đảm nhận cho startup, đội ngũ sản phẩm và thương hiệu cá nhân.",
-        deliverablesLabel: "Bàn giao chính",
-        ctaLabel: "Trao đổi gói này →"
+        title: "Dịch vụ Quay & Chụp",
+        desc: "Các gói chụp ảnh và quay phim chuyên nghiệp dành cho cá nhân, sự kiện và thương hiệu.",
+        deliverablesLabel: "Hạng mục chính",
+        ctaLabel: "Đặt lịch & trao đổi →"
       },
       about: {
         title: "Giới thiệu & Chuyên môn"
@@ -267,10 +267,10 @@ window.PORTFOLIO_DATA = {
         linkPlaceholderToast: "Paste your Google Drive or project link into liveUrl inside js/portfolio-config.js."
       },
       services: {
-        title: "Services & Collaboration",
-        desc: "Focused engagements for startups, product teams, and independent founders.",
+        title: "Photography & Videography",
+        desc: "Focused photography and videography services tailored for individuals, events, and brands.",
         deliverablesLabel: "Key deliverables",
-        ctaLabel: "Inquire about this →"
+        ctaLabel: "Book & inquire →"
       },
       about: {
         title: "About & Capabilities"
@@ -519,75 +519,50 @@ window.PORTFOLIO_DATA = {
     {
       number: "01",
       vi: {
-        badge: "2–4 tuần",
-        title: "Thiết kế UI/UX & Prototype",
+        badge: "Photography",
+        title: "Chụp ảnh Chân dung, Sản phẩm & Sự kiện",
         summary:
-          "Định hình cấu trúc luồng người dùng, giao diện web/SaaS sắc nét và bản mẫu tương tác sẵn sàng kiểm thử hoặc bàn giao kỹ thuật.",
+          "Ghi lại trọn vẹn khoảnh khắc, ánh sáng và chất riêng hình ảnh với bố cục chỉn chu, màu sắc đồng nhất theo phong cách bạn mong muốn.",
         deliverables: [
-          "Audit trải nghiệm & User Flow",
-          "Hệ thống giao diện Figma chuẩn component",
-          "Interactive Prototype & tài liệu bàn giao"
+          "Chụp chân dung cá nhân, lookbook & sản phẩm thương hiệu",
+          "Chụp phóng sự sự kiện, khai trương & doanh nghiệp",
+          "Chỉnh màu, retouch sắc nét và bàn giao file độ phân giải cao"
         ]
       },
       en: {
-        badge: "2–4 weeks",
-        title: "Product UI/UX & Prototyping",
+        badge: "Photography",
+        title: "Portrait, Product & Event Photography",
         summary:
-          "Structuring clear user flows, crisp SaaS/web interfaces, and interactive prototypes ready for testing or engineering handoff.",
+          "Capturing authentic moments, intentional lighting, and cohesive visual storytelling tailored to your personal or brand aesthetic.",
         deliverables: [
-          "UX audit & core user flows",
-          "Component-driven Figma UI kit",
-          "Interactive prototype & spec handoff"
+          "Personal portraits, lookbooks & commercial product shoots",
+          "Event coverage, launches & corporate photography",
+          "Color grading, clean retouching & high-resolution delivery"
         ]
       }
     },
     {
       number: "02",
       vi: {
-        badge: "3–6 tuần",
-        title: "Phát triển Frontend trọn gói",
+        badge: "Videography",
+        title: "Quay phim Sự kiện, Thương hiệu & Short Video",
         summary:
-          "Biến bản thiết kế thành website hoặc web app chạy mượt, chuẩn SEO kỹ thuật, đạt chuẩn Accessibility và tốc độ tải cao.",
+          "Sản xuất hình ảnh chuyển động mượt mà, giàu cảm xúc — từ lên góc máy tiền kỳ đến cắt dựng, chỉnh màu và hoàn thiện âm thanh.",
         deliverables: [
-          "HTML/CSS/JS thuần hoặc React / Next.js",
-          "Tối ưu responsive mọi kích thước màn hình",
-          "Tối ưu Core Web Vitals & micro-interactions"
+          "Quay highlight sự kiện, recap & phóng sự ngắn",
+          "Quay video quảng bá thương hiệu, TikTok / Reels / Shorts",
+          "Hậu kỳ cắt dựng, chỉnh màu & xuất file chuẩn đa nền tảng"
         ]
       },
       en: {
-        badge: "3–6 weeks",
-        title: "Frontend Web Engineering",
+        badge: "Videography",
+        title: "Event, Brand & Short-Form Videography",
         summary:
-          "Turning designs into production-ready websites or web apps engineered for accessibility, responsiveness, and speed.",
+          "Producing dynamic, engaging video content—from intentional framing on set to seamless editing, color grading, and sound polish.",
         deliverables: [
-          "Clean vanilla web or React / Next.js build",
-          "Responsive across mobile, tablet & desktop",
-          "Core Web Vitals & subtle motion polish"
-        ]
-      }
-    },
-    {
-      number: "03",
-      vi: {
-        badge: "Theo sprint / tháng",
-        title: "Thiết lập Design System",
-        summary:
-          "Đồng bộ ngôn ngữ thiết kế và bộ UI component giữa Figma và codebase để đội ngũ sản phẩm ra tính năng nhanh và nhất quán hơn.",
-        deliverables: [
-          "Design tokens (màu sắc, chữ, khoảng cách)",
-          "Thư viện component tái sử dụng + tài liệu",
-          "Workshop hướng dẫn đội dev & design"
-        ]
-      },
-      en: {
-        badge: "Sprint / Retainer",
-        title: "Design System Foundations",
-        summary:
-          "Aligning Figma and frontend code with shared tokens and documented components so product teams ship consistently.",
-        deliverables: [
-          "Semantic design tokens (color, type, space)",
-          "Reusable component kit + documentation",
-          "Team onboarding & governance guide"
+          "Event highlight reels, recaps & short features",
+          "Brand promos, TikTok, Instagram Reels & YouTube Shorts",
+          "Full editing, color grading & multi-platform export"
         ]
       }
     }
