@@ -1129,8 +1129,9 @@ button {
 }
 
 .portrait-frame--about {
-  margin: 26px 0 8px;
-  max-width: 320px;
+  margin: 0;
+  max-width: 360px;
+  width: 100%;
 }
 
 .portrait-frame:hover {
@@ -1998,14 +1999,18 @@ button {
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  align-items: center;
+}
+
+.about-portrait-col {
+  display: flex;
+  justify-content: center;
 }
 
 .about-narrative {
-  position: sticky;
-  top: calc(var(--header-height) + 28px);
+  position: relative;
 }
 
 .about-paragraphs {

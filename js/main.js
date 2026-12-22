@@ -752,6 +752,7 @@
     });
     els.aboutQuote.textContent = pLoc.quote;
 
+    if (!els.capabilitiesList) return;
     els.capabilitiesList.textContent = "";
     config.capabilities.forEach(function (cap, idx) {
       const loc = cap[lang];
