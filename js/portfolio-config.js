@@ -56,7 +56,7 @@ window.PORTFOLIO_DATA = {
     email: "nguyennhutuong7890@gmail.com",
     phone: "+84 912 345 678",
     website: "tuongmedia.vn",
-    avatar: "assets/avatar-placeholder.svg",
+    avatar: "assets/avatar.jpg",
     cvUrl: "cv.html", // Mặc định mở trang CV đồng bộ (cv.html). Có thể thay bằng link file .pdf riêng.
     timezone: "Asia/Ho_Chi_Minh",
     timezoneLabel: "GMT+7",
