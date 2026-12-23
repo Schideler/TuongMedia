@@ -1186,13 +1186,15 @@
 
     els.modalChallengeLabel.textContent = ui.challengeLabel;
     els.modalChallenge.textContent = loc.challenge;
-    els.modalSolutionLabel.textContent = ui.solutionLabel;
-    els.modalSolution.textContent = loc.solution;
+    if (els.modalSolutionLabel) els.modalSolutionLabel.textContent = ui.solutionLabel;
+    if (els.modalSolution) els.modalSolution.textContent = loc.solution;
 
-    els.modalHighlights.textContent = "";
-    (loc.highlights || []).forEach(function (point) {
-      els.modalHighlights.appendChild(createEl("li", null, point));
-    });
+    if (els.modalHighlights) {
+      els.modalHighlights.textContent = "";
+      (loc.highlights || []).forEach(function (point) {
+        els.modalHighlights.appendChild(createEl("li", null, point));
+      });
+    }
 
     els.modalTags.textContent = "";
     proj.tags.forEach(function (t) {
