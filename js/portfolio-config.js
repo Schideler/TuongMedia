@@ -158,6 +158,8 @@ window.PORTFOLIO_DATA = {
         prevProject: "Dự án trước",
         nextProject: "Dự án tiếp theo",
         selectProject: "Chọn dự án",
+        hoverVideoIdle: "Rê chuột xem preview",
+        hoverVideoPlaying: "Đang phát · Tắt tiếng",
         linkPlaceholderToast: "Hãy dán link Google Drive hoặc link dự án của bạn vào mục liveUrl trong js/portfolio-config.js."
       },
       services: {
@@ -264,6 +266,8 @@ window.PORTFOLIO_DATA = {
         prevProject: "Previous project",
         nextProject: "Next project",
         selectProject: "Select project",
+        hoverVideoIdle: "Hover to preview",
+        hoverVideoPlaying: "Previewing · Muted",
         linkPlaceholderToast: "Paste your Google Drive or project link into liveUrl inside js/portfolio-config.js."
       },
       services: {
@@ -344,8 +348,54 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "kinetix-analytics",
+      id: "hem202-mot-duong-no-hoa",
       featured: true,
+      categoryKey: "videographer",
+      year: "2026",
+      image: "assets/project-hem202-poster.jpg",
+      videoCover: "assets/project-hem202-cover.mp4",
+      videoDuration: "0:06",
+      liveUrl: "https://www.facebook.com/reel/2202971560351196?locale=vi_VN",
+      liveLabelVi: "Xem video đầy đủ trên Facebook ↗",
+      liveLabelEn: "Watch Full Reel on Facebook ↗",
+      repoUrl: "",
+      tags: ["Videography", "Event Recap", "Color Grading", "Video Editing"],
+      vi: {
+        title: "HẺM 202 — Một Đường Nở Hoa (Event Recap)",
+        summary:
+          "Video recap sự kiện Một Đường Nở Hoa cùng HẺM 202 tại FPT University HCM — ghi lại những khoảnh khắc check-in rạng rỡ, kết nối và năng lượng tích cực xuyên suốt chương trình.",
+        role: "Videographer & Video Editor",
+        client: "HẺM 202 · FPT University HCM",
+        timeline: "2026",
+        challenge:
+          "Truyền tải trọn vẹn cảm xúc ấm áp và tinh thần gắn kết của sự kiện cộng đồng về sức khỏe tinh thần trong nhịp dựng gọn gàng, cuốn hút cho định dạng Reels.",
+        solution:
+          "Bám sát góc máy tự nhiên từ khu vực check-in đến hoạt động tương tác, kết hợp nhịp chuyển cảnh mượt và tông màu tươi sáng đồng nhất.",
+        highlights: [
+          "Rê chuột vào ảnh bìa để xem nhanh đoạn highlight 6 giây không tiếng.",
+          "Quay dựng chuẩn Full HD 16:9 tối ưu hiển thị đa nền tảng."
+        ]
+      },
+      en: {
+        title: "HẺM 202 — Một Đường Nở Hoa (Event Recap)",
+        summary:
+          "Event highlight recap for Một Đường Nở Hoa with HẺM 202 at FPT University HCM — capturing candid check-in smiles, warm connections, and uplifting energy throughout the day.",
+        role: "Videographer & Video Editor",
+        client: "HẺM 202 · FPT University HCM",
+        timeline: "2026",
+        challenge:
+          "Distill the warmth and genuine community spirit of a campus mental-health event into an engaging, fast-paced recap tailored for social reels.",
+        solution:
+          "Shot natural handheld B-roll across check-in and participant moments, paired with rhythmic transitions and a bright, cohesive color grade.",
+        highlights: [
+          "Hover over the cover image to preview a silent 6-second highlight clip.",
+          "Filmed and edited in crisp Full HD 16:9 for cross-platform sharing."
+        ]
+      }
+    },
+    {
+      id: "kinetix-analytics",
+      featured: false,
       categoryKey: "ux-ui-project",
       year: "2026",
       image: "assets/project-1.svg",
@@ -426,48 +476,6 @@ window.PORTFOLIO_DATA = {
         highlights: [
           "Cut new screen implementation time by 50% across teams.",
           "Supports light/dark themes and three brand palettes seamlessly."
-        ]
-      }
-    },
-    {
-      id: "monolith-notes",
-      featured: false,
-      categoryKey: "videographer",
-      year: "2025",
-      image: "assets/project-3.svg",
-      liveUrl: "",
-      repoUrl: "",
-      tags: ["Vanilla JS", "IndexedDB", "PWA", "Markdown"],
-      vi: {
-        title: "Monolith Notes — Trình ghi chú ngoại tuyến tối giản",
-        summary:
-          "Ứng dụng ghi chú Markdown chạy hoàn toàn trên trình duyệt (local-first), hỗ trợ phím tắt nhanh và đồng bộ tệp .md.",
-        role: "Creator & Maintainer",
-        client: "Open Source Project",
-        timeline: "6 tuần",
-        challenge:
-          "Nhiều công cụ ghi chú hiện đại quá nặng nề, phụ thuộc đám mây và khởi động chậm khi chỉ cần ghi nhanh ý tưởng.",
-        solution:
-          "Thiết kế trình soạn thảo siêu nhẹ dưới 35KB gzipped, lưu trữ trực tiếp qua IndexedDB và hỗ trợ xuất file Markdown tức thì.",
-        highlights: [
-          "Đạt điểm Lighthouse 100/100 cho Performance & Accessibility.",
-          "Hoạt động mượt mà 100% không cần kết nối mạng (PWA)."
-        ]
-      },
-      en: {
-        title: "Monolith Notes — Offline-First Markdown Space",
-        summary:
-          "A distraction-free browser note app built with local-first storage, keyboard shortcuts, and instant .md export.",
-        role: "Creator & Maintainer",
-        client: "Open Source Project",
-        timeline: "6 weeks",
-        challenge:
-          "Modern note-taking tools often feel bloated and slow to launch when you just want to capture a quick thought.",
-        solution:
-          "Built an ultra-lightweight editor under 35KB gzipped backed by IndexedDB with instant Markdown import/export.",
-        highlights: [
-          "Achieved 100/100 across Lighthouse Performance & Accessibility.",
-          "Works smoothly 100% offline as an installable PWA."
         ]
       }
     },

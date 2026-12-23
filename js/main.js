@@ -142,7 +142,11 @@
     modalClose: document.getElementById("modal-close"),
     modalYear: document.getElementById("modal-year"),
     modalCategory: document.getElementById("modal-category"),
+    modalCover: document.getElementById("modal-cover"),
     modalImage: document.getElementById("modal-image"),
+    modalVideo: document.getElementById("modal-video"),
+    modalVideoBadge: document.getElementById("modal-video-badge"),
+    modalVideoLabel: document.getElementById("modal-video-label"),
     modalEmbed: document.getElementById("modal-embed"),
     modalTitle: document.getElementById("modal-title"),
     modalSummary: document.getElementById("modal-summary"),
@@ -530,6 +534,10 @@
 
       const card = slide.querySelector(".project-card");
       if (card) card.tabIndex = isCurrent ? 0 : -1;
+
+      if (!isCurrent && typeof slide._stopVideoPreview === "function") {
+        slide._stopVideoPreview(true);
+      }
     });
 
     if (els.projectsDots) {
@@ -621,6 +629,108 @@
       img.loading = idx === 0 ? "eager" : "lazy";
       thumb.appendChild(img);
 
+      if (isSafeUrl(proj.videoCover)) {
+        thumb.classList.add("has-video-cover");
+        const video = document.createElement("video");
+        video.className = "project-cover-video";
+        video.src = proj.videoCover;
+        video.poster = proj.image;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.volume = 0;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-hidden", "true");
+        video.tabIndex = -1;
+        thumb.appendChild(video);
+
+        const idleLabel =
+          (ui.hoverVideoIdle || "Hover to preview") +
+          (proj.videoDuration ? " · " + proj.videoDuration : "");
+        const playingLabel = ui.hoverVideoPlaying || "Previewing · Muted";
+
+        const badge = createEl("span", "project-video-badge");
+        badge.setAttribute("aria-hidden", "true");
+        badge.appendChild(createEl("span", "project-video-dot"));
+        const badgeText = createEl("span", "project-video-label", idleLabel);
+        badge.appendChild(badgeText);
+        thumb.appendChild(badge);
+
+        const progressWrap = createEl("span", "project-video-progress");
+        progressWrap.setAttribute("aria-hidden", "true");
+        const progressBar = createEl("span", "project-video-progress-bar");
+        progressWrap.appendChild(progressBar);
+        thumb.appendChild(progressWrap);
+
+        let isHovering = false;
+        let resetTimer = null;
+
+        function startPreview() {
+          if (!slide.classList.contains("is-active")) return;
+          isHovering = true;
+          clearTimeout(resetTimer);
+          video.muted = true;
+          video.volume = 0;
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {});
+          }
+          if (!video.paused && video.readyState >= 2) {
+            thumb.classList.add("is-video-playing");
+            badgeText.textContent = playingLabel;
+          }
+        }
+
+        function stopPreview(immediate) {
+          isHovering = false;
+          clearTimeout(resetTimer);
+          thumb.classList.remove("is-video-playing");
+          badgeText.textContent = idleLabel;
+          video.pause();
+          const resetFrame = function () {
+            if (isHovering) return;
+            try {
+              video.currentTime = 0;
+            } catch (e) {}
+            progressBar.style.width = "0%";
+          };
+          if (immediate) {
+            resetFrame();
+          } else {
+            resetTimer = setTimeout(resetFrame, 300);
+          }
+        }
+
+        video.addEventListener("playing", function () {
+          if (!isHovering || !slide.classList.contains("is-active")) {
+            video.pause();
+            return;
+          }
+          thumb.classList.add("is-video-playing");
+          badgeText.textContent = playingLabel;
+        });
+
+        video.addEventListener("timeupdate", function () {
+          if (video.duration > 0) {
+            progressBar.style.width = ((video.currentTime / video.duration) * 100).toFixed(1) + "%";
+          }
+        });
+
+        card.addEventListener("mouseenter", startPreview);
+        card.addEventListener("mouseleave", function () {
+          stopPreview(false);
+        });
+        card.addEventListener("focusin", startPreview);
+        card.addEventListener("focusout", function () {
+          stopPreview(false);
+        });
+
+        slide._stopVideoPreview = stopPreview;
+      }
+
       const body = createEl("div", "project-body");
       const top = createEl("div");
 
@@ -668,6 +778,9 @@
         if (idx !== state.projectSlideIndex) {
           goToProjectSlide(idx);
           return;
+        }
+        if (typeof slide._stopVideoPreview === "function") {
+          slide._stopVideoPreview(true);
         }
         openProjectModal(proj.id, true);
       });
@@ -1031,6 +1144,36 @@
     els.modalImage.hidden = false;
     els.modalImage.src = proj.image;
     els.modalImage.alt = loc.title;
+
+    if (els.modalCover && els.modalVideo) {
+      els.modalCover.classList.remove("is-video-playing");
+      els.modalVideo.pause();
+      if (isSafeUrl(proj.videoCover)) {
+        els.modalVideo.src = proj.videoCover;
+        els.modalVideo.poster = proj.image;
+        els.modalVideo.muted = true;
+        els.modalVideo.defaultMuted = true;
+        els.modalVideo.volume = 0;
+        els.modalVideo.hidden = false;
+        try {
+          els.modalVideo.currentTime = 0;
+        } catch (e) {}
+        if (els.modalVideoBadge && els.modalVideoLabel) {
+          const mIdle =
+            (ui.hoverVideoIdle || "Hover to preview") +
+            (proj.videoDuration ? " · " + proj.videoDuration : "");
+          els.modalVideoBadge.dataset.idleLabel = mIdle;
+          els.modalVideoBadge.dataset.playingLabel = ui.hoverVideoPlaying || "Previewing · Muted";
+          els.modalVideoLabel.textContent = mIdle;
+          els.modalVideoBadge.hidden = false;
+        }
+      } else {
+        els.modalVideo.removeAttribute("src");
+        els.modalVideo.load();
+        els.modalVideo.hidden = true;
+        if (els.modalVideoBadge) els.modalVideoBadge.hidden = true;
+      }
+    }
     els.modalTitle.textContent = loc.title;
     els.modalSummary.textContent = loc.summary;
 
@@ -1166,6 +1309,19 @@
       if (els.modalEmbed) {
         els.modalEmbed.hidden = true;
         els.modalEmbed.src = "about:blank";
+      }
+      if (els.modalCover) {
+        els.modalCover.classList.remove("is-video-playing");
+      }
+      if (els.modalVideo) {
+        els.modalVideo.pause();
+        try {
+          els.modalVideo.currentTime = 0;
+        } catch (e) {}
+        els.modalVideo.hidden = true;
+      }
+      if (els.modalVideoBadge) {
+        els.modalVideoBadge.hidden = true;
       }
       if (els.modalImage) {
         els.modalImage.hidden = false;
@@ -1509,6 +1665,79 @@
     els.modalClose.addEventListener("click", closeAllModals);
     els.modal.addEventListener("click", function (e) {
       if (e.target === els.modal) closeAllModals();
+    });
+
+    if (els.modalCover && els.modalVideo) {
+      let modalHovering = false;
+      let modalResetTimer = null;
+
+      function startModalVideo() {
+        if (els.modalVideo.hidden || (els.modalEmbed && !els.modalEmbed.hidden)) return;
+        modalHovering = true;
+        clearTimeout(modalResetTimer);
+        els.modalVideo.muted = true;
+        els.modalVideo.volume = 0;
+        const p = els.modalVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
+        }
+        if (!els.modalVideo.paused && els.modalVideo.readyState >= 2) {
+          els.modalCover.classList.add("is-video-playing");
+          if (els.modalVideoLabel && els.modalVideoBadge && els.modalVideoBadge.dataset.playingLabel) {
+            els.modalVideoLabel.textContent = els.modalVideoBadge.dataset.playingLabel;
+          }
+        }
+      }
+
+      function stopModalVideo(immediate) {
+        modalHovering = false;
+        clearTimeout(modalResetTimer);
+        els.modalCover.classList.remove("is-video-playing");
+        if (els.modalVideoLabel && els.modalVideoBadge && els.modalVideoBadge.dataset.idleLabel) {
+          els.modalVideoLabel.textContent = els.modalVideoBadge.dataset.idleLabel;
+        }
+        els.modalVideo.pause();
+        const resetFrame = function () {
+          if (modalHovering) return;
+          try {
+            els.modalVideo.currentTime = 0;
+          } catch (e) {}
+        };
+        if (immediate) resetFrame();
+        else modalResetTimer = setTimeout(resetFrame, 280);
+      }
+
+      els.modalVideo.addEventListener("playing", function () {
+        if (!modalHovering || els.modalVideo.hidden) {
+          els.modalVideo.pause();
+          return;
+        }
+        els.modalCover.classList.add("is-video-playing");
+        if (els.modalVideoLabel && els.modalVideoBadge && els.modalVideoBadge.dataset.playingLabel) {
+          els.modalVideoLabel.textContent = els.modalVideoBadge.dataset.playingLabel;
+        }
+      });
+
+      els.modalCover.addEventListener("mouseenter", startModalVideo);
+      els.modalCover.addEventListener("mouseleave", function () {
+        stopModalVideo(false);
+      });
+    }
+
+    // Pause any active hover cover video if browser tab becomes hidden
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) return;
+      if (els.projectsGrid) {
+        els.projectsGrid.querySelectorAll(".project-slide").forEach(function (slide) {
+          if (typeof slide._stopVideoPreview === "function") {
+            slide._stopVideoPreview(true);
+          }
+        });
+      }
+      if (els.modalVideo && !els.modalVideo.paused) {
+        els.modalVideo.pause();
+        if (els.modalCover) els.modalCover.classList.remove("is-video-playing");
+      }
     });
 
     els.articleModalClose.addEventListener("click", closeAllModals);
