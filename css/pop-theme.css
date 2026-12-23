@@ -1,0 +1,1720 @@
+/* ==========================================================================
+   TƯỜNG MEDIA — POP EDITORIAL & STICKER ZINE DESIGN SYSTEM
+   Synthesized from 5 Creative References:
+   1. Mariana Portfolio  — Warm cream, sky-blue work band, yellow+coral split CTA, die-cut stickers
+   2. Nexora Streetwear  — Soft rounded 28px bento blocks, electric violet, pill arrow CTAs, sparkles
+   3. Solar Pop Studio   — Vivid coral & bubblegum pink accents, colorful stat bento tiles, client love
+   4. Afterglow Editorial— Bold Anton + Playfair Italic contrast, violet top ribbon, acid lime stamps
+   5. Pick'd Loud Zine   — Butter yellow, spiky starbursts, playful Polaroid tilts & tactile outlines
+   ========================================================================== */
+
+:root {
+  --bg: #fffbf2;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #fff2dc;
+  --bg-glass: rgba(255, 251, 242, 0.88);
+  --text: #14121b;
+  --text-muted: #3e3a4d;
+  --text-faint: #6c667d;
+  --border: #14121b;
+  --border-strong: #14121b;
+
+  /* 6-Color Pop Editorial Palette */
+  --pop-coral: #ff5733;
+  --pop-yellow: #ffe14d;
+  --pop-sky: #7ec8ff;
+  --pop-violet: #7b5cff;
+  --pop-pink: #ff73b9;
+  --pop-lime: #d2ff3a;
+  --pop-ink: #14121b;
+
+  --accent: var(--pop-coral);
+  --accent-hover: var(--pop-violet);
+  --accent-soft: rgba(255, 87, 51, 0.14);
+  --accent-pop: var(--pop-yellow);
+  --accent-pop-ink: var(--pop-ink);
+
+  --font-display: "Anton", "Be Vietnam Pro", sans-serif;
+  --font-serif: "Playfair Display", "Lora", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 4px 4px 0 #14121b;
+  --shadow-md: 6px 6px 0 #14121b;
+  --shadow-modal: 10px 10px 0 #14121b, 0 28px 64px rgba(20, 18, 27, 0.24);
+}
+
+[data-theme="dark"] {
+  --bg: #0f0d18;
+  --bg-elevated: #1b172a;
+  --bg-subtle: #25203a;
+  --bg-glass: rgba(15, 13, 24, 0.88);
+  --text: #fffaf0;
+  --text-muted: #d5cfe8;
+  --text-faint: #9c94b8;
+  --border: rgba(255, 250, 240, 0.24);
+  --border-strong: rgba(255, 250, 240, 0.45);
+
+  --accent: #ff6b47;
+  --accent-hover: #d2ff3a;
+  --accent-soft: rgba(123, 92, 255, 0.22);
+  --accent-pop: #ffe14d;
+  --accent-pop-ink: #14121b;
+
+  --shadow-sm: 4px 4px 0 #7b5cff;
+  --shadow-md: 6px 6px 0 #ff5733;
+  --shadow-modal: 10px 10px 0 #ffe14d, 0 32px 80px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   Global Canvas, Top Announcement Ribbon & Background Atmosphere
+   ========================================================================== */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Ref 4: Electric Violet Top Pop Ribbon */
+.pop-top-bar {
+  position: relative;
+  z-index: 120;
+  background: var(--pop-violet);
+  color: #ffffff;
+  border-bottom: 2px solid var(--pop-ink);
+  padding: 7px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pop-top-star {
+  color: var(--pop-lime);
+  font-size: 13px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .pop-top-bar {
+  background: var(--pop-violet);
+  border-bottom-color: rgba(255, 250, 240, 0.22);
+}
+
+/* Soft Pop-Editorial Background (replace old rigid print grid) */
+.graphic-bg {
+  background-image: radial-gradient(rgba(20, 18, 27, 0.075) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+}
+
+.gb-orb--coral {
+  background: radial-gradient(circle, rgba(255, 87, 51, 0.24) 0%, transparent 70%);
+}
+
+.gb-orb--mint {
+  background: radial-gradient(circle, rgba(126, 200, 255, 0.32) 0%, transparent 70%);
+}
+
+.gb-orb--yellow {
+  background: radial-gradient(circle, rgba(255, 225, 77, 0.34) 0%, transparent 70%);
+}
+
+.gb-orb--cobalt {
+  background: radial-gradient(circle, rgba(123, 92, 255, 0.22) 0%, transparent 70%);
+}
+
+.gb-orb--violet {
+  background: radial-gradient(circle, rgba(255, 115, 185, 0.26) 0%, transparent 70%);
+}
+
+.gb-shape--ring,
+.gb-shape--pill,
+.gb-shape--stripes,
+.gd-proof-rail,
+.gd-specimen-type,
+.gd-reg-corner {
+  display: none !important;
+}
+
+[data-theme="dark"] .graphic-bg {
+  background-color: #0f0d18;
+  background-image: radial-gradient(rgba(255, 250, 240, 0.08) 1.1px, transparent 1.1px);
+  background-size: 28px 28px;
+}
+
+/* ==========================================================================
+   Opening Intro — Upgraded Pop-Editorial Motion Bumper
+   ========================================================================== */
+
+.intro-curtain {
+  background-color: #14121b;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 87, 51, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 84% 78%, rgba(123, 92, 255, 0.24) 0%, transparent 48%),
+    radial-gradient(rgba(255, 250, 240, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+.intro-blade {
+  background: linear-gradient(90deg, var(--pop-coral), var(--pop-yellow), var(--pop-violet));
+}
+
+.ip-1 { background: var(--pop-coral) !important; }
+.ip-2 { background: var(--pop-yellow) !important; }
+.ip-3 { background: var(--pop-sky) !important; }
+.ip-4 { background: var(--pop-violet) !important; }
+.ip-5 { background: var(--pop-lime) !important; }
+
+.intro-counter {
+  color: var(--pop-yellow) !important;
+}
+
+.intro-flash-word {
+  color: var(--pop-lime) !important;
+}
+
+.intro-brand-box {
+  border-color: rgba(255, 225, 77, 0.45) !important;
+  border-radius: 20px;
+}
+
+.intro-node {
+  background: var(--pop-yellow);
+  border-color: var(--pop-ink);
+  border-radius: 50%;
+}
+
+.intro-wipe-block {
+  background: var(--pop-coral);
+}
+
+.intro-wm-accent {
+  color: var(--pop-yellow);
+}
+
+.intro-progress-fill {
+  background: linear-gradient(90deg, var(--pop-coral), var(--pop-yellow), var(--pop-lime));
+}
+
+.intro-skip {
+  border-radius: var(--radius-pill);
+  border-color: rgba(255, 250, 240, 0.35);
+}
+
+.intro-skip:hover {
+  background: var(--pop-yellow);
+  border-color: var(--pop-yellow);
+  color: var(--pop-ink);
+}
+
+/* ==========================================================================
+   Header & Navigation — Crisp Pill Style (Refs 2, 3, 4)
+   ========================================================================== */
+
+.site-header {
+  background: var(--bg-glass);
+  border-bottom: 2px solid var(--pop-ink);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .site-header {
+  border-bottom-color: rgba(255, 250, 240, 0.16);
+}
+
+.brand-mark {
+  border-radius: 12px;
+  border: 2px solid var(--pop-ink);
+  box-shadow: 3px 3px 0 var(--pop-coral);
+  overflow: hidden;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.brand:hover .brand-mark {
+  transform: translate(-1px, -2px) rotate(-4deg);
+  box-shadow: 4px 4px 0 var(--pop-violet);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-weight: 600;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.nav-link::after {
+  display: none;
+}
+
+.nav-link:hover {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  transform: translateY(-1px);
+}
+
+.nav-link.is-active {
+  background: var(--pop-ink);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .nav-link:hover {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+}
+
+[data-theme="dark"] .nav-link.is-active {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+}
+
+.lang-switch,
+.icon-btn {
+  border: 2px solid var(--pop-ink);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+}
+
+.lang-btn.is-active {
+  background: var(--pop-coral);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="dark"] .lang-switch,
+[data-theme="dark"] .icon-btn {
+  border-color: rgba(255, 250, 240, 0.28);
+  background: var(--bg-elevated);
+}
+
+.scroll-progress {
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--pop-coral), var(--pop-yellow), var(--pop-violet), var(--pop-sky));
+}
+
+/* ==========================================================================
+   Reusable Pop-Editorial Buttons & Stickers (Refs 1–5)
+   ========================================================================== */
+
+.btn {
+  border-radius: var(--radius-pill) !important;
+  border: 2px solid var(--pop-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 4px 4px 0 var(--pop-ink);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--pop-ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--pop-ink);
+}
+
+.btn-primary {
+  background: var(--pop-coral);
+  color: #ffffff;
+  border-color: var(--pop-ink);
+}
+
+.btn-primary:hover {
+  background: var(--pop-violet);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  border-color: var(--pop-ink);
+}
+
+.btn-secondary:hover {
+  background: var(--pop-sky);
+  color: var(--pop-ink);
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: var(--pop-ink);
+  border-color: var(--pop-ink);
+}
+
+.btn-ghost:hover {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+}
+
+[data-theme="dark"] .btn {
+  border-color: rgba(255, 250, 240, 0.85);
+  box-shadow: 4px 4px 0 #7b5cff;
+}
+
+[data-theme="dark"] .btn:hover {
+  box-shadow: 6px 6px 0 var(--pop-yellow);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--pop-coral);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+}
+
+[data-theme="dark"] .btn-ghost {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+[data-theme="dark"] .btn-ghost:hover {
+  background: var(--pop-pink);
+  color: var(--pop-ink);
+}
+
+/* Floating Pop Stickers */
+.pop-sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+}
+
+.pop-sticker--asterisk {
+  color: var(--pop-coral);
+  animation: pop-spin-slow 18s linear infinite;
+}
+
+.pop-sticker--sparkle {
+  color: var(--pop-violet);
+  animation: pop-float-gentle 4.8s ease-in-out infinite;
+}
+
+.pop-sticker--stamp {
+  width: 96px;
+  height: 96px;
+  animation: pop-spin-slow 24s linear infinite;
+}
+
+.pop-sticker--pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  border: 2.5px solid #ffffff;
+  outline: 2px solid var(--pop-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--pop-ink);
+}
+
+@keyframes pop-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pop-float-gentle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.06); }
+}
+
+/* ==========================================================================
+   Hero — Pop-Editorial Poster Stage (Refs 1, 2, 3, 4, 5)
+   ========================================================================== */
+
+.hero.section {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+.viewfinder-stage.artboard-stage {
+  position: relative;
+  border-radius: 34px;
+  border: 2.5px solid var(--pop-ink);
+  background:
+    radial-gradient(circle at 8% 18%, rgba(255, 225, 77, 0.42) 0%, transparent 32%),
+    radial-gradient(circle at 92% 24%, rgba(255, 115, 185, 0.34) 0%, transparent 34%),
+    radial-gradient(circle at 86% 86%, rgba(126, 200, 255, 0.36) 0%, transparent 34%),
+    radial-gradient(circle at 14% 88%, rgba(210, 255, 58, 0.28) 0%, transparent 30%),
+    #ffffff;
+  box-shadow: 10px 10px 0 var(--pop-ink);
+  padding: clamp(22px, 3.2vw, 42px);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .viewfinder-stage.artboard-stage {
+  border-color: rgba(255, 250, 240, 0.34);
+  background:
+    radial-gradient(circle at 10% 18%, rgba(255, 87, 51, 0.24) 0%, transparent 36%),
+    radial-gradient(circle at 90% 22%, rgba(123, 92, 255, 0.3) 0%, transparent 38%),
+    radial-gradient(circle at 84% 88%, rgba(255, 115, 185, 0.2) 0%, transparent 36%),
+    radial-gradient(circle at 14% 86%, rgba(210, 255, 58, 0.14) 0%, transparent 34%),
+    #181427;
+  box-shadow: 10px 10px 0 var(--pop-violet);
+}
+
+/* Hide rigid architectural viewfinder brackets for pure Pop-Editorial stickers */
+.vf-bracket {
+  display: none;
+}
+
+.vf-hud {
+  border-bottom: 2px dashed rgba(20, 18, 27, 0.2);
+  padding-bottom: 14px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+[data-theme="dark"] .vf-hud {
+  border-bottom-color: rgba(255, 250, 240, 0.18);
+}
+
+.cmyk-dot--c { background: var(--pop-coral); }
+.cmyk-dot--m { background: var(--pop-yellow); }
+.cmyk-dot--y { background: var(--pop-sky); }
+.cmyk-dot--k { background: var(--pop-violet); }
+
+.vf-domain {
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  font-weight: 700;
+}
+
+/* Hero Stickers Positioning */
+.hero-sticker--asterisk {
+  top: 76px;
+  left: clamp(18px, 4vw, 54px);
+  width: clamp(42px, 5vw, 64px);
+  height: clamp(42px, 5vw, 64px);
+}
+
+.hero-sticker--stamp {
+  top: 66px;
+  right: clamp(18px, 4vw, 48px);
+}
+
+.hero-sticker--sparkle {
+  bottom: 120px;
+  left: clamp(20px, 5vw, 64px);
+  width: 34px;
+  height: 34px;
+}
+
+.hero-sticker--starburst {
+  bottom: 112px;
+  right: clamp(22px, 5vw, 62px);
+  width: 52px;
+  height: 52px;
+  color: var(--pop-pink);
+  animation: pop-float-gentle 5.4s ease-in-out infinite reverse;
+}
+
+/* Giant Pop Poster Wordmark */
+.wordmark-frame {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: clamp(6px, 1vw, 14px) clamp(10px, 2vw, 24px);
+}
+
+.wm-node,
+.wm-spec-tag {
+  display: none !important;
+}
+
+.studio-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+  line-height: 1.06;
+}
+
+.wordmark-solid {
+  color: var(--pop-ink);
+  text-shadow: 5px 5px 0 var(--pop-yellow);
+}
+
+.wordmark-outline {
+  color: var(--pop-coral);
+  -webkit-text-stroke: 0;
+  text-shadow: 5px 5px 0 var(--pop-ink);
+}
+
+[data-theme="dark"] .wordmark-solid {
+  color: #fffaf0;
+  text-shadow: 5px 5px 0 var(--pop-violet);
+}
+
+[data-theme="dark"] .wordmark-outline {
+  color: var(--pop-yellow);
+  -webkit-text-stroke: 0;
+  text-shadow: 5px 5px 0 var(--pop-coral);
+}
+
+/* Ref 2 & 3 Style Pill CTA under Wordmark */
+.play-pill {
+  padding: 10px 22px 10px 12px;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--pop-ink);
+  background: var(--pop-ink);
+  color: #ffffff;
+  box-shadow: 5px 5px 0 var(--pop-coral);
+  gap: 12px;
+}
+
+.play-pill:hover {
+  background: var(--pop-coral);
+  color: #ffffff;
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 7px 0 var(--pop-ink);
+}
+
+.play-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+}
+
+[data-theme="dark"] .play-pill {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+  border-color: var(--pop-ink);
+  box-shadow: 5px 5px 0 var(--pop-violet);
+}
+
+[data-theme="dark"] .play-pill-icon {
+  background: var(--pop-ink);
+  color: var(--pop-lime);
+}
+
+/* Editorial Bold + Serif Italic Tagline (Refs 3 & 4) */
+.hero-tagline {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--text);
+}
+
+.editorial-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pop-violet);
+  background: linear-gradient(transparent 58%, var(--pop-yellow) 58%, var(--pop-yellow) 92%, transparent 92%);
+  padding: 0 6px;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .editorial-em {
+  color: var(--pop-lime);
+  background: linear-gradient(transparent 62%, rgba(123, 92, 255, 0.55) 62%, rgba(123, 92, 255, 0.55) 94%, transparent 94%);
+}
+
+/* Pop Discipline Sticker Chips Dock (Refs 1, 4, 5) */
+.studio-timeline.design-dock {
+  border-radius: 22px;
+  border: 2px solid var(--pop-ink);
+  background: #fff5e1;
+  box-shadow: 5px 5px 0 var(--pop-sky);
+  padding: 14px 18px;
+}
+
+[data-theme="dark"] .studio-timeline.design-dock {
+  background: #231e38;
+  border-color: rgba(255, 250, 240, 0.28);
+  box-shadow: 5px 5px 0 var(--pop-pink);
+}
+
+.timeline-ruler.design-ruler {
+  border-bottom-style: dashed;
+  opacity: 0.65;
+}
+
+.timeline-clip {
+  border-radius: var(--radius-pill) !important;
+  border: 2px solid var(--pop-ink) !important;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+.timeline-clip--mint {
+  background: var(--pop-yellow) !important;
+  color: var(--pop-ink) !important;
+}
+
+.timeline-clip--coral {
+  background: var(--pop-coral) !important;
+  color: #ffffff !important;
+}
+
+.timeline-clip--ink {
+  background: var(--pop-violet) !important;
+  color: #ffffff !important;
+}
+
+.timeline-clip--outline {
+  background: var(--pop-sky) !important;
+  color: var(--pop-ink) !important;
+}
+
+.timeline-clip:hover {
+  transform: translate(-2px, -3px) rotate(-1.5deg) !important;
+  box-shadow: 5px 5px 0 var(--pop-ink) !important;
+}
+
+/* Status Pill */
+.status-pill {
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+  font-weight: 700;
+  padding: 6px 14px;
+}
+
+.status-dot {
+  background: var(--pop-coral);
+  box-shadow: 0 0 0 4px rgba(255, 87, 51, 0.25);
+}
+
+/* Ref 3: Colorful "Experience By The Numbers" Stat Bento Tiles */
+.stat-card {
+  border-radius: 22px !important;
+  border: 2px solid var(--pop-ink) !important;
+  box-shadow: 5px 5px 0 var(--pop-ink) !important;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.stat-card:nth-child(1) {
+  background: #ffe0cc !important;
+  color: var(--pop-ink);
+}
+
+.stat-card:nth-child(2) {
+  background: #ffd1ea !important;
+  color: var(--pop-ink);
+}
+
+.stat-card:nth-child(3) {
+  background: #fff099 !important;
+  color: var(--pop-ink);
+}
+
+.stat-card:nth-child(4) {
+  background: #cbe8ff !important;
+  color: var(--pop-ink);
+}
+
+.stat-card:hover {
+  transform: translate(-2px, -4px) rotate(-1deg);
+  box-shadow: 7px 7px 0 var(--pop-ink) !important;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  color: var(--pop-ink) !important;
+  letter-spacing: 0.02em;
+}
+
+.stat-label {
+  color: #2f2a3d !important;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .stat-card:nth-child(1) { background: #3b242c !important; border-color: var(--pop-coral) !important; box-shadow: 4px 4px 0 var(--pop-coral) !important; }
+[data-theme="dark"] .stat-card:nth-child(2) { background: #36203d !important; border-color: var(--pop-pink) !important; box-shadow: 4px 4px 0 var(--pop-pink) !important; }
+[data-theme="dark"] .stat-card:nth-child(3) { background: #352e19 !important; border-color: var(--pop-yellow) !important; box-shadow: 4px 4px 0 var(--pop-yellow) !important; }
+[data-theme="dark"] .stat-card:nth-child(4) { background: #192f42 !important; border-color: var(--pop-sky) !important; box-shadow: 4px 4px 0 var(--pop-sky) !important; }
+[data-theme="dark"] .stat-value { color: #fffaf0 !important; }
+[data-theme="dark"] .stat-label { color: #d5cfe8 !important; }
+
+/* Social Pills in Hero */
+.social-inline a {
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: #ffffff;
+  color: var(--pop-ink);
+  font-weight: 700;
+  padding: 6px 14px;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+.social-inline a:hover {
+  background: var(--pop-violet);
+  color: #ffffff;
+  transform: translate(-1px, -2px);
+}
+
+[data-theme="dark"] .social-inline a {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border-color: rgba(255, 250, 240, 0.32);
+  box-shadow: 3px 3px 0 var(--pop-violet);
+}
+
+[data-theme="dark"] .social-inline a:hover {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+}
+
+/* ==========================================================================
+   Vibrant Pop Marquee Band (Ref 5 Butter Yellow Ticker)
+   ========================================================================== */
+
+.marquee-band {
+  background: var(--pop-yellow) !important;
+  border-top: 2.5px solid var(--pop-ink) !important;
+  border-bottom: 2.5px solid var(--pop-ink) !important;
+  padding: 15px 0;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.marquee-item {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--pop-ink) !important;
+  font-weight: 400;
+}
+
+.marquee-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--pop-coral) !important;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+[data-theme="dark"] .marquee-band {
+  background: var(--pop-lime) !important;
+  border-color: var(--pop-ink) !important;
+}
+
+/* ==========================================================================
+   Section Index & Titles — Bold Display + Pop Badges (Refs 1, 3, 4)
+   ========================================================================== */
+
+.section-index {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+[data-theme="dark"] .section-index {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+  border-color: var(--pop-ink);
+  box-shadow: 3px 3px 0 var(--pop-violet);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Section 01: About & Portrait — Mariana + Pick'd Sticker Polaroid (Refs 1, 3, 5)
+   ========================================================================== */
+
+.about-portrait-col {
+  position: relative;
+}
+
+.about-blob-bg {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  top: -12px;
+  left: 6%;
+  border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  background: var(--pop-yellow);
+  border: 2.5px solid var(--pop-ink);
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(-5deg);
+}
+
+[data-theme="dark"] .about-blob-bg {
+  background: var(--pop-violet);
+  border-color: var(--pop-lime);
+}
+
+.about-sticker--starburst {
+  top: -22px;
+  right: -8px;
+  width: 68px;
+  height: 68px;
+  color: var(--pop-pink);
+  animation: pop-spin-slow 22s linear infinite;
+}
+
+.about-sticker--pill {
+  bottom: 58px;
+  right: -12px;
+  background: var(--pop-sky);
+  color: var(--pop-ink);
+  transform: rotate(-7deg);
+}
+
+.portrait-frame--about {
+  position: relative;
+  z-index: 2;
+  border-radius: 26px !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+  box-shadow: 8px 8px 0 var(--pop-ink) !important;
+  padding: 12px 12px 16px;
+}
+
+[data-theme="dark"] .portrait-frame--about {
+  background: #1b172a !important;
+  border-color: rgba(255, 250, 240, 0.5) !important;
+  box-shadow: 8px 8px 0 var(--pop-coral) !important;
+}
+
+.pf-node {
+  display: none !important;
+}
+
+.pf-badge {
+  border-radius: var(--radius-pill) !important;
+  border: 2px solid var(--pop-ink) !important;
+  background: var(--pop-lime) !important;
+  color: var(--pop-ink) !important;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+.portrait-media--about {
+  border-radius: 18px !important;
+  border: 2px solid var(--pop-ink);
+}
+
+.portrait-email {
+  color: var(--pop-ink);
+  font-weight: 700;
+}
+
+.portrait-role {
+  color: var(--pop-coral);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .portrait-email {
+  color: #fffaf0;
+}
+
+[data-theme="dark"] .portrait-role {
+  color: var(--pop-yellow);
+}
+
+.editorial-quote {
+  border-radius: 20px !important;
+  border: 2px solid var(--pop-ink) !important;
+  border-left: 6px solid var(--pop-coral) !important;
+  background: #fff1d6 !important;
+  font-family: var(--font-serif);
+  font-style: italic;
+  box-shadow: 5px 5px 0 var(--pop-ink);
+}
+
+[data-theme="dark"] .editorial-quote {
+  background: #231e38 !important;
+  border-color: rgba(255, 250, 240, 0.25) !important;
+  border-left: 6px solid var(--pop-yellow) !important;
+  box-shadow: 5px 5px 0 var(--pop-violet);
+}
+
+/* ==========================================================================
+   Section 02: Selected Work — Ref 1 Sky-Blue Pop Showcase Stage (Refs 1, 2, 3)
+   ========================================================================== */
+
+#work.section {
+  background: transparent !important;
+  padding-block: clamp(32px, 4.5vw, 60px);
+}
+
+#work > .container {
+  position: relative;
+  border-radius: 36px;
+  border: 2.5px solid var(--pop-ink);
+  background:
+    radial-gradient(circle at 95% 10%, rgba(255, 225, 77, 0.42) 0%, transparent 32%),
+    radial-gradient(circle at 6% 92%, rgba(255, 115, 185, 0.34) 0%, transparent 32%),
+    var(--pop-sky);
+  box-shadow: 10px 10px 0 var(--pop-ink);
+  padding: clamp(28px, 4vw, 52px) clamp(18px, 3.2vw, 44px);
+}
+
+[data-theme="dark"] #work > .container {
+  border-color: rgba(255, 250, 240, 0.28);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 87, 51, 0.22) 0%, transparent 36%),
+    radial-gradient(circle at 8% 90%, rgba(123, 92, 255, 0.32) 0%, transparent 38%),
+    #1c1733;
+  box-shadow: 10px 10px 0 var(--pop-coral);
+}
+
+.work-sticker--seal {
+  top: -26px;
+  left: 26px;
+  width: 78px;
+  height: 78px;
+  animation: pop-spin-slow 26s linear infinite;
+}
+
+.work-sticker--sparkle {
+  top: 22px;
+  right: 26px;
+  width: 34px;
+  height: 34px;
+  color: var(--pop-yellow);
+}
+
+#work .section-index {
+  background: var(--pop-coral);
+  color: #ffffff;
+}
+
+#work .section-title {
+  color: var(--pop-ink);
+}
+
+[data-theme="dark"] #work .section-title {
+  color: #fffaf0;
+}
+
+/* Filter Pills inside Sky-Blue Showcase */
+.filter-btn {
+  border-radius: var(--radius-pill) !important;
+  border: 2px solid var(--pop-ink) !important;
+  background: #ffffff;
+  color: var(--pop-ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+.filter-btn:hover {
+  background: var(--pop-yellow);
+  transform: translateY(-2px);
+}
+
+.filter-btn.is-active {
+  background: var(--pop-ink) !important;
+  color: var(--pop-yellow) !important;
+  box-shadow: 4px 4px 0 var(--pop-coral) !important;
+}
+
+[data-theme="dark"] .filter-btn {
+  background: #282144;
+  color: #fffaf0;
+  border-color: rgba(255, 250, 240, 0.32) !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .filter-btn.is-active {
+  background: var(--pop-yellow) !important;
+  color: var(--pop-ink) !important;
+  border-color: var(--pop-ink) !important;
+  box-shadow: 4px 4px 0 var(--pop-coral) !important;
+}
+
+/* Crisp White Project Card inside Pop Stage (top-and-bottom layout preserved!) */
+.project-card {
+  border-radius: 26px !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+}
+
+.project-slide.is-active .project-card {
+  box-shadow: 9px 9px 0 var(--pop-ink) !important;
+}
+
+.project-slide.is-active .project-card:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: 12px 12px 0 var(--pop-coral) !important;
+}
+
+[data-theme="dark"] .project-card {
+  background: #171327 !important;
+  border-color: rgba(255, 250, 240, 0.28) !important;
+}
+
+[data-theme="dark"] .project-slide.is-active .project-card {
+  background: #1d1831 !important;
+  border: 2px solid rgba(255, 250, 240, 0.5) !important;
+  box-shadow: 9px 9px 0 var(--pop-yellow) !important;
+}
+
+[data-theme="dark"] .project-slide.is-active .project-card:hover {
+  box-shadow: 11px 11px 0 var(--pop-lime) !important;
+}
+
+.project-card--slide .project-thumb {
+  border-bottom: 2.5px solid var(--pop-ink);
+}
+
+[data-theme="dark"] .project-card--slide .project-thumb {
+  border-bottom-color: rgba(255, 250, 240, 0.25);
+}
+
+.project-meta {
+  border-bottom: 2px dashed rgba(20, 18, 27, 0.22);
+}
+
+[data-theme="dark"] .project-meta {
+  border-bottom-color: rgba(255, 250, 240, 0.2);
+}
+
+.project-badge {
+  border-radius: var(--radius-pill) !important;
+  border: 1.5px solid var(--pop-ink);
+  background: var(--pop-yellow) !important;
+  color: var(--pop-ink) !important;
+  font-weight: 800;
+}
+
+.project-role-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--pop-violet);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .project-role-sub {
+  color: var(--pop-pink);
+}
+
+.tag {
+  border-radius: var(--radius-pill) !important;
+  border: 1.5px solid rgba(20, 18, 27, 0.22);
+  background: #fff4df !important;
+  color: var(--pop-ink) !important;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .tag {
+  background: #292244 !important;
+  border-color: rgba(255, 250, 240, 0.22);
+  color: #fffaf0 !important;
+}
+
+.project-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-coral);
+  color: #ffffff !important;
+  font-weight: 700;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.project-card:hover .project-cta {
+  background: var(--pop-violet);
+  transform: translateX(3px);
+}
+
+/* Carousel Arrows & Dots inside Sky-Blue Showcase */
+.carousel-arrow {
+  border-radius: 50% !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+  color: var(--pop-ink) !important;
+  box-shadow: 4px 4px 0 var(--pop-ink);
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--pop-yellow) !important;
+  color: var(--pop-ink) !important;
+  box-shadow: 5px 5px 0 var(--pop-coral) !important;
+}
+
+[data-theme="dark"] .carousel-arrow {
+  background: #272142 !important;
+  color: #fffaf0 !important;
+  border-color: rgba(255, 250, 240, 0.45) !important;
+  box-shadow: 4px 4px 0 var(--pop-coral);
+}
+
+[data-theme="dark"] .carousel-arrow:hover:not(:disabled) {
+  background: var(--pop-lime) !important;
+  color: var(--pop-ink) !important;
+}
+
+.carousel-dot {
+  border: 2px solid var(--pop-ink);
+  background: #ffffff;
+}
+
+.carousel-dot.is-active {
+  background: var(--pop-coral) !important;
+  border-color: var(--pop-ink) !important;
+}
+
+[data-theme="dark"] .carousel-dot.is-active {
+  background: var(--pop-yellow) !important;
+}
+
+/* Hover Video Badge styled to match Pop Editorial */
+.project-video-badge {
+  border: 2px solid var(--pop-ink);
+  background: rgba(20, 18, 27, 0.88);
+  color: #ffffff;
+}
+
+.project-video-dot {
+  background: var(--pop-lime);
+}
+
+.project-thumb.is-video-playing .project-video-badge,
+.modal-cover.is-video-playing .modal-video-badge {
+  background: var(--pop-lime);
+  border-color: var(--pop-ink);
+  color: var(--pop-ink);
+}
+
+.project-video-progress-bar {
+  background: linear-gradient(90deg, var(--pop-coral), var(--pop-yellow), var(--pop-lime));
+}
+
+/* ==========================================================================
+   Section 03: Services (Photography & Videography) — Pop Bento Cards (Refs 1, 3)
+   ========================================================================== */
+
+.service-card {
+  border-radius: 28px !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+  box-shadow: 7px 7px 0 var(--pop-ink) !important;
+}
+
+.service-card:nth-child(1) {
+  background: linear-gradient(180deg, #fff6cf 0%, #ffffff 42%) !important;
+}
+
+.service-card:nth-child(2) {
+  background: linear-gradient(180deg, #ffe3f2 0%, #ffffff 42%) !important;
+}
+
+.service-card:hover {
+  transform: translate(-3px, -5px) !important;
+  box-shadow: 10px 10px 0 var(--pop-coral) !important;
+}
+
+.service-card:nth-child(2):hover {
+  box-shadow: 10px 10px 0 var(--pop-violet) !important;
+}
+
+.service-card .capability-num {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  font-weight: 800;
+}
+
+.service-card:nth-child(2) .capability-num {
+  background: var(--pop-pink);
+}
+
+.service-cta {
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: var(--pop-ink);
+  color: #ffffff;
+  padding: 10px 18px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pop-coral);
+  align-self: flex-start;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.service-cta:hover {
+  background: var(--pop-coral);
+  color: #ffffff;
+  transform: translate(-2px, -2px);
+}
+
+[data-theme="dark"] .service-card:nth-child(1) {
+  background: linear-gradient(180deg, #2b2416 0%, #1b172a 48%) !important;
+  border-color: rgba(255, 250, 240, 0.28) !important;
+  box-shadow: 7px 7px 0 var(--pop-yellow) !important;
+}
+
+[data-theme="dark"] .service-card:nth-child(2) {
+  background: linear-gradient(180deg, #2f1a2d 0%, #1b172a 48%) !important;
+  border-color: rgba(255, 250, 240, 0.28) !important;
+  box-shadow: 7px 7px 0 var(--pop-pink) !important;
+}
+
+[data-theme="dark"] .service-cta {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+}
+
+/* ==========================================================================
+   Section 04: Experience & Education — Soft Peach Bento + Hover Focus (Refs 3, 4)
+   ========================================================================== */
+
+#experience.section-tinted {
+  background: transparent !important;
+}
+
+#experience > .container {
+  border-radius: 34px;
+  border: 2.5px solid var(--pop-ink);
+  background: #fff2df;
+  box-shadow: 8px 8px 0 var(--pop-ink);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3.2vw, 44px);
+}
+
+[data-theme="dark"] #experience > .container {
+  background: #191529;
+  border-color: rgba(255, 250, 240, 0.24);
+  box-shadow: 8px 8px 0 var(--pop-violet);
+}
+
+.timeline-item {
+  border-radius: 20px;
+  border: 2px solid transparent;
+  transition: transform 320ms var(--ease), opacity 320ms var(--ease), background-color 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease);
+}
+
+.timeline-item::before {
+  background: var(--pop-coral) !important;
+}
+
+.timeline-item:hover,
+.timeline-item:focus-within {
+  background: #ffffff !important;
+  border-color: var(--pop-ink) !important;
+  box-shadow: 6px 6px 0 var(--pop-violet) !important;
+}
+
+[data-theme="dark"] .timeline-item:hover,
+[data-theme="dark"] .timeline-item:focus-within {
+  background: #25203b !important;
+  border-color: var(--pop-yellow) !important;
+  box-shadow: 6px 6px 0 var(--pop-coral) !important;
+}
+
+.education-card {
+  border-radius: 22px !important;
+  border: 2px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+  box-shadow: 5px 5px 0 var(--pop-ink) !important;
+}
+
+.education-card:nth-child(1)::before { background: var(--pop-coral) !important; }
+.education-card:nth-child(2)::before { background: var(--pop-violet) !important; }
+
+.education-card:hover {
+  transform: translate(-2px, -4px) !important;
+  box-shadow: 7px 7px 0 var(--pop-pink) !important;
+}
+
+[data-theme="dark"] .education-card {
+  background: #231e38 !important;
+  border-color: rgba(255, 250, 240, 0.28) !important;
+  box-shadow: 5px 5px 0 var(--pop-sky) !important;
+}
+
+/* ==========================================================================
+   Section 05: Writing & Notes — Crisp Editorial List + Pop Badges (Refs 4, 5)
+   ========================================================================== */
+
+.writing-row {
+  border-radius: 20px;
+  border: 2px solid var(--pop-ink);
+  background: #ffffff;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 5px 5px 0 var(--pop-ink);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease);
+}
+
+.writing-row:hover {
+  background: #fff9db;
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 7px 0 var(--pop-violet);
+}
+
+[data-theme="dark"] .writing-row {
+  background: #1b172a;
+  border-color: rgba(255, 250, 240, 0.24);
+  box-shadow: 5px 5px 0 var(--pop-violet);
+}
+
+[data-theme="dark"] .writing-row:hover {
+  background: #25203b;
+  box-shadow: 7px 7px 0 var(--pop-yellow);
+}
+
+/* ==========================================================================
+   Section 06: Testimonials — Ref 3 Client Love + Ref 5 Polaroid Tilt
+   ========================================================================== */
+
+.testimonial-card {
+  border-radius: 26px !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  box-shadow: 6px 6px 0 var(--pop-ink) !important;
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+
+.testimonial-card:nth-child(1) {
+  background: #ffe6f2 !important;
+  transform: rotate(-1.2deg);
+}
+
+.testimonial-card:nth-child(2) {
+  background: #fff5cc !important;
+  transform: rotate(0.9deg);
+}
+
+.testimonial-card:nth-child(3) {
+  background: #ebe4ff !important;
+  transform: rotate(-0.8deg);
+}
+
+.testimonial-card:hover {
+  transform: rotate(0deg) translateY(-6px) !important;
+  box-shadow: 9px 9px 0 var(--pop-coral) !important;
+}
+
+.testimonial-quote::before {
+  content: "“";
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 0.75;
+  color: var(--pop-coral);
+  margin-bottom: 10px;
+}
+
+[data-theme="dark"] .testimonial-card:nth-child(1) { background: #2c1a2a !important; }
+[data-theme="dark"] .testimonial-card:nth-child(2) { background: #2a2417 !important; }
+[data-theme="dark"] .testimonial-card:nth-child(3) { background: #211a38 !important; }
+[data-theme="dark"] .testimonial-card {
+  border-color: rgba(255, 250, 240, 0.28) !important;
+  box-shadow: 6px 6px 0 var(--pop-pink) !important;
+}
+
+/* ==========================================================================
+   Section 07: Contact — Ref 1 & 3 Iconic Split Yellow + Coral CTA Block
+   ========================================================================== */
+
+#contact.section {
+  background: transparent !important;
+}
+
+.contact-grid {
+  position: relative;
+  border-radius: 36px;
+  border: 2.5px solid var(--pop-ink);
+  overflow: hidden;
+  box-shadow: 10px 10px 0 var(--pop-ink);
+  background: var(--pop-yellow);
+  gap: 0 !important;
+}
+
+.contact-info {
+  position: relative;
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+  padding: clamp(28px, 4vw, 46px) clamp(28px, 4vw, 46px) 74px;
+}
+
+.contact-info .section-index {
+  background: #ffffff;
+  color: var(--pop-ink);
+}
+
+.contact-info .section-title,
+.contact-info .contact-lead {
+  color: var(--pop-ink);
+}
+
+.email-card {
+  border-radius: 20px !important;
+  border: 2px solid var(--pop-ink) !important;
+  background: #ffffff !important;
+  color: var(--pop-ink);
+  box-shadow: 5px 5px 0 var(--pop-ink) !important;
+}
+
+.contact-socials a {
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--pop-ink);
+  background: #ffffff;
+  color: var(--pop-ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pop-ink);
+}
+
+.contact-socials a:hover {
+  background: var(--pop-violet);
+  color: #ffffff;
+}
+
+.contact-form {
+  position: relative;
+  border: 0 !important;
+  border-left: 2.5px solid var(--pop-ink) !important;
+  border-radius: 0 !important;
+  background: var(--pop-coral) !important;
+  color: #ffffff;
+  box-shadow: none !important;
+  padding: clamp(28px, 4vw, 46px) clamp(28px, 4vw, 46px) 74px;
+}
+
+.contact-form label,
+.contact-form .form-note {
+  color: #fffaf0;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  border-radius: 16px;
+  border: 2px solid var(--pop-ink);
+  background: #ffffff;
+  color: var(--pop-ink);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--pop-yellow);
+}
+
+.contact-form .btn-primary {
+  background: var(--pop-ink);
+  color: var(--pop-yellow);
+  border-color: var(--pop-ink);
+  box-shadow: 4px 4px 0 var(--pop-yellow);
+}
+
+.contact-form .btn-primary:hover {
+  background: var(--pop-lime);
+  color: var(--pop-ink);
+  box-shadow: 6px 6px 0 var(--pop-ink);
+}
+
+.contact-sticker--thanks {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  background: #ffffff;
+  color: var(--pop-ink);
+  border: 2px solid var(--pop-ink);
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+  transform: rotate(-6deg);
+  box-shadow: 4px 4px 0 var(--pop-ink);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .contact-grid {
+  border-color: rgba(255, 250, 240, 0.35);
+  box-shadow: 10px 10px 0 var(--pop-lime);
+}
+
+[data-theme="dark"] .contact-info {
+  background: #272044;
+  color: #fffaf0;
+}
+
+[data-theme="dark"] .contact-info .section-title,
+[data-theme="dark"] .contact-info .contact-lead,
+[data-theme="dark"] .contact-info .mono-meta {
+  color: #fffaf0;
+}
+
+[data-theme="dark"] .email-card {
+  background: #171327 !important;
+  color: #fffaf0;
+  border-color: rgba(255, 250, 240, 0.35) !important;
+  box-shadow: 5px 5px 0 var(--pop-yellow) !important;
+}
+
+[data-theme="dark"] .email-address {
+  color: var(--pop-yellow);
+}
+
+[data-theme="dark"] .contact-form {
+  background: #1b172a !important;
+  border-left-color: rgba(255, 250, 240, 0.25) !important;
+}
+
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form textarea {
+  background: #110e1c;
+  color: #fffaf0;
+  border-color: rgba(255, 250, 240, 0.28);
+}
+
+/* ==========================================================================
+   Footer — Ref 4 Electric Violet Brand Bar
+   ========================================================================== */
+
+.site-footer {
+  background: var(--pop-violet);
+  color: #ffffff;
+  border-top: 2.5px solid var(--pop-ink);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.site-footer .footer-copy,
+.site-footer .footer-clock,
+.site-footer .footer-top,
+.site-footer .meta-sep {
+  color: #ffffff;
+}
+
+.site-footer .footer-top:hover {
+  color: var(--pop-yellow);
+}
+
+[data-theme="dark"] .site-footer {
+  background: #171229;
+  border-top-color: var(--pop-violet);
+}
+
+/* ==========================================================================
+   Modals & BGM Dock — Pop Sticker Finish
+   ========================================================================== */
+
+.modal-dialog {
+  border-radius: 28px !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  box-shadow: var(--shadow-modal) !important;
+}
+
+.bgm-dock {
+  border-radius: var(--radius-pill) !important;
+  border: 2.5px solid var(--pop-ink) !important;
+  background: var(--pop-yellow) !important;
+  color: var(--pop-ink) !important;
+  box-shadow: 4px 4px 0 var(--pop-ink) !important;
+}
+
+.bgm-dock:hover {
+  box-shadow: 6px 6px 0 var(--pop-coral) !important;
+}
+
+.bgm-bar {
+  background: var(--pop-ink) !important;
+}
+
+.bgm-dock.is-playing .bgm-bar {
+  background: var(--pop-coral) !important;
+}
+
+[data-theme="dark"] .bgm-dock {
+  background: #1f1a36 !important;
+  color: #fffaf0 !important;
+  border-color: var(--pop-yellow) !important;
+  box-shadow: 4px 4px 0 var(--pop-coral) !important;
+}
+
+[data-theme="dark"] .bgm-bar {
+  background: var(--pop-yellow) !important;
+}
+
+[data-theme="dark"] .bgm-dock.is-playing .bgm-bar {
+  background: var(--pop-lime) !important;
+}
+
+/* ==========================================================================
+   Responsive Cleanup for Pop-Editorial Layout
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .contact-form {
+    border-left: 0 !important;
+    border-top: 2.5px solid var(--pop-ink) !important;
+  }
+
+  .hero-sticker--asterisk,
+  .hero-sticker--stamp,
+  .hero-sticker--sparkle,
+  .hero-sticker--starburst,
+  .work-sticker--seal,
+  .contact-sticker--thanks {
+    display: none;
+  }
+
+  .about-sticker--pill {
+    right: 6px;
+    bottom: 66px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pop-top-bar {
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .viewfinder-stage.artboard-stage,
+  #work > .container,
+  #experience > .container,
+  .contact-grid {
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--pop-ink);
+  }
+}
