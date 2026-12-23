@@ -1625,7 +1625,7 @@ button {
 
 .project-slide {
   grid-area: 1 / 1;
-  width: 74%;
+  width: min(68%, 680px);
   justify-self: center;
   padding: 2px;
   transform-origin: center center;
@@ -1669,26 +1669,26 @@ button {
   z-index: 2;
   opacity: 0.38;
   filter: blur(1.8px) saturate(0.82);
-  transform: translate3d(-21%, 0, 0) scale(0.87);
+  transform: translate3d(-26%, 0, 0) scale(0.86);
 }
 
 .project-slide.is-next {
   z-index: 2;
   opacity: 0.38;
   filter: blur(1.8px) saturate(0.82);
-  transform: translate3d(21%, 0, 0) scale(0.87);
+  transform: translate3d(26%, 0, 0) scale(0.86);
 }
 
 .project-slide.is-prev:hover {
   opacity: 0.58;
   filter: blur(0.6px) saturate(0.95);
-  transform: translate3d(-22.5%, 0, 0) scale(0.89);
+  transform: translate3d(-28%, 0, 0) scale(0.88);
 }
 
 .project-slide.is-next:hover {
   opacity: 0.58;
   filter: blur(0.6px) saturate(0.95);
-  transform: translate3d(22.5%, 0, 0) scale(0.89);
+  transform: translate3d(28%, 0, 0) scale(0.88);
 }
 
 .project-slide.is-prev .project-card:hover,
@@ -1864,9 +1864,9 @@ button {
 }
 
 .project-card--slide {
-  display: grid;
-  grid-template-columns: 1.18fr 1fr;
-  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .project-thumb {
@@ -1877,9 +1877,17 @@ button {
 }
 
 .project-card--slide .project-thumb {
-  height: 100%;
-  aspect-ratio: auto;
-  min-height: 360px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.project-card--slide .project-body {
+  flex: 1;
+  gap: 14px;
+  padding: clamp(20px, 2.3vw, 28px);
 }
 
 .project-highlights {
@@ -1890,6 +1898,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.project-card--slide .project-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+  margin-top: 12px;
 }
 
 .project-thumb img {
@@ -2962,17 +2977,6 @@ button {
     display: inline-flex;
   }
 
-  .project-card--slide {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .project-card--slide .project-thumb {
-    height: auto;
-    aspect-ratio: 16 / 10;
-    min-height: 0;
-  }
-
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -2992,6 +2996,11 @@ button {
   .form-row,
   .modal-specs {
     grid-template-columns: 1fr;
+  }
+
+  .project-card--slide .project-highlights {
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
 
   .stats-grid {
@@ -3456,6 +3465,10 @@ button {
   background: #14213d;
   border: 1.5px solid rgba(255, 255, 255, 0.42);
   box-shadow: 8px 8px 0 #fca311;
+}
+
+[data-theme="dark"] .project-card--slide .project-thumb {
+  border-bottom-color: rgba(229, 229, 229, 0.22);
 }
 
 [data-theme="dark"] .project-slide.is-active .project-card:hover,
