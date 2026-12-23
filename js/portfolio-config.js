@@ -368,7 +368,7 @@ window.PORTFOLIO_DATA = {
           "Video recap sự kiện Một Đường Nở Hoa cùng HẺM 202 tại FPT University HCM — ghi lại những khoảnh khắc check-in rạng rỡ, kết nối và năng lượng tích cực xuyên suốt chương trình.",
         role: "Videographer & Video Editor",
         client: "HẺM 202 · FPT University HCM",
-        timeline: "2026",
+        timeline: "2–3/11/2026",
         challenge:
           "Truyền tải trọn vẹn cảm xúc ấm áp và tinh thần gắn kết của sự kiện cộng đồng về sức khỏe tinh thần trong nhịp dựng gọn gàng, cuốn hút cho định dạng Reels.",
         solution:
@@ -384,7 +384,7 @@ window.PORTFOLIO_DATA = {
           "Event highlight recap for Một Đường Nở Hoa with HẺM 202 at FPT University HCM — capturing candid check-in smiles, warm connections, and uplifting energy throughout the day.",
         role: "Videographer & Video Editor",
         client: "HẺM 202 · FPT University HCM",
-        timeline: "2026",
+        timeline: "2–3/11/2026",
         challenge:
           "Distill the warmth and genuine community spirit of a campus mental-health event into an engaging, fast-paced recap tailored for social reels.",
         solution:
