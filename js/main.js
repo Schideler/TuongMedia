@@ -1232,8 +1232,9 @@
     }
 
     if (hasRepo || !hasLive) {
+      const customRepoLabel = lang === "en" ? proj.repoLabelEn : proj.repoLabelVi;
       els.modalActions.appendChild(
-        createLinkOrPlaceholderBtn(proj.repoUrl, ui.sourceCode, "btn btn-secondary")
+        createLinkOrPlaceholderBtn(proj.repoUrl, customRepoLabel || ui.sourceCode, "btn btn-secondary")
       );
     }
 
