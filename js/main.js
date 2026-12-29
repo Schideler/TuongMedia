@@ -960,7 +960,9 @@
     pLoc.aboutParagraphs.forEach(function (text) {
       els.aboutParagraphs.appendChild(createEl("p", null, text));
     });
-    els.aboutQuote.textContent = pLoc.quote;
+    if (els.aboutQuote) {
+      els.aboutQuote.textContent = pLoc.quote;
+    }
 
     if (!els.capabilitiesList) return;
     els.capabilitiesList.textContent = "";

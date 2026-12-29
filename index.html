@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=JetBrains+Mono:wght@500;600;700&family=Shantell+Sans:ital,wght@1,700;1,800&display=swap" rel="stylesheet" />
 
   <style>.site-intro{position:fixed;inset:0;z-index:9999;}.intro-curtain{width:100%;height:100%;background-color:#09090b;}</style>
-  <link rel="stylesheet" href="css/style.css?v=20261229d" />
+  <link rel="stylesheet" href="css/style.css?v=20261229e" />
   <noscript><style>#site-intro{display:none!important;}</style></noscript>
 
   <script>
@@ -115,7 +115,6 @@
         <a href="#work" class="nav-link" data-nav="work">Dự án</a>
         <a href="#services" class="nav-link" data-nav="services">Dịch vụ</a>
         <a href="#experience" class="nav-link" data-nav="experience">Kinh nghiệm</a>
-        <a href="#writing" class="nav-link" data-nav="writing">Bài viết</a>
         <a href="#contact" class="nav-link" data-nav="contact">Liên hệ</a>
       </nav>
 
@@ -157,7 +156,6 @@
         <a href="#work" class="mobile-nav-link" data-nav="work">Dự án</a>
         <a href="#services" class="mobile-nav-link" data-nav="services">Dịch vụ</a>
         <a href="#experience" class="mobile-nav-link" data-nav="experience">Kinh nghiệm</a>
-        <a href="#writing" class="mobile-nav-link" data-nav="writing">Bài viết</a>
         <a href="#contact" class="mobile-nav-link" data-nav="contact">Liên hệ</a>
         <a href="cv.html" class="mobile-nav-link" id="mobile-cv-link" data-nav="cv">Xem CV ↗</a>
       </nav>
@@ -284,12 +282,11 @@
         </div>
 
         <div class="about-magazine-grid">
-          <!-- Left (7 cols): Bio Narrative + Quote + 2x2 Tonal Stat Bento -->
+          <!-- Left (7 cols): Bio Narrative + 2x2 Tonal Stat Bento -->
           <div class="about-story-col reveal">
             <div class="about-paragraphs" id="about-paragraphs"></div>
-            <blockquote class="editorial-quote" id="about-quote"></blockquote>
 
-            <!-- 2x2 Tonal Stat Mosaic (Replaces old separate black stat bar!) -->
+            <!-- 2x2 Tonal Stat Mosaic -->
             <dl class="stats-mosaic" id="hero-stats" aria-label="Số liệu nổi bật"></dl>
           </div>
 
@@ -428,44 +425,25 @@
           <ol class="timeline" id="experience-list"></ol>
         </div>
 
-        <!-- Right (5 cols): Sticky Education + Writing Notes Stack -->
+        <!-- Right (5 cols): Sticky Education Stack -->
         <div class="journey-side">
           <div class="edu-panel reveal">
             <h3 class="subsection-title" id="education-heading">Học vấn &amp; Chứng chỉ</h3>
             <div class="education-stack" id="education-grid"></div>
-          </div>
-
-          <div class="writing-panel reveal" id="writing">
-            <div class="writing-panel-head">
-              <span class="tag-pill tag-pill--dark" id="writing-kicker">05 · NOTES</span>
-              <h2 class="writing-panel-title" id="writing-title">BÀI VIẾT &amp; GHI CHÚ</h2>
-              <p class="writing-panel-desc" id="writing-desc">Ghi chép thực tế về góc máy, hệ thống thiết kế và hoàn thiện sản phẩm.</p>
-            </div>
-            <div class="writing-list" id="writing-list"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         BAND 6: OBSIDIAN BLACK CLOSING — VOICES TOP + FULL STATEMENT + FORM-LEFT / DOCK-RIGHT
+         BAND 6: OBSIDIAN BLACK CLOSING — STATEMENT + FORM-LEFT / DOCK-RIGHT
          ================================================================ -->
     <section class="dark-climax-band" id="contact">
       <div class="container">
-        <!-- Client Voices Strip on Top -->
-        <div class="climax-voices reveal" id="testimonials">
-          <div class="climax-testi-head">
-            <span class="tag-pill tag-pill--outline-dark">06 · VOICES</span>
-            <h2 class="climax-testi-title" id="testimonials-title">Nhận xét đồng hành</h2>
-            <p class="climax-testi-desc" id="testimonials-desc">Chia sẻ từ đồng nghiệp, đối tác và khách hàng đã từng làm việc chung.</p>
-          </div>
-          <div class="testimonials-grid" id="testimonials-grid"></div>
-        </div>
-
         <!-- Dramatic Full-Width Statement Banner with Clean Floating Stamp -->
         <div class="climax-banner reveal">
           <div>
-            <span class="tag-pill tag-pill--lime">07 · LET'S TALK</span>
+            <span class="tag-pill tag-pill--lime">05 · LET'S TALK</span>
             <h2 class="climax-banner-title" id="contact-title">
               <span id="climax-line-1">Cùng tạo nên</span>
               <span id="climax-line-2">những khung hình</span>
@@ -642,27 +620,11 @@
     </div>
   </div>
 
-  <!-- Ambient Background Music Control (YouTube IFrame API, default 10% volume) -->
-  <div class="bgm-dock" id="bgm-dock" aria-label="Điều khiển nhạc nền" hidden>
-    <button type="button" class="bgm-toggle" id="bgm-toggle" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">
-      <span class="bgm-eq" aria-hidden="true">
-        <span class="bgm-bar"></span>
-        <span class="bgm-bar"></span>
-        <span class="bgm-bar"></span>
-      </span>
-      <span class="bgm-label" id="bgm-label">Nhạc nền · 10%</span>
-    </button>
-    <div class="bgm-volume-wrap">
-      <input type="range" class="bgm-slider" id="bgm-slider" min="0" max="100" value="10" aria-label="Âm lượng nhạc nền" />
-    </div>
-  </div>
-  <div class="bgm-yt-host" id="bgm-yt-host" aria-hidden="true"></div>
-
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts -->
-  <script src="js/portfolio-config.js?v=20261229a"></script>
-  <script src="js/main.js?v=20261229c"></script>
+  <script src="js/portfolio-config.js?v=20261229b"></script>
+  <script src="js/main.js?v=20261229d"></script>
 </body>
 </html>

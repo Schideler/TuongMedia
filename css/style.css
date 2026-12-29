@@ -1144,6 +1144,10 @@ button {
   color: var(--paper-muted);
 }
 
+.about-paragraphs {
+  margin-bottom: 26px;
+}
+
 .editorial-quote {
   margin: 20px 0 28px;
   padding: 16px 20px;
@@ -2393,7 +2397,7 @@ button {
 
 /* Full-Width Statement Banner */
 .climax-banner {
-  padding: clamp(44px, 5.5vw, 64px) 0 clamp(28px, 3.5vw, 40px);
+  padding: 0 0 clamp(28px, 3.5vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2587,11 +2591,11 @@ button {
   transform: translateY(-2px);
 }
 
-/* Footer with clean bottom clearance for floating BGM dock */
+/* Footer */
 .site-footer {
   margin-top: clamp(48px, 6vw, 72px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 26px 0 84px;
+  padding: 26px 0 34px;
 }
 
 .footer-inner {

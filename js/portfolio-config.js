@@ -13,12 +13,12 @@
 window.PORTFOLIO_DATA = {
   sections: {
     services: true,
-    writing: true,
-    testimonials: true
+    writing: false,
+    testimonials: false
   },
 
   bgm: {
-    enabled: true,
+    enabled: false,
     youtubeUrl: "https://www.youtube.com/watch?v=ZX2mjf9dFH8",
     volume: 10, // Âm lượng mặc định 10%
     labelVi: "Nhạc nền",
