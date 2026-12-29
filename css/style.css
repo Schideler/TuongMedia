@@ -62,18 +62,20 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  background: var(--dark-bg);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
   font-family: var(--font-sans);
   font-size: 15.5px;
   line-height: 1.65;
   color: var(--paper-ink);
   background: var(--dark-bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.intro-active,
@@ -1270,23 +1272,24 @@ button {
 
 .sticky-note {
   position: absolute;
-  left: -18px;
-  bottom: -24px;
-  width: 112px;
-  padding: 10px 9px;
+  left: -28px;
+  top: 52%;
+  width: 108px;
+  padding: 9px 8px;
   background: var(--lime);
   color: #09090b;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.8px;
   font-weight: 700;
   line-height: 1.45;
   text-align: center;
-  transform: rotate(-7deg);
-  box-shadow: 0 10px 24px rgba(9, 9, 11, 0.16);
+  transform: rotate(-8deg);
+  box-shadow: 0 12px 26px rgba(9, 9, 11, 0.2);
   display: flex;
   flex-direction: column;
   gap: 2px;
   z-index: 4;
+  pointer-events: none;
 }
 
 .sticky-heart {
@@ -1963,19 +1966,19 @@ button {
   color: #ffffff;
 }
 
-/* Signature Circular Arrow CTA from Ref Cards */
+/* High-Contrast Pill CTA on Every Card Tone */
 .project-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: #09090b;
+  background: #09090b;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 800;
   flex-shrink: 0;
-  transition: transform 220ms var(--ease), background-color 220ms var(--ease);
+  transition: transform 220ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease);
 }
 
 .project-card:hover .project-cta {
@@ -1984,8 +1987,13 @@ button {
   color: var(--lime);
 }
 
-.project-card--tone-3:hover .project-cta {
+.project-card--tone-3 .project-cta {
   background: var(--lime);
+  color: #09090b;
+}
+
+.project-card--tone-3:hover .project-cta {
+  background: #ffffff;
   color: #09090b;
 }
 
@@ -2462,13 +2470,13 @@ button {
   max-width: 300px;
 }
 
-/* Spinning Stamp Seal (Ref Bottom-Right!) */
+/* Spinning Stamp Seal (Top-Right of Contact Form — Zero Button Overlap!) */
 .climax-stamp {
   position: absolute;
-  right: -24px;
-  bottom: -44px;
-  width: 112px;
-  height: 112px;
+  right: -14px;
+  top: -54px;
+  width: 104px;
+  height: 104px;
   pointer-events: none;
   animation: stamp-rotate 24s linear infinite;
 }
@@ -2557,11 +2565,11 @@ button {
   color: var(--dark-muted);
 }
 
-/* Footer */
+/* Footer (Extra bottom padding keeps links completely clear of floating BGM dock) */
 .site-footer {
   margin-top: clamp(44px, 5vw, 64px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 24px 0 30px;
+  padding: 26px 0 84px;
 }
 
 .footer-inner {
