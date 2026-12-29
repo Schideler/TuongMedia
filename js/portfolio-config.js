@@ -54,8 +54,10 @@ window.PORTFOLIO_DATA = {
     fullNameEn: "Nhu Tuong Nguyen",
     handle: "nguyennhutuong7890@gmail.com",
     email: "nguyennhutuong7890@gmail.com",
-    phone: "+84 912 345 678",
+    phone: "0964470771",
     website: "tuongmedia.vn",
+    cvRoleVi: "Branding Design / Editor / Photographer / Videographer",
+    cvRoleEn: "Branding Design / Editor / Photographer / Videographer",
     avatar: "assets/avatar.jpg",
     cvUrl: "cv.html", // Mặc định mở trang CV đồng bộ (cv.html). Có thể thay bằng link file .pdf riêng.
     timezone: "Asia/Ho_Chi_Minh",
@@ -89,9 +91,11 @@ window.PORTFOLIO_DATA = {
         { value: "100%", label: "Tận tâm hậu kỳ" }
       ],
       aboutParagraphs: [
-        "Xin chào, đây là hồ sơ năng lực chính thức của Tường Media (tuongmedia.vn). Chúng tôi tập trung vào thiết kế giao diện, phát triển website và giải pháp truyền thông số tinh gọn cho cá nhân và doanh nghiệp.",
-        "Một sản phẩm tốt không cần quá nhiều chi tiết phô trương, mà nằm ở nhịp điệu thị giác rõ ràng, cấu trúc thông tin mạch lạc và sự chăm chút ở từng tương tác nhỏ."
+        "Sinh viên ngành Thiết kế Đồ họa tại Đại học FPT với định hướng tập trung vào nhận diện thương hiệu tối giản (Minimalist Branding).",
+        "Bên cạnh thiết kế, tôi là người đam mê nhiếp ảnh và quay dựng phim, luôn mang nguồn năng lượng tích cực cùng tinh thần làm việc nghiêm túc, trách nhiệm vào từng dự án."
       ],
+      cvSummary:
+        "Sinh viên ngành Thiết kế Đồ họa tại Đại học FPT với định hướng nhận diện thương hiệu tối giản (Minimalist Branding). Bên cạnh thiết kế, tôi đam mê nhiếp ảnh và làm phim, luôn mang năng lượng tích cực cùng tinh thần làm việc chỉn chu vào từng dự án.",
       quote:
         "“Thiết kế tốt là khi người dùng cảm nhận được sự chỉn chu một cách tự nhiên mà không phải suy nghĩ về giao diện.”"
     },
@@ -116,9 +120,11 @@ window.PORTFOLIO_DATA = {
         { value: "100%", label: "Post-Prod Polish" }
       ],
       aboutParagraphs: [
-        "Welcome to the official portfolio of Tuong Media (tuongmedia.vn). We focus on interface design, web engineering, and clean digital media experiences for founders and product teams.",
-        "Great digital craft relies on intentional typography, structured storytelling, and quiet attention to every micro-interaction."
+        "I am a Graphic Design student at FPT University with a focus on minimalist branding.",
+        "Beyond design, I am a passionate photographer and filmmaker who brings positive energy and a strong work ethic to every project."
       ],
+      cvSummary:
+        "I am a Graphic Design student at FPT University with a focus on minimalist branding. Beyond design, I am a passionate photographer and filmmaker who brings positive energy and a strong work ethic to every project.",
       quote:
         "“Good design happens when people accomplish their goals effortlessly without noticing the interface.”"
     }
@@ -580,122 +586,164 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  cvTools: [
+    { code: "Ai", name: "Adobe Illustrator", level: 78, color: "#330000", ink: "#ff9a00" },
+    { code: "Ae", name: "Adobe After Effects", level: 84, color: "#00005b", ink: "#9999ff" },
+    { code: "CC", name: "CapCut", level: 64, color: "#09090b", ink: "#ffffff" },
+    { code: "Lr", name: "Adobe Lightroom", level: 52, color: "#001e36", ink: "#31a8ff" },
+    { code: "Ps", name: "Adobe Photoshop", level: 38, color: "#001e36", ink: "#31a8ff" }
+  ],
+
   capabilities: [
     {
       number: "01",
-      skills: ["HTML5 / Semantic Markup", "Modern CSS / Grid & Flex", "JavaScript (ES2024+)", "TypeScript", "React / Next.js", "Web Performance"],
+      skills: ["Branding & Identity Design", "Typography & Layout"],
       vi: {
-        title: "Kỹ thuật Frontend & Tối ưu hiệu năng",
-        desc: "Chuyển hóa bản thiết kế thành mã nguồn sạch, chuẩn ngữ nghĩa, hỗ trợ accessibility và tối ưu tốc độ tải trang."
+        title: "Thiết kế Thương hiệu & Bố cục",
+        desc: "Xây dựng nhận diện thương hiệu tối giản, hệ thống chữ và bố cục ấn phẩm sắc gọn."
       },
       en: {
-        title: "Frontend Engineering & Performance",
-        desc: "Translating design craft into clean, semantic, accessible code engineered for speed and long-term maintainability."
+        title: "Branding & Typography",
+        desc: "Crafting minimalist brand identities, clear typographic hierarchy, and balanced layouts."
       }
     },
     {
       number: "02",
-      skills: ["Product Strategy", "Wireframing & Prototyping", "Design Systems", "Typography & Layout", "Figma", "Usability Testing"],
+      skills: ["UI/UX & Web Design", "Motion Graphics & Video Editing"],
       vi: {
-        title: "Thiết kế Sản phẩm & Hệ thống Giao diện",
-        desc: "Nghiên cứu luồng người dùng, định hình ngôn ngữ thị giác tinh gọn và xây dựng bộ component đồng bộ."
+        title: "UI/UX, Motion & Dựng phim",
+        desc: "Thiết kế trải nghiệm giao diện web, chuyển động đồ họa và dựng video sự kiện, thương hiệu."
       },
       en: {
-        title: "Product Design & Design Systems",
-        desc: "Mapping user flows, shaping clear visual hierarchies, and building scalable token-driven component libraries."
-      }
-    },
-    {
-      number: "03",
-      skills: ["Git & GitHub", "REST / GraphQL APIs", "CI/CD Workflow", "Responsive & PWA", "Cross-browser QA", "Technical Writing"],
-      vi: {
-        title: "Quy trình Phát triển & Phối hợp Đội ngũ",
-        desc: "Làm việc nhịp nhàng giữa thiết kế và kỹ thuật để rút ngắn khoảng cách từ ý tưởng đến sản phẩm thực tế."
-      },
-      en: {
-        title: "Workflow & Cross-Functional Collaboration",
-        desc: "Bridging design and engineering workflows to ship cohesive products quickly with clear documentation."
+        title: "UI/UX, Motion & Video",
+        desc: "Designing digital web interfaces alongside motion graphics and engaging video editing."
       }
     }
   ],
 
   experience: [
     {
-      period: "2024 — Hiện tại",
-      periodEn: "2024 — Present",
-      tags: ["Product Design", "TypeScript", "Design System"],
+      period: "6/2025 — Hiện tại",
+      periodEn: "6/2025 — Now",
+      tags: ["Photography", "Video Editing", "Event Recap"],
       vi: {
-        type: "Toàn thời gian · Hybrid",
-        role: "Senior Frontend & Product Designer",
-        company: "Lumen Labs Studio",
+        type: "Student Services Department",
+        role: "Photographer & Editor",
+        company: "Student Services Department",
         summary:
-          "Phụ trách định hình giao diện và trực tiếp phát triển các ứng dụng web B2B SaaS cho khách hàng khu vực Đông Nam Á.",
+          "Chụp ảnh, quay dựng video recap và hoàn thiện hậu kỳ hình ảnh cho các hoạt động, sự kiện sinh viên.",
         bullets: [
-          "Dẫn dắt quá trình tái thiết kế nền tảng phân tích dữ liệu với hơn 25.000 người dùng hoạt động hằng tháng.",
-          "Xây dựng bộ Design System nội bộ giúp rút ngắn 40% thời gian bàn giao giữa Design và Dev."
+          "Ghi lại trọn vẹn khoảnh khắc sự kiện, chỉnh màu ảnh và dựng video recap đúng nhịp cho các kênh truyền thông."
         ]
       },
       en: {
-        type: "Full-time · Hybrid",
-        role: "Senior Frontend & Product Designer",
-        company: "Lumen Labs Studio",
+        type: "Student Services Department",
+        role: "Photographer & Editor",
+        company: "Student Services Department",
         summary:
-          "Leading interface architecture and frontend delivery for B2B SaaS products across Southeast Asia.",
+          "Shooting event photography, filming highlight footage, and handling post-production video editing for campus activities.",
         bullets: [
-          "Led the redesign of an analytics platform serving 25,000+ monthly active users.",
-          "Built an internal design system cutting design-to-engineering handoff time by 40%."
+          "Captured key event moments, graded photography sets, and edited timely highlight recaps for official media channels."
         ]
       }
     },
     {
-      period: "2022 — 2024",
-      periodEn: "2022 — 2024",
-      tags: ["React", "UI Engineering", "Accessibility"],
+      period: "9/2025 — 11/2025",
+      periodEn: "9/2025 — 11/2025",
+      tags: ["Graphic Design", "Visual Identity", "Layout"],
       vi: {
-        type: "Toàn thời gian",
-        role: "Frontend Developer",
-        company: "Verge Digital Agency",
+        type: "Student Services Department",
+        role: "Designer",
+        company: "Student Services Department",
         summary:
-          "Phát triển website tương tác, landing page chiến dịch và ứng dụng web cho nhiều thương hiệu tiêu dùng.",
+          "Thiết kế ấn phẩm truyền thông, key visual và các hạng mục đồ họa phục vụ chương trình của phòng Công tác Sinh viên.",
         bullets: [
-          "Triển khai hơn 12 dự án web đạt chuẩn responsive đa thiết bị và điểm Core Web Vitals xanh.",
-          "Phối hợp chặt chẽ cùng Art Director để tinh chỉnh micro-interaction và hiệu ứng cuộn mượt."
+          "Phối hợp triển khai đồng bộ bộ ấn phẩm online & offline đảm bảo đúng nhận diện và tiến độ sự kiện."
         ]
       },
       en: {
-        type: "Full-time",
-        role: "Frontend Developer",
-        company: "Verge Digital Agency",
+        type: "Student Services Department",
+        role: "Designer",
+        company: "Student Services Department",
         summary:
-          "Built interactive websites, brand storytelling pages, and web apps for consumer brands.",
+          "Designed campaign visuals, promotional graphics, and event collateral for Student Services Department programs.",
         bullets: [
-          "Shipped 12+ responsive web launches meeting green Core Web Vitals thresholds.",
-          "Partnered with Art Directors to polish micro-interactions and fluid scroll transitions."
+          "Delivered cohesive digital and print assets aligned with brand guidelines under tight event schedules."
         ]
       }
     },
     {
-      period: "2021 — 2022",
-      periodEn: "2021 — 2022",
-      tags: ["HTML/CSS", "JavaScript", "UI Prototyping"],
+      period: "2023 — Hiện tại",
+      periodEn: "2023 — Now",
+      tags: ["Branding", "Graphic Design", "Typography"],
       vi: {
-        type: "Tự do / Freelance",
-        role: "Web Designer & Developer",
-        company: "Độc lập",
+        type: "FPT University",
+        role: "Graphic Designer",
+        company: "FPT University",
         summary:
-          "Thiết kế và lập trình trọn gói website giới thiệu cá nhân, portfolio nghệ sĩ và trang doanh nghiệp nhỏ.",
+          "Thiết kế đồ họa, nhận diện thương hiệu tối giản và ấn phẩm truyền thông cho các dự án, câu lạc bộ và hoạt động tại Đại học FPT.",
         bullets: [
-          "Tư vấn cấu trúc nội dung, tối ưu SEO cơ bản và bàn giao tài liệu hướng dẫn tự quản trị."
+          "Thực hiện các ấn phẩm poster, backdrop, bộ nhận diện sự kiện với phong cách hiện đại, rõ ràng."
         ]
       },
       en: {
-        type: "Freelance",
-        role: "Web Designer & Developer",
-        company: "Independent",
+        type: "FPT University",
+        role: "Graphic Designer",
+        company: "FPT University",
         summary:
-          "Designed and coded custom personal portfolios, studio showcases, and small-business websites.",
+          "Creating graphic design assets, minimalist branding systems, and visual communications for projects and clubs at FPT University.",
         bullets: [
-          "Advised clients on content structure, baseline SEO, and self-service maintenance guides."
+          "Produced posters, backdrops, and cohesive event identities with clean typography and layout craft."
+        ]
+      }
+    },
+    {
+      period: "6/2024 — 12/2024",
+      periodEn: "6/2024 — 12/2024",
+      tags: ["Collaboration", "Media", "Event"],
+      vi: {
+        type: "Dự án cộng đồng",
+        role: "Collaborator",
+        company: "Project Brother & Sister 2024",
+        summary:
+          "Đồng hành hỗ trợ triển khai nội dung, truyền thông và hoạt động kết nối sinh viên trong khuôn khổ Project Brother & Sister 2024.",
+        bullets: [
+          "Phối hợp cùng ban tổ chức trong khâu chuẩn bị và ghi nhận hình ảnh cho các buổi sinh hoạt, giao lưu."
+        ]
+      },
+      en: {
+        type: "Campus Project",
+        role: "Collaborator",
+        company: "Project Brother & Sister 2024",
+        summary:
+          "Collaborated on creative support, media coverage, and student engagement activities for Project Brother & Sister 2024.",
+        bullets: [
+          "Partnered with the organizing team to prepare event materials and document community sessions."
+        ]
+      }
+    },
+    {
+      period: "11/2023 — 8/2024",
+      periodEn: "11/2023 — 8/2024",
+      tags: ["Event Operations", "Teamwork", "IC-PDP"],
+      vi: {
+        type: "IC-PDP · FPT University",
+        role: "Event Staff",
+        company: "IC-PDP at FPT University",
+        summary:
+          "Tham gia vận hành, điều phối và hỗ trợ hậu cần cho các chương trình, sự kiện sinh viên tại IC-PDP Đại học FPT.",
+        bullets: [
+          "Đảm bảo quy trình tổ chức suôn sẻ, hỗ trợ khách mời và phối hợp nhịp nhàng cùng đội ngũ truyền thông."
+        ]
+      },
+      en: {
+        type: "IC-PDP · FPT University",
+        role: "Event Staff",
+        company: "IC-PDP at FPT University",
+        summary:
+          "Supported event operations, logistics, and on-site coordination for student programs at IC-PDP, FPT University.",
+        bullets: [
+          "Helped ensure smooth run-of-show execution and coordinated closely with media and production crews."
         ]
       }
     }
@@ -703,29 +751,17 @@ window.PORTFOLIO_DATA = {
 
   education: [
     {
-      period: "2018 — 2022",
+      period: "2023 — Hiện tại",
+      periodEn: "2023 — Now",
       vi: {
-        degree: "Cử nhân Công nghệ Thông tin",
-        school: "Đại học Bách khoa Hà Nội",
-        detail: "Chuyên ngành Kỹ thuật Phần mềm · GPA 3.5/4.0"
+        degree: "Thiết kế Đồ họa (Graphic Design)",
+        school: "FPT University",
+        detail: "Tập trung vào Minimalist Branding, Typography, UI/UX & Media Production"
       },
       en: {
-        degree: "B.Eng. in Information Technology",
-        school: "Hanoi University of Science and Technology",
-        detail: "Software Engineering track · GPA 3.5/4.0"
-      }
-    },
-    {
-      period: "2024",
-      vi: {
-        degree: "Chứng chỉ Google UX Design & Web Accessibility",
-        school: "Coursera / W3Cx",
-        detail: "Tập trung vào nghiên cứu người dùng và chuẩn tiếp cận WCAG 2.1"
-      },
-      en: {
-        degree: "Google UX Design & Web Accessibility",
-        school: "Coursera / W3Cx",
-        detail: "Focused on user research methods and WCAG 2.1 inclusive patterns"
+        degree: "Graphic Design",
+        school: "FPT University",
+        detail: "Focused on Minimalist Branding, Typography, UI/UX & Media Production"
       }
     }
   ],

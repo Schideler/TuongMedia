@@ -163,6 +163,7 @@
 
     skillsHeading: document.getElementById("cv-skills-heading"),
     skillsList: document.getElementById("cv-skills-list"),
+    toolsList: document.getElementById("cv-tools-list"),
     addSkill: document.getElementById("cv-add-skill"),
 
     educationHeading: document.getElementById("cv-education-heading"),
@@ -174,7 +175,7 @@
   };
 
   function storageKey(lang) {
-    return "portfolio_cv_draft_" + lang;
+    return "portfolio_cv_draft_v2_" + lang;
   }
 
   function hasSavedDraft(lang) {
@@ -188,11 +189,14 @@
   function buildDefaultCvData(lang) {
     const p = config.profile;
     const pLoc = p[lang];
+    const roleVal =
+      (lang === "en" ? p.cvRoleEn : p.cvRoleVi) || pLoc.role || "";
+    const summaryVal = pLoc.cvSummary || (pLoc.aboutParagraphs || []).join(" ");
     return {
       name: lang === "en" ? p.fullNameEn || p.brandName : p.fullNameVi || p.brandName,
-      role: pLoc.role || "",
-      contacts: [pLoc.location, p.email, p.phone, p.website].filter(Boolean),
-      summary: (pLoc.aboutParagraphs || []).join(" "),
+      role: roleVal,
+      contacts: [p.phone, p.email, p.website].filter(Boolean),
+      summary: summaryVal,
       experience: (config.experience || []).map(function (exp) {
         const loc = exp[lang];
         return {
@@ -218,11 +222,20 @@
           list: (cap.skills || []).join(" · ")
         };
       }),
+      tools: (config.cvTools || []).map(function (t) {
+        return {
+          code: t.code,
+          name: t.name,
+          level: t.level,
+          color: t.color,
+          ink: t.ink
+        };
+      }),
       education: (config.education || []).map(function (edu) {
         const loc = edu[lang];
         return {
           degree: loc.degree || "",
-          period: edu.period || "",
+          period: lang === "en" && edu.periodEn ? edu.periodEn : edu.period || "",
           detail: loc.school + " — " + loc.detail
         };
       }),
@@ -713,6 +726,38 @@
 
       els.skillsList.appendChild(group);
     });
+
+    // Tools proficiency bars (Ai, Ae, CapCut, Lr, Ps)
+    if (els.toolsList) {
+      els.toolsList.textContent = "";
+      const tools = cvData.tools && cvData.tools.length ? cvData.tools : config.cvTools || [];
+      if (tools.length) {
+        els.toolsList.appendChild(
+          createEl("strong", "cv-tools-heading", lang === "en" ? "Software & Tools" : "Phần mềm & Công cụ")
+        );
+        const grid = createEl("div", "cv-tools-grid");
+        tools.forEach(function (tool) {
+          const row = createEl("div", "cv-tool-row");
+          const badge = createEl("span", "cv-tool-badge", tool.code);
+          badge.style.background = tool.color || "#09090b";
+          badge.style.color = tool.ink || "#ffffff";
+          badge.title = tool.name;
+
+          const barWrap = createEl("div", "cv-tool-bar-wrap");
+          barWrap.appendChild(createEl("span", "cv-tool-name", tool.name));
+          const track = createEl("div", "cv-tool-track");
+          const fill = createEl("span", "cv-tool-fill");
+          fill.style.width = Math.max(10, Math.min(100, Number(tool.level) || 60)) + "%";
+          track.appendChild(fill);
+          barWrap.appendChild(track);
+
+          row.appendChild(badge);
+          row.appendChild(barWrap);
+          grid.appendChild(row);
+        });
+        els.toolsList.appendChild(grid);
+      }
+    }
 
     // Education
     els.educationHeading.textContent = ui.educationHeading;
