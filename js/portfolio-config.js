@@ -85,7 +85,8 @@ window.PORTFOLIO_DATA = {
       stats: [
         { value: "4+", label: "Năm kinh nghiệm" },
         { value: "18+", label: "Dự án hoàn thành" },
-        { value: "99%", label: "Đúng tiến độ" }
+        { value: "99%", label: "Đúng tiến độ" },
+        { value: "100%", label: "Tận tâm hậu kỳ" }
       ],
       aboutParagraphs: [
         "Xin chào, đây là hồ sơ năng lực chính thức của Tường Media (tuongmedia.vn). Chúng tôi tập trung vào thiết kế giao diện, phát triển website và giải pháp truyền thông số tinh gọn cho cá nhân và doanh nghiệp.",
@@ -111,7 +112,8 @@ window.PORTFOLIO_DATA = {
       stats: [
         { value: "4+", label: "Years Experience" },
         { value: "18+", label: "Shipped Projects" },
-        { value: "99%", label: "On-time Delivery" }
+        { value: "99%", label: "On-time Delivery" },
+        { value: "100%", label: "Post-Prod Polish" }
       ],
       aboutParagraphs: [
         "Welcome to the official portfolio of Tuong Media (tuongmedia.vn). We focus on interface design, web engineering, and clean digital media experiences for founders and product teams.",

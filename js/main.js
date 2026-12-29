@@ -308,11 +308,17 @@
     document.title = pLoc.pageTitle;
     els.skipLink.textContent = ui.skipLink;
 
-    // Header (preserve bespoke inline SVG monogram inside #brand-mark)
+    // Header (preserve compact "tm." mark & SVG monogram)
     if (els.brandMark && !els.brandMark.querySelector("svg")) {
       els.brandMark.textContent = p.brandMark;
     }
-    els.brandName.textContent = p.brandName;
+    if (els.brandName) {
+      els.brandName.textContent = "tm";
+    }
+    const headerCtaLabel = document.getElementById("header-cta-label");
+    if (headerCtaLabel) {
+      headerCtaLabel.textContent = lang === "en" ? "Let's Work Together" : "Hợp tác ngay";
+    }
     els.navLinks.forEach(function (link) {
       const key = link.getAttribute("data-nav");
       if (ui.nav[key]) link.textContent = ui.nav[key];
@@ -327,25 +333,81 @@
     els.modalClose.setAttribute("aria-label", ui.modalCloseLabel);
     els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
 
-    // Hero
-    if (els.heroWordmarkTop) els.heroWordmarkTop.textContent = lang === "en" ? "TUONG" : "TƯỜNG";
-    if (els.heroWordmarkBottom) els.heroWordmarkBottom.textContent = "MEDIA";
-    if (els.heroPlayLabel) els.heroPlayLabel.textContent = lang === "en" ? "VIEW WORK" : "XEM DỰ ÁN";
-    els.heroAvailability.textContent = pLoc.availability;
-    els.heroLocation.textContent = pLoc.location;
-    els.heroTitle.textContent = "";
-    els.heroTitle.appendChild(document.createTextNode(pLoc.headline.before));
-    els.heroTitle.appendChild(createEl("em", "editorial-em", pLoc.headline.em));
-    els.heroTitle.appendChild(document.createTextNode(pLoc.headline.after));
-    els.heroSubtitle.textContent = pLoc.subtitle;
+    // Gen Z Asymmetric Hero
+    if (els.heroWordmarkTop) {
+      els.heroWordmarkTop.textContent = lang === "en" ? "TUONG MEDIA" : "TƯỜNG MEDIA";
+    }
+    if (els.heroWordmarkBottom) {
+      els.heroWordmarkBottom.textContent = lang === "en" ? "TURNING FRAMES INTO" : "BIẾN KHUNG HÌNH THÀNH";
+    }
+    const heroMarkerWord = document.getElementById("hero-marker-word");
+    if (heroMarkerWord) {
+      heroMarkerWord.textContent = lang === "en" ? "STORIES." : "CẢM XÚC.";
+    }
+    if (els.heroPlayLabel) {
+      els.heroPlayLabel.textContent = lang === "en" ? "VIEW MY WORK" : "XEM DỰ ÁN";
+    }
+    const heroTalkLabel = document.getElementById("hero-talk-label");
+    if (heroTalkLabel) {
+      heroTalkLabel.textContent = lang === "en" ? "LET'S TALK" : "TRAO ĐỔI NGAY";
+    }
+    if (els.heroAvailability) {
+      els.heroAvailability.textContent = pLoc.role.toUpperCase();
+    }
+    if (els.heroLocation) {
+      els.heroLocation.textContent = pLoc.location + " · " + pLoc.availability;
+    }
+    if (els.heroSubtitle) {
+      els.heroSubtitle.textContent = pLoc.subtitle;
+    }
+    if (els.heroCvLink) {
+      els.heroCvLink.textContent = lang === "en" ? "RESUME A4 ↗" : "CV A4 ↗";
+    }
 
-    els.heroCtaPrimary.textContent = ui.hero.ctaPrimary;
-    els.heroCtaSecondary.textContent = ui.hero.ctaSecondary;
-    els.heroCvLink.textContent = ui.hero.cvLabel;
+    const heroPortraitImg = document.getElementById("hero-portrait-img");
+    if (heroPortraitImg) {
+      heroPortraitImg.src = p.avatar;
+      heroPortraitImg.alt = pLoc.avatarAlt;
+    }
+
+    const metricTopLabel = document.getElementById("metric-top-label");
+    const metricBottomLabel = document.getElementById("metric-bottom-label");
+    const metricBottomSub = document.getElementById("metric-bottom-sub");
+    if (metricTopLabel) metricTopLabel.textContent = lang === "en" ? "Shipped Projects" : "Dự án thực hiện";
+    if (metricBottomLabel) metricBottomLabel.textContent = lang === "en" ? "On-time Delivery" : "Đúng tiến độ";
+    if (metricBottomSub) metricBottomSub.textContent = lang === "en" ? "Crafted frame by frame" : "Chỉnh chu từng khung hình";
+
+    const aboutKicker = document.getElementById("about-kicker");
+    const aboutLead = document.getElementById("about-greeting-lead");
+    const aboutName = document.getElementById("about-greeting-name");
+    const aboutCvLabel = document.getElementById("about-cv-label");
+    const servicesKicker = document.getElementById("services-kicker");
+    const resultsKicker = document.getElementById("results-kicker");
+    const resultsHeading = document.getElementById("results-heading");
+    const workKicker = document.getElementById("work-kicker");
+    const expKicker = document.getElementById("exp-kicker");
+    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "ABOUT ME" : "VỀ TÔI";
+    if (aboutLead) aboutLead.textContent = lang === "en" ? "Hey, I'm" : "Chào bạn, mình là";
+    if (aboutName) aboutName.textContent = lang === "en" ? "Nhu Tuong" : "Như Tường";
+    if (aboutCvLabel) aboutCvLabel.textContent = lang === "en" ? "VIEW & PRINT CV A4" : "XEM & IN CV A4";
+    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "WHAT I DO" : "CHUYÊN MÔN";
+    if (resultsKicker) resultsKicker.textContent = lang === "en" ? "THE RESULTS" : "SỐ LIỆU NỔI BẬT";
+    if (resultsHeading) {
+      const l1 = resultsHeading.querySelector(".results-line-1");
+      const l2Span = resultsHeading.querySelector(".results-line-2 > span");
+      const l2Mark = resultsHeading.querySelector(".results-marker");
+      if (l1) l1.textContent = lang === "en" ? "SHARP VISUALS." : "HÌNH ẢNH SẮC NÉT.";
+      if (l2Span) l2Span.textContent = lang === "en" ? "REAL" : "HIỆU QUẢ";
+      if (l2Mark) l2Mark.textContent = lang === "en" ? "IMPACT." : "THỰC TẾ.";
+    }
+    if (workKicker) workKicker.textContent = lang === "en" ? "FEATURED WORK" : "DỰ ÁN TIÊU BIỂU";
+    if (expKicker) expKicker.textContent = lang === "en" ? "EXPERIENCE" : "HÀNH TRÌNH";
 
     if (isSafeUrl(p.cvUrl)) {
       els.heroCvLink.href = p.cvUrl;
       if (els.mobileCvLink) els.mobileCvLink.href = p.cvUrl;
+      const aboutCvBtn = document.getElementById("about-cv-btn");
+      if (aboutCvBtn) aboutCvBtn.href = p.cvUrl;
       if (isExternalHttpUrl(p.cvUrl)) {
         els.heroCvLink.target = "_blank";
         els.heroCvLink.rel = "noopener noreferrer";
@@ -408,6 +470,20 @@
     });
   }
 
+  function getSocialIconSvg(label) {
+    const k = String(label || "").toLowerCase();
+    if (k.indexOf("facebook") !== -1) {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>';
+    }
+    if (k.indexOf("instagram") !== -1) {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+    }
+    if (k.indexOf("behance") !== -1) {
+      return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5.5a2.5 2.5 0 0 1 0 5H3V7z"/><path d="M3 12h6a2.5 2.5 0 0 1 0 5H3v-5z"/><path d="M14.5 14h6.5a3.2 3.2 0 1 0-1.2 2.6"/><line x1="15.5" y1="8.5" x2="20" y2="8.5"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>';
+  }
+
   function renderSocials() {
     els.heroSocials.textContent = "";
     els.contactSocials.textContent = "";
@@ -415,10 +491,13 @@
     config.profile.socials.forEach(function (item) {
       const href = isSafeUrl(item.url) ? item.url : "#";
       const li = createEl("li");
-      const a = createEl("a", null, item.label + " ↗");
+      const a = document.createElement("a");
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", item.label);
+      a.title = item.label;
+      a.innerHTML = getSocialIconSvg(item.label);
       li.appendChild(a);
       els.heroSocials.appendChild(li);
 
@@ -432,12 +511,20 @@
 
   function renderStats(shouldAnimate) {
     const stats = config.profile[state.lang].stats;
+    const statIcons = [
+      '<svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+      '<svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+      '<svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      '<svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+    ];
     els.heroStats.textContent = "";
-    stats.forEach(function (stat) {
+    stats.forEach(function (stat, idx) {
       const card = createEl("div", "stat-card");
-      card.appendChild(createEl("dt", "stat-label", stat.label));
+      card.innerHTML = statIcons[idx % statIcons.length];
       const dd = createEl("dd", "stat-value", stat.value);
+      const dt = createEl("dt", "stat-label", stat.label);
       card.appendChild(dd);
+      card.appendChild(dt);
       els.heroStats.appendChild(card);
 
       if (shouldAnimate && !prefersReducedMotion) {
@@ -617,7 +704,7 @@
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "slide");
 
-      const card = createEl("article", "project-card project-card--slide");
+      const card = createEl("article", "project-card project-card--slide project-card--tone-" + (idx % 4));
       card.tabIndex = idx === state.projectSlideIndex ? 0 : -1;
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", loc.title);
@@ -816,40 +903,49 @@
     els.servicesTitle.textContent = ui.title;
     els.servicesDesc.textContent = ui.desc;
 
+    const serviceIcons = [
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
+    ];
+
     els.servicesGrid.textContent = "";
     (config.services || []).forEach(function (svc, idx) {
       const loc = svc[lang];
       const card = createEl("article", "service-card is-entering");
       card.style.setProperty("--stagger", String(idx));
-      const top = createEl("div");
 
+      const iconBox = createEl("div", "service-icon-box");
+      iconBox.innerHTML = serviceIcons[idx % serviceIcons.length];
+
+      const body = createEl("div");
       const header = createEl("div", "service-top");
-      header.appendChild(createEl("span", "capability-num", svc.number));
       header.appendChild(createEl("span", "project-badge", loc.badge));
+      header.appendChild(createEl("span", "mono-meta", svc.number));
 
-      top.appendChild(header);
-      top.appendChild(createEl("h3", "service-title", loc.title));
-      top.appendChild(createEl("p", "service-summary", loc.summary));
-      top.appendChild(createEl("span", "mono-meta service-deliverables-label", ui.deliverablesLabel.toUpperCase()));
+      body.appendChild(header);
+      body.appendChild(createEl("h3", "service-title", loc.title));
+      body.appendChild(createEl("p", "service-summary", loc.summary));
 
       const ul = createEl("ul", "service-list");
       loc.deliverables.forEach(function (d) {
         ul.appendChild(createEl("li", null, d));
       });
-      top.appendChild(ul);
+      body.appendChild(ul);
 
       const cta = createEl("button", "service-cta", ui.ctaLabel);
       cta.type = "button";
       cta.addEventListener("click", function () {
         els.inputSubject.value = loc.title;
-        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        const contactSec = document.getElementById("contact");
+        if (contactSec) smoothScrollToElement(contactSec, 1100);
         setTimeout(function () {
           els.inputName.focus();
-        }, 350);
+        }, 650);
       });
+      body.appendChild(cta);
 
-      card.appendChild(top);
-      card.appendChild(cta);
+      card.appendChild(iconBox);
+      card.appendChild(body);
       els.servicesGrid.appendChild(card);
     });
   }
@@ -857,7 +953,6 @@
   function renderAboutSection() {
     const lang = state.lang;
     const pLoc = config.profile[lang];
-    els.aboutTitle.textContent = config.ui[lang].about.title;
 
     els.aboutParagraphs.textContent = "";
     pLoc.aboutParagraphs.forEach(function (text) {
@@ -969,7 +1064,7 @@
       content.appendChild(createEl("h3", "writing-title", loc.title));
       content.appendChild(createEl("p", "writing-excerpt", loc.excerpt));
 
-      const action = createEl("span", "writing-action", ui.readMore);
+      const action = createEl("span", "writing-cta", ui.readMore);
 
       row.appendChild(meta);
       row.appendChild(content);
@@ -991,7 +1086,10 @@
       const card = createEl("figure", "testimonial-card is-entering");
       card.style.setProperty("--stagger", String(idx));
       card.style.margin = "0";
-      card.appendChild(createEl("blockquote", "testimonial-quote", loc.quote));
+      const bodyWrap = createEl("div");
+      bodyWrap.appendChild(createEl("div", "testimonial-stars", "★★★★★"));
+      bodyWrap.appendChild(createEl("blockquote", "testimonial-quote", loc.quote));
+      card.appendChild(bodyWrap);
 
       const author = createEl("figcaption", "testimonial-author");
       author.appendChild(createEl("span", "testimonial-name", loc.author));
@@ -1068,7 +1166,12 @@
     const email = config.profile.email;
     const defaultDraft = buildPreFilledEmailDraft(lang, {});
 
-    els.contactTitle.textContent = ui.title;
+    const climaxL1 = document.getElementById("climax-line-1");
+    const climaxL2 = document.getElementById("climax-line-2");
+    const climaxMarker = document.getElementById("climax-marker");
+    if (climaxL1) climaxL1.textContent = lang === "en" ? "Let's create" : "Cùng tạo nên";
+    if (climaxL2) climaxL2.textContent = lang === "en" ? "something" : "những khung hình";
+    if (climaxMarker) climaxMarker.textContent = lang === "en" ? "amazing!" : "đáng nhớ!";
     els.contactLead.textContent = ui.lead;
     els.emailLabel.textContent = ui.emailLabel;
     els.contactEmail.textContent = email;
@@ -1087,7 +1190,7 @@
     els.labelMessage.textContent = ui.form.messageLabel;
     els.inputMessage.placeholder = ui.form.messagePlaceholder;
     els.formNote.textContent = ui.form.note;
-    els.submitBtn.textContent = ui.form.submit;
+    els.submitBtn.textContent = ui.form.submit + " ↗";
   }
 
   function renderFooter() {
@@ -1856,6 +1959,18 @@
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
         card.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+      });
+    }
+
+    // Interactive glare & subtle tilt on Hero Portrait Card
+    const heroPortraitCard = document.getElementById("hero-portrait-card");
+    if (heroPortraitCard && canHover) {
+      heroPortraitCard.addEventListener("pointermove", function (e) {
+        const rect = heroPortraitCard.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        heroPortraitCard.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        heroPortraitCard.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
       });
     }
 
