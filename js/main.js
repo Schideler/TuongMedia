@@ -313,11 +313,11 @@
       els.brandMark.textContent = p.brandMark;
     }
     if (els.brandName) {
-      els.brandName.textContent = "tm";
+      els.brandName.textContent = "TM";
     }
     const headerCtaLabel = document.getElementById("header-cta-label");
     if (headerCtaLabel) {
-      headerCtaLabel.textContent = lang === "en" ? "Let's Work Together" : "Hợp tác ngay";
+      headerCtaLabel.textContent = lang === "en" ? "Let's Talk" : "Hợp tác";
     }
     els.navLinks.forEach(function (link) {
       const key = link.getAttribute("data-nav");
@@ -331,25 +331,27 @@
     els.themeToggle.setAttribute("aria-label", ui.themeToggleLabel);
     els.menuToggle.setAttribute("aria-label", ui.menuToggleLabel);
     els.modalClose.setAttribute("aria-label", ui.modalCloseLabel);
-    els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
+    if (els.articleModalClose) {
+      els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
+    }
 
-    // Gen Z Studio Bento Hero
+    // Neo-Swiss Paper Bento Hero
     if (els.heroWordmarkTop) {
-      els.heroWordmarkTop.textContent = lang === "en" ? "TUONG MEDIA" : "TƯỜNG MEDIA";
+      els.heroWordmarkTop.textContent = lang === "en" ? "TUONG" : "TƯỜNG";
     }
     if (els.heroWordmarkBottom) {
-      els.heroWordmarkBottom.textContent = lang === "en" ? "LATEST RECAP · 2–3/11/2026" : "RECAP MỚI NHẤT · 2–3/11/2026";
+      els.heroWordmarkBottom.textContent = lang === "en" ? "// LATEST RECAP · 2–3/11/2026" : "// RECAP MỚI NHẤT · 2–3/11/2026";
     }
     const heroMarkerWord = document.getElementById("hero-marker-word");
     if (heroMarkerWord) {
-      heroMarkerWord.textContent = lang === "en" ? "STORIES." : "CẢM XÚC.";
+      heroMarkerWord.innerHTML = 'MEDIA<span class="full-stop">.</span>';
     }
     const heroReelLabel = document.getElementById("hero-reel-label");
     if (heroReelLabel) {
       heroReelLabel.textContent = lang === "en" ? "REEL 2026 · HOVER TO PREVIEW" : "REEL 2026 · RÊ CHUỘT XEM NHANH";
     }
     if (els.heroPlayLabel) {
-      els.heroPlayLabel.textContent = lang === "en" ? "VIEW WORK" : "XEM DỰ ÁN";
+      els.heroPlayLabel.textContent = lang === "en" ? "VIEW WORKS" : "XEM DỰ ÁN";
     }
     const heroTalkLabel = document.getElementById("hero-talk-label");
     if (heroTalkLabel) {
@@ -365,7 +367,7 @@
       els.heroSubtitle.textContent = pLoc.subtitle;
     }
     if (els.heroCvLink) {
-      els.heroCvLink.textContent = lang === "en" ? "RESUME A4 ↗" : "CV A4 ↗";
+      els.heroCvLink.textContent = lang === "en" ? "VIEW CV A4 ↓" : "XEM CV A4 ↓";
     }
 
     const heroPortraitImg = document.getElementById("hero-portrait-img");
@@ -376,8 +378,8 @@
 
     const metricTopLabel = document.getElementById("metric-top-label");
     const metricTopSub = document.getElementById("metric-top-sub");
-    if (metricTopLabel) metricTopLabel.textContent = lang === "en" ? "Shipped Projects" : "Dự án thực hiện";
-    if (metricTopSub) metricTopSub.textContent = lang === "en" ? "Event · Brand · Reels · 99% on-time" : "Event · Brand · Reels · 99% đúng tiến độ";
+    if (metricTopLabel) metricTopLabel.textContent = lang === "en" ? "// SHIPPED PROJECTS" : "// DỰ ÁN THỰC HIỆN";
+    if (metricTopSub) metricTopSub.textContent = lang === "en" ? "Event · Branding · Reels · 99% on-time" : "Event · Branding · Reels · 99% đúng tiến độ";
 
     const aboutKicker = document.getElementById("about-kicker");
     const aboutLead = document.getElementById("about-greeting-lead");
@@ -387,23 +389,23 @@
     const servicesKicker = document.getElementById("services-kicker");
     const workKicker = document.getElementById("work-kicker");
     const expKicker = document.getElementById("exp-kicker");
-    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "01 · ABOUT ME" : "01 · VỀ TÔI";
-    if (aboutLead) aboutLead.textContent = lang === "en" ? "Hey, I'm" : "Chào bạn, mình là";
-    if (aboutName) aboutName.textContent = lang === "en" ? "Nhu Tuong" : "Như Tường";
+    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "// 01 · ABOUT ME" : "// 01 · VỀ BẢN THÂN";
+    if (aboutLead) aboutLead.textContent = lang === "en" ? "Hello, I'm" : "Xin chào, tôi là";
+    if (aboutName) aboutName.innerHTML = (lang === "en" ? "Nhu Tuong" : "Như Tường") + '<span class="full-stop">.</span>';
     if (aboutTail) {
       aboutTail.textContent =
         lang === "en"
-          ? "— telling visual stories through light, framing, and crisp editing."
-          : "— kể chuyện bằng ánh sáng, khung hình và nhịp cắt sắc gọn.";
+          ? "Telling stories through light, minimalist branding, and crisp editing."
+          : "Kể chuyện bằng ánh sáng, bố cục tối giản và nhịp dựng sắc gọn.";
     }
-    if (aboutCvLabel) aboutCvLabel.textContent = lang === "en" ? "CV A4" : "CV A4";
+    if (aboutCvLabel) aboutCvLabel.textContent = "CV A4";
     const passDragHint = document.getElementById("pass-drag-hint");
     if (passDragHint) {
       passDragHint.textContent = lang === "en" ? "✥ DRAG PASS" : "✥ KÉO THẺ";
     }
-    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "03 · WHAT I DO" : "03 · CHUYÊN MÔN";
-    if (workKicker) workKicker.textContent = lang === "en" ? "02 · FEATURED WORK" : "02 · DỰ ÁN TIÊU BIỂU";
-    if (expKicker) expKicker.textContent = lang === "en" ? "04 · JOURNEY" : "04 · HÀNH TRÌNH";
+    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "// 03 · SERVICES" : "// 03 · CHUYÊN MÔN";
+    if (workKicker) workKicker.textContent = lang === "en" ? "// 02 · SELECTED WORKS" : "// 02 · DỰ ÁN TIÊU BIỂU";
+    if (expKicker) expKicker.textContent = lang === "en" ? "// 04 · EXPERIENCE" : "// 04 · KINH NGHIỆM";
 
     if (isSafeUrl(p.cvUrl)) {
       els.heroCvLink.href = p.cvUrl;
@@ -1171,11 +1173,12 @@
     const defaultDraft = buildPreFilledEmailDraft(lang, {});
 
     const climaxL1 = document.getElementById("climax-line-1");
-    const climaxL2 = document.getElementById("climax-line-2");
     const climaxMarker = document.getElementById("climax-marker");
-    if (climaxL1) climaxL1.textContent = lang === "en" ? "Let's create" : "Cùng tạo nên";
-    if (climaxL2) climaxL2.textContent = lang === "en" ? "something" : "những khung hình";
-    if (climaxMarker) climaxMarker.textContent = lang === "en" ? "amazing!" : "đáng nhớ!";
+    if (climaxL1) climaxL1.textContent = lang === "en" ? "LET'S BUILD" : "CÙNG TẠO NÊN";
+    if (climaxMarker) {
+      climaxMarker.innerHTML =
+        (lang === "en" ? "SOMETHING REAL" : "SẢN PHẨM ĐÁNG NHỚ") + '<span class="full-stop">.</span>';
+    }
     els.contactLead.textContent = ui.lead;
     els.emailLabel.textContent = ui.emailLabel;
     els.contactEmail.textContent = email;
@@ -1438,7 +1441,7 @@
       }
       openModals.push(els.modal);
     }
-    if (!els.articleModal.hidden) {
+    if (els.articleModal && !els.articleModal.hidden) {
       els.articleModal.classList.remove("is-open");
       state.activeModalArticleId = null;
       openModals.push(els.articleModal);
@@ -1850,10 +1853,14 @@
       }
     });
 
-    els.articleModalClose.addEventListener("click", closeAllModals);
-    els.articleModal.addEventListener("click", function (e) {
-      if (e.target === els.articleModal) closeAllModals();
-    });
+    if (els.articleModalClose) {
+      els.articleModalClose.addEventListener("click", closeAllModals);
+    }
+    if (els.articleModal) {
+      els.articleModal.addEventListener("click", function (e) {
+        if (e.target === els.articleModal) closeAllModals();
+      });
+    }
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
@@ -1867,7 +1874,7 @@
 
       if (e.key === "Tab") {
         if (!els.modal.hidden) trapModalTab(els.modal, e);
-        else if (!els.articleModal.hidden) trapModalTab(els.articleModal, e);
+        else if (els.articleModal && !els.articleModal.hidden) trapModalTab(els.articleModal, e);
       }
     });
   }
