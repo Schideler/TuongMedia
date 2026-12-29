@@ -333,23 +333,27 @@
     els.modalClose.setAttribute("aria-label", ui.modalCloseLabel);
     els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
 
-    // Gen Z Asymmetric Hero
+    // Gen Z Studio Bento Hero
     if (els.heroWordmarkTop) {
       els.heroWordmarkTop.textContent = lang === "en" ? "TUONG MEDIA" : "TƯỜNG MEDIA";
     }
     if (els.heroWordmarkBottom) {
-      els.heroWordmarkBottom.textContent = lang === "en" ? "TURNING FRAMES INTO" : "BIẾN KHUNG HÌNH THÀNH";
+      els.heroWordmarkBottom.textContent = lang === "en" ? "LATEST RECAP · 2–3/11/2026" : "RECAP MỚI NHẤT · 2–3/11/2026";
     }
     const heroMarkerWord = document.getElementById("hero-marker-word");
     if (heroMarkerWord) {
       heroMarkerWord.textContent = lang === "en" ? "STORIES." : "CẢM XÚC.";
     }
+    const heroReelLabel = document.getElementById("hero-reel-label");
+    if (heroReelLabel) {
+      heroReelLabel.textContent = lang === "en" ? "REEL 2026 · HOVER TO PREVIEW" : "REEL 2026 · RÊ CHUỘT XEM NHANH";
+    }
     if (els.heroPlayLabel) {
-      els.heroPlayLabel.textContent = lang === "en" ? "VIEW MY WORK" : "XEM DỰ ÁN";
+      els.heroPlayLabel.textContent = lang === "en" ? "VIEW WORK" : "XEM DỰ ÁN";
     }
     const heroTalkLabel = document.getElementById("hero-talk-label");
     if (heroTalkLabel) {
-      heroTalkLabel.textContent = lang === "en" ? "LET'S TALK" : "TRAO ĐỔI NGAY";
+      heroTalkLabel.textContent = lang === "en" ? "Let's Talk" : "Trao đổi ngay";
     }
     if (els.heroAvailability) {
       els.heroAvailability.textContent = pLoc.role.toUpperCase();
@@ -371,37 +375,31 @@
     }
 
     const metricTopLabel = document.getElementById("metric-top-label");
-    const metricBottomLabel = document.getElementById("metric-bottom-label");
-    const metricBottomSub = document.getElementById("metric-bottom-sub");
+    const metricTopSub = document.getElementById("metric-top-sub");
     if (metricTopLabel) metricTopLabel.textContent = lang === "en" ? "Shipped Projects" : "Dự án thực hiện";
-    if (metricBottomLabel) metricBottomLabel.textContent = lang === "en" ? "On-time Delivery" : "Đúng tiến độ";
-    if (metricBottomSub) metricBottomSub.textContent = lang === "en" ? "Crafted frame by frame" : "Chỉnh chu từng khung hình";
+    if (metricTopSub) metricTopSub.textContent = lang === "en" ? "Event · Brand · Reels · 99% on-time" : "Event · Brand · Reels · 99% đúng tiến độ";
 
     const aboutKicker = document.getElementById("about-kicker");
     const aboutLead = document.getElementById("about-greeting-lead");
     const aboutName = document.getElementById("about-greeting-name");
+    const aboutTail = document.getElementById("about-manifesto-tail");
     const aboutCvLabel = document.getElementById("about-cv-label");
     const servicesKicker = document.getElementById("services-kicker");
-    const resultsKicker = document.getElementById("results-kicker");
-    const resultsHeading = document.getElementById("results-heading");
     const workKicker = document.getElementById("work-kicker");
     const expKicker = document.getElementById("exp-kicker");
-    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "ABOUT ME" : "VỀ TÔI";
+    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "01 · ABOUT ME" : "01 · VỀ TÔI";
     if (aboutLead) aboutLead.textContent = lang === "en" ? "Hey, I'm" : "Chào bạn, mình là";
     if (aboutName) aboutName.textContent = lang === "en" ? "Nhu Tuong" : "Như Tường";
-    if (aboutCvLabel) aboutCvLabel.textContent = lang === "en" ? "VIEW & PRINT CV A4" : "XEM & IN CV A4";
-    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "WHAT I DO" : "CHUYÊN MÔN";
-    if (resultsKicker) resultsKicker.textContent = lang === "en" ? "THE RESULTS" : "SỐ LIỆU NỔI BẬT";
-    if (resultsHeading) {
-      const l1 = resultsHeading.querySelector(".results-line-1");
-      const l2Span = resultsHeading.querySelector(".results-line-2 > span");
-      const l2Mark = resultsHeading.querySelector(".results-marker");
-      if (l1) l1.textContent = lang === "en" ? "SHARP VISUALS." : "HÌNH ẢNH SẮC NÉT.";
-      if (l2Span) l2Span.textContent = lang === "en" ? "REAL" : "HIỆU QUẢ";
-      if (l2Mark) l2Mark.textContent = lang === "en" ? "IMPACT." : "THỰC TẾ.";
+    if (aboutTail) {
+      aboutTail.textContent =
+        lang === "en"
+          ? "— telling visual stories through light, framing, and crisp editing."
+          : "— kể chuyện bằng ánh sáng, khung hình và nhịp cắt sắc gọn.";
     }
-    if (workKicker) workKicker.textContent = lang === "en" ? "FEATURED WORK" : "DỰ ÁN TIÊU BIỂU";
-    if (expKicker) expKicker.textContent = lang === "en" ? "EXPERIENCE" : "HÀNH TRÌNH";
+    if (aboutCvLabel) aboutCvLabel.textContent = lang === "en" ? "CV A4" : "CV A4";
+    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "03 · WHAT I DO" : "03 · CHUYÊN MÔN";
+    if (workKicker) workKicker.textContent = lang === "en" ? "02 · FEATURED WORK" : "02 · DỰ ÁN TIÊU BIỂU";
+    if (expKicker) expKicker.textContent = lang === "en" ? "04 · JOURNEY" : "04 · HÀNH TRÌNH";
 
     if (isSafeUrl(p.cvUrl)) {
       els.heroCvLink.href = p.cvUrl;
@@ -497,7 +495,7 @@
       a.rel = "noopener noreferrer";
       a.setAttribute("aria-label", item.label);
       a.title = item.label;
-      a.innerHTML = getSocialIconSvg(item.label);
+      a.innerHTML = getSocialIconSvg(item.label) + "<span>" + item.label + "</span>";
       li.appendChild(a);
       els.heroSocials.appendChild(li);
 
@@ -1971,6 +1969,55 @@
         const py = (e.clientY - rect.top) / rect.height;
         heroPortraitCard.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
         heroPortraitCard.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+    }
+
+    // Hero Bento Mini Showreel Hover-to-Play (Muted 6s clip)
+    const heroReelTile = document.getElementById("hero-reel-tile");
+    const heroReelVideo = document.getElementById("hero-reel-video");
+    const heroReelLabelEl = document.getElementById("hero-reel-label");
+    if (heroReelTile && heroReelVideo) {
+      let reelHovering = false;
+      let reelResetTimer = null;
+
+      heroReelVideo.addEventListener("playing", function () {
+        if (!reelHovering) {
+          heroReelVideo.pause();
+          return;
+        }
+        heroReelTile.classList.add("is-reel-playing");
+        if (heroReelLabelEl) {
+          heroReelLabelEl.textContent = state.lang === "en" ? "PLAYING · MUTED" : "ĐANG PHÁT · TẮT TIẾNG";
+        }
+      });
+
+      heroReelTile.addEventListener("mouseenter", function () {
+        reelHovering = true;
+        clearTimeout(reelResetTimer);
+        heroReelVideo.muted = true;
+        heroReelVideo.volume = 0;
+        const p = heroReelVideo.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        if (!heroReelVideo.paused && heroReelVideo.readyState >= 2) {
+          heroReelTile.classList.add("is-reel-playing");
+          if (heroReelLabelEl) {
+            heroReelLabelEl.textContent = state.lang === "en" ? "PLAYING · MUTED" : "ĐANG PHÁT · TẮT TIẾNG";
+          }
+        }
+      });
+
+      heroReelTile.addEventListener("mouseleave", function () {
+        reelHovering = false;
+        clearTimeout(reelResetTimer);
+        heroReelTile.classList.remove("is-reel-playing");
+        if (heroReelLabelEl) {
+          heroReelLabelEl.textContent = state.lang === "en" ? "REEL 2026 · HOVER TO PREVIEW" : "REEL 2026 · RÊ CHUỘT XEM NHANH";
+        }
+        heroReelVideo.pause();
+        reelResetTimer = setTimeout(function () {
+          if (reelHovering) return;
+          try { heroReelVideo.currentTime = 0; } catch (e) {}
+        }, 280);
       });
     }
 
