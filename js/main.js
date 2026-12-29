@@ -397,6 +397,10 @@
           : "— kể chuyện bằng ánh sáng, khung hình và nhịp cắt sắc gọn.";
     }
     if (aboutCvLabel) aboutCvLabel.textContent = lang === "en" ? "CV A4" : "CV A4";
+    const passDragHint = document.getElementById("pass-drag-hint");
+    if (passDragHint) {
+      passDragHint.textContent = lang === "en" ? "✥ DRAG PASS" : "✥ KÉO THẺ";
+    }
     if (servicesKicker) servicesKicker.textContent = lang === "en" ? "03 · WHAT I DO" : "03 · CHUYÊN MÔN";
     if (workKicker) workKicker.textContent = lang === "en" ? "02 · FEATURED WORK" : "02 · DỰ ÁN TIÊU BIỂU";
     if (expKicker) expKicker.textContent = lang === "en" ? "04 · JOURNEY" : "04 · HÀNH TRÌNH";
@@ -2021,57 +2025,306 @@
       });
     }
 
-    // Interactive 3D tilt, inner image parallax, cursor glare & scroll wipe reveal on Portrait
+    // Interactive Physics Lanyard Badge (Drag, Pull, Swing & Spring-Pendulum Bounce)
     if (els.portraitFrame) {
+      const card = els.portraitFrame;
+      const stage = document.getElementById("lanyard-stage");
+      const anchor = document.getElementById("lanyard-anchor");
+      const clasp = document.getElementById("lanyard-clasp");
+      const pathIds = [
+        "lanyard-text-path",
+        "lanyard-strap-shadow",
+        "lanyard-strap-outer",
+        "lanyard-strap-inner",
+        "lanyard-strap-stitch"
+      ];
+      const strapPaths = pathIds
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      const phys = {
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        rot: 0,
+        vrot: 0,
+        rx: 0,
+        ry: 0,
+        targetRx: 0,
+        targetRy: 0,
+        dragging: false,
+        pointerId: null,
+        grabOffsetX: 0,
+        grabOffsetY: 0,
+        lastClientX: 0,
+        lastClientY: 0,
+        lastTime: 0,
+        rafId: null
+      };
+
       if ("IntersectionObserver" in window) {
         const portraitObserver = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
-                els.portraitFrame.classList.add("is-portrait-revealed");
+                card.classList.add("is-portrait-revealed");
+                // Gentle welcoming swing when scrolling into view
+                phys.vx += 6.5;
+                phys.vrot -= 4.2;
+                startLoop();
                 portraitObserver.unobserve(entry.target);
               }
             });
           },
-          { threshold: 0.25 }
+          { threshold: 0.2 }
         );
-        portraitObserver.observe(els.portraitFrame);
+        portraitObserver.observe(card);
       } else {
-        els.portraitFrame.classList.add("is-portrait-revealed");
+        card.classList.add("is-portrait-revealed");
       }
 
-      if (canHover) {
-        els.portraitFrame.addEventListener("pointerenter", function () {
-          els.portraitFrame.classList.add("is-tilting");
-        });
-
-        els.portraitFrame.addEventListener("pointermove", function (e) {
-          const rect = els.portraitFrame.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / rect.width;
-          const relY = (e.clientY - rect.top) / rect.height;
-          const px = relX - 0.5;
-          const py = relY - 0.5;
-          const rx = (-py * 11).toFixed(2);
-          const ry = (px * 11).toFixed(2);
-          const imgTx = (-px * 12).toFixed(1) + "px";
-          const imgTy = (-py * 10).toFixed(1) + "px";
-
-          els.portraitFrame.classList.add("is-tilting");
-          els.portraitFrame.style.transform =
-            "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-5px)";
-          els.portraitFrame.style.setProperty("--img-tx", imgTx);
-          els.portraitFrame.style.setProperty("--img-ty", imgTy);
-          els.portraitFrame.style.setProperty("--glare-x", (relX * 100).toFixed(1) + "%");
-          els.portraitFrame.style.setProperty("--glare-y", (relY * 100).toFixed(1) + "%");
-        });
-
-        els.portraitFrame.addEventListener("pointerleave", function () {
-          els.portraitFrame.classList.remove("is-tilting");
-          els.portraitFrame.style.transform = "";
-          els.portraitFrame.style.setProperty("--img-tx", "0px");
-          els.portraitFrame.style.setProperty("--img-ty", "0px");
-        });
+      function getAnchorMetrics() {
+        if (!stage) return { ax: 185, ay: 18, restY: 76 };
+        const w = stage.clientWidth || 360;
+        const ax = w / 2;
+        const ay = anchor ? anchor.offsetTop + anchor.offsetHeight / 2 : 18;
+        const restY = card.offsetTop - 20;
+        return { ax: ax, ay: ay, restY: restY };
       }
+
+      function updateLanyardPaths() {
+        if (!strapPaths.length) return;
+        const m = getAnchorMetrics();
+        const ax = m.ax;
+        const ay = m.ay;
+        // Because transform-origin is 50% 0%, the clasp pivot translates exactly by (x, y)
+        const cx = ax + phys.x;
+        const cy = m.restY + phys.y;
+
+        const dx = cx - ax;
+        const dy = cy - ay;
+        const dist = Math.hypot(dx, dy);
+        const restLen = Math.max(54, m.restY - ay);
+
+        // Midpoint bends naturally: sags when pushed up (slack) + lags behind horizontal velocity
+        let mx = (ax + cx) * 0.5 - phys.vx * 1.15;
+        let my = (ay + cy) * 0.5 + Math.abs(phys.vx) * 0.35;
+
+        if (dist < restLen) {
+          const slack = Math.sqrt(Math.max(0, restLen * restLen - dist * dist));
+          const sideSign = dx >= 0 ? 1 : -1;
+          mx += sideSign * slack * 0.42;
+          my += slack * 0.48;
+        } else {
+          // Subtle catenary curve under slight tension
+          my += Math.min(18, Math.abs(dx) * 0.08);
+        }
+
+        const d =
+          "M " +
+          ax.toFixed(1) +
+          " " +
+          ay.toFixed(1) +
+          " Q " +
+          mx.toFixed(1) +
+          " " +
+          my.toFixed(1) +
+          " " +
+          cx.toFixed(1) +
+          " " +
+          cy.toFixed(1);
+
+        strapPaths.forEach(function (p) {
+          p.setAttribute("d", d);
+        });
+
+        // Articulate metal clasp to align smoothly with incoming ribbon angle
+        if (clasp) {
+          const strapAngle = Math.atan2(cx - mx, Math.max(12, cy - my)) * (180 / Math.PI);
+          const claspRel = Math.max(-42, Math.min(42, -strapAngle - phys.rot * 0.55));
+          clasp.style.transform = "rotate(" + claspRel.toFixed(1) + "deg)";
+        }
+      }
+
+      function applyCardTransform() {
+        card.style.transform =
+          "translate3d(" +
+          phys.x.toFixed(2) +
+          "px, " +
+          phys.y.toFixed(2) +
+          "px, 0) rotate(" +
+          phys.rot.toFixed(2) +
+          "deg) perspective(950px) rotateX(" +
+          phys.rx.toFixed(2) +
+          "deg) rotateY(" +
+          phys.ry.toFixed(2) +
+          "deg)";
+        updateLanyardPaths();
+      }
+
+      function softClamp(val, maxVal) {
+        if (Math.abs(val) <= maxVal) return val;
+        const sign = val > 0 ? 1 : -1;
+        const extra = Math.abs(val) - maxVal;
+        return sign * (maxVal + extra * 0.28);
+      }
+
+      function stepPhysics() {
+        if (!phys.dragging) {
+          // Elastic spring return + pendulum rotational coupling
+          const kPos = 0.085;
+          const dampPos = 0.84;
+          phys.vx = (phys.vx - phys.x * kPos) * dampPos;
+          phys.vy = (phys.vy - phys.y * kPos) * dampPos;
+          phys.x += phys.vx;
+          phys.y += phys.vy;
+
+          // Pendulum torque driven by horizontal acceleration & position
+          const targetRot = Math.max(-36, Math.min(36, -phys.x * 0.11 + phys.vx * 0.65));
+          phys.vrot = (phys.vrot + (targetRot - phys.rot) * 0.12) * 0.82;
+          phys.rot += phys.vrot;
+        } else {
+          // While dragging, swing smoothly with horizontal drag velocity & pull offset
+          const dragRot = Math.max(-38, Math.min(38, -phys.x * 0.075 + phys.vx * 0.72));
+          phys.rot += (dragRot - phys.rot) * 0.24;
+          phys.vx *= 0.8;
+          phys.vy *= 0.8;
+        }
+
+        // Smoothly interpolate subtle 3D hover/drag pitch & yaw
+        phys.rx += (phys.targetRx - phys.rx) * 0.16;
+        phys.ry += (phys.targetRy - phys.ry) * 0.16;
+
+        applyCardTransform();
+
+        const settled =
+          !phys.dragging &&
+          Math.abs(phys.x) < 0.06 &&
+          Math.abs(phys.y) < 0.06 &&
+          Math.abs(phys.vx) < 0.05 &&
+          Math.abs(phys.vy) < 0.05 &&
+          Math.abs(phys.rot) < 0.06 &&
+          Math.abs(phys.vrot) < 0.05 &&
+          Math.abs(phys.rx - phys.targetRx) < 0.05 &&
+          Math.abs(phys.ry - phys.targetRy) < 0.05;
+
+        if (settled) {
+          phys.x = 0;
+          phys.y = 0;
+          phys.rot = 0;
+          phys.rx = phys.targetRx;
+          phys.ry = phys.targetRy;
+          applyCardTransform();
+          phys.rafId = null;
+          return;
+        }
+
+        phys.rafId = requestAnimationFrame(stepPhysics);
+      }
+
+      function startLoop() {
+        if (!phys.rafId) {
+          phys.rafId = requestAnimationFrame(stepPhysics);
+        }
+      }
+
+      card.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (e.target.closest("a, button")) return;
+        e.preventDefault();
+
+        phys.dragging = true;
+        phys.pointerId = e.pointerId;
+        phys.grabOffsetX = e.clientX - phys.x;
+        phys.grabOffsetY = e.clientY - phys.y;
+        phys.lastClientX = e.clientX;
+        phys.lastClientY = e.clientY;
+        phys.lastTime = performance.now();
+        phys.vx = 0;
+        phys.vy = 0;
+
+        card.classList.add("is-dragging");
+        if (stage) stage.classList.add("is-dragging");
+        try {
+          card.setPointerCapture(e.pointerId);
+        } catch (err) {}
+        startLoop();
+      });
+
+      card.addEventListener("pointermove", function (e) {
+        const rect = card.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+        card.style.setProperty("--gx", (relX * 100).toFixed(1) + "%");
+        card.style.setProperty("--gy", (relY * 100).toFixed(1) + "%");
+
+        if (phys.dragging && e.pointerId === phys.pointerId) {
+          const now = performance.now();
+          const dt = Math.max(8, now - phys.lastTime);
+          const rawX = e.clientX - phys.grabOffsetX;
+          const rawY = e.clientY - phys.grabOffsetY;
+
+          const nextX = softClamp(rawX, 230);
+          const nextY = softClamp(Math.max(-90, rawY), 210);
+
+          phys.vx = ((e.clientX - phys.lastClientX) / dt) * 16;
+          phys.vy = ((e.clientY - phys.lastClientY) / dt) * 16;
+          phys.x = nextX;
+          phys.y = nextY;
+          phys.lastClientX = e.clientX;
+          phys.lastClientY = e.clientY;
+          phys.lastTime = now;
+
+          phys.targetRx = Math.max(-14, Math.min(14, -phys.vy * 0.6));
+          phys.targetRy = Math.max(-16, Math.min(16, phys.vx * 0.7));
+          startLoop();
+          return;
+        }
+
+        if (canHover) {
+          phys.targetRx = -(relY - 0.5) * 9;
+          phys.targetRy = (relX - 0.5) * 9;
+          startLoop();
+        }
+      });
+
+      function endDrag(e) {
+        if (!phys.dragging) return;
+        if (e && phys.pointerId !== null && e.pointerId !== phys.pointerId) return;
+        phys.dragging = false;
+        card.classList.remove("is-dragging");
+        if (stage) stage.classList.remove("is-dragging");
+        if (e && phys.pointerId !== null) {
+          try {
+            card.releasePointerCapture(phys.pointerId);
+          } catch (err) {}
+        }
+        phys.pointerId = null;
+        // Clamp release fling speed for natural bounce
+        phys.vx = Math.max(-34, Math.min(34, phys.vx * 1.15));
+        phys.vy = Math.max(-34, Math.min(34, phys.vy * 1.15));
+        phys.targetRx = 0;
+        phys.targetRy = 0;
+        startLoop();
+      }
+
+      card.addEventListener("pointerup", endDrag);
+      card.addEventListener("pointercancel", endDrag);
+
+      card.addEventListener("pointerleave", function () {
+        if (!phys.dragging) {
+          phys.targetRx = 0;
+          phys.targetRy = 0;
+          startLoop();
+        }
+      });
+
+      // Keep strap perfectly anchored on resize
+      window.addEventListener("resize", updateLanyardPaths, { passive: true });
+      requestAnimationFrame(updateLanyardPaths);
     }
   }
 

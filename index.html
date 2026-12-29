@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=JetBrains+Mono:wght@500;600;700&family=Shantell+Sans:ital,wght@1,700;1,800&display=swap" rel="stylesheet" />
 
   <style>.site-intro{position:fixed;inset:0;z-index:9999;}.intro-curtain{width:100%;height:100%;background-color:#09090b;}</style>
-  <link rel="stylesheet" href="css/style.css?v=20261229c" />
+  <link rel="stylesheet" href="css/style.css?v=20261229d" />
   <noscript><style>#site-intro{display:none!important;}</style></noscript>
 
   <script>
@@ -293,29 +293,58 @@
             <dl class="stats-mosaic" id="hero-stats" aria-label="Số liệu nổi bật"></dl>
           </div>
 
-          <!-- Right (5 cols): Backstage Studio Press-Pass ID Card (Replaces Polaroid clone!) -->
+          <!-- Right (5 cols): Interactive Physics Lanyard Studio Pass Card -->
           <div class="studio-pass-col reveal">
-            <figure class="portrait-frame studio-pass" id="portrait-frame">
-              <div class="pass-lanyard-slot" aria-hidden="true"></div>
-              <div class="pass-top-bar">
-                <span class="mono-meta">STUDIO PASS · 2026</span>
-                <span class="pass-pink-dot" aria-hidden="true"></span>
+            <div class="lanyard-stage" id="lanyard-stage">
+              <!-- Top Retractable Anchor Reel -->
+              <div class="lanyard-anchor" id="lanyard-anchor" aria-hidden="true">
+                <span class="lanyard-anchor-ring"></span>
+                <span class="lanyard-anchor-pin"></span>
               </div>
-              <div class="portrait-media pass-media">
-                <img id="hero-avatar" src="assets/avatar.jpg" alt="Hình ảnh đại diện Nguyễn Như Tường — Tường Media" width="960" height="958" />
-                <span class="pf-glare" aria-hidden="true"></span>
-              </div>
-              <figcaption class="portrait-caption pass-caption">
-                <span class="mono-meta portrait-email" id="portrait-handle">nguyennhutuong7890@gmail.com</span>
-                <span class="mono-meta portrait-role" id="portrait-role">Photographer / Videographer</span>
-              </figcaption>
-              <div class="pass-footer-row">
-                <span class="pass-barcode" aria-hidden="true"></span>
-                <a href="cv.html" class="pass-cv-btn" id="about-cv-btn">
-                  <span id="about-cv-label">CV A4</span> ↗
-                </a>
-              </div>
-            </figure>
+
+              <!-- Dynamic Bending Woven Lanyard Ribbon (SVG updates every frame) -->
+              <svg class="lanyard-svg" id="lanyard-svg" aria-hidden="true">
+                <defs>
+                  <path id="lanyard-text-path" d="M 185 18 Q 185 60 185 102" />
+                </defs>
+                <path class="lanyard-strap-shadow" id="lanyard-strap-shadow" d="M 185 18 Q 185 60 185 102" />
+                <path class="lanyard-strap-outer" id="lanyard-strap-outer" d="M 185 18 Q 185 60 185 102" />
+                <path class="lanyard-strap-inner" id="lanyard-strap-inner" d="M 185 18 Q 185 60 185 102" />
+                <path class="lanyard-strap-stitch" id="lanyard-strap-stitch" d="M 185 18 Q 185 60 185 102" />
+                <text class="lanyard-strap-text" dy="3.5">
+                  <textPath href="#lanyard-text-path" startOffset="50%" text-anchor="middle">TƯỜNG MEDIA ★ STUDIO PASS ★ TƯỜNG MEDIA ★ STUDIO PASS ★</textPath>
+                </text>
+              </svg>
+
+              <figure class="portrait-frame studio-pass" id="portrait-frame" aria-label="Thẻ Studio Pass có thể kéo thả">
+                <!-- Articulated Metallic Swivel Clasp -->
+                <div class="lanyard-clasp" id="lanyard-clasp" aria-hidden="true">
+                  <span class="clasp-loop"></span>
+                  <span class="clasp-neck"></span>
+                  <span class="clasp-hook"></span>
+                </div>
+
+                <div class="pass-lanyard-slot" aria-hidden="true"></div>
+                <div class="pass-top-bar">
+                  <span class="mono-meta">STUDIO PASS · 2026</span>
+                  <span class="pass-drag-hint mono-meta" id="pass-drag-hint">✥ KÉO THẺ</span>
+                </div>
+                <div class="portrait-media pass-media">
+                  <img id="hero-avatar" src="assets/avatar.jpg" alt="Hình ảnh đại diện Nguyễn Như Tường — Tường Media" width="960" height="958" draggable="false" />
+                  <span class="pf-glare" aria-hidden="true"></span>
+                </div>
+                <figcaption class="portrait-caption pass-caption">
+                  <span class="mono-meta portrait-email" id="portrait-handle">nguyennhutuong7890@gmail.com</span>
+                  <span class="mono-meta portrait-role" id="portrait-role">Photographer / Videographer</span>
+                </figcaption>
+                <div class="pass-footer-row">
+                  <span class="pass-barcode" aria-hidden="true"></span>
+                  <a href="cv.html" class="pass-cv-btn" id="about-cv-btn" draggable="false">
+                    <span id="about-cv-label">CV A4</span> ↗
+                  </a>
+                </div>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -634,6 +663,6 @@
 
   <!-- Scripts -->
   <script src="js/portfolio-config.js?v=20261229a"></script>
-  <script src="js/main.js?v=20261229b"></script>
+  <script src="js/main.js?v=20261229c"></script>
 </body>
 </html>
