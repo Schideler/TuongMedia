@@ -21,6 +21,11 @@
   --line: rgba(67, 70, 217, 0.16);
   --line-strong: rgba(67, 70, 217, 0.34);
 
+  --gd-stroke: #4346d9;
+  --gd-accent: #fff699;
+  --gd-surface: #ffffff;
+  --gd-dot: rgba(67, 70, 217, 0.11);
+
   --dark-bg: #4346d9;
   --dark-surface: #3639c2;
   --dark-border: rgba(255, 255, 255, 0.22);
@@ -53,6 +58,11 @@
   --indigo-soft: #242866;
   --line: rgba(255, 246, 153, 0.16);
   --line-strong: rgba(255, 246, 153, 0.34);
+
+  --gd-stroke: #fff699;
+  --gd-accent: #2c2fa3;
+  --gd-surface: #16183b;
+  --gd-dot: rgba(255, 246, 153, 0.09);
   --dark-bg: #0f112c;
   --dark-surface: #191c45;
   --dark-border: rgba(255, 255, 255, 0.16);
@@ -576,7 +586,10 @@ button { cursor: pointer; }
 
 .hero-bento-band {
   position: relative;
-  background: var(--butter);
+  overflow: clip;
+  background-color: var(--butter);
+  background-image: radial-gradient(var(--gd-dot) 1.35px, transparent 1.35px);
+  background-size: 28px 28px;
   color: var(--ink);
   padding: clamp(26px, 3.6vw, 44px) 0 clamp(68px, 7.5vw, 96px);
 }
@@ -1205,6 +1218,8 @@ button { cursor: pointer; }
    ========================================================================== */
 
 .paper-band {
+  position: relative;
+  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   padding: clamp(56px, 6.5vw, 90px) 0;
@@ -1651,7 +1666,10 @@ button { cursor: pointer; }
 
 .dark-work-band {
   position: relative;
-  background: var(--dark-bg);
+  overflow: clip;
+  background-color: var(--dark-bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+  background-size: 30px 30px;
   color: var(--dark-text);
   padding: clamp(64px, 7.5vw, 96px) 0;
 }
@@ -2337,7 +2355,10 @@ button { cursor: pointer; }
 
 .dark-climax-band {
   position: relative;
-  background: var(--butter);
+  overflow: clip;
+  background-color: var(--butter);
+  background-image: radial-gradient(var(--gd-dot) 1.35px, transparent 1.35px);
+  background-size: 28px 28px;
   color: var(--ink);
   padding-top: clamp(64px, 7vw, 96px);
 }
@@ -2829,6 +2850,209 @@ button { cursor: pointer; }
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ==========================================================================
+   GRAPHIC DESIGN PERIMETER ARTBOARD ELEMENTS (Strict 3-Color Mindaro Palette)
+   ========================================================================== */
+
+.hero-bento-band > .container,
+.paper-band > .container,
+.dark-work-band > .container,
+.dark-climax-band > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.gd-artboard-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  color: var(--gd-stroke);
+}
+
+.gd-artboard-layer--on-indigo {
+  color: #fff699;
+}
+
+.gd-decor {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.gd-decor .gd-accent { fill: var(--gd-accent); }
+.gd-decor .gd-surface { fill: var(--gd-surface); }
+.gd-decor .gd-work-fill { fill: #fff699; }
+
+/* Band 1 — Hero Perimeter */
+.gd-hero-bezier {
+  top: 210px;
+  left: max(6px, calc(50% - 772px));
+  width: clamp(134px, 11.5vw, 178px);
+  height: auto;
+  opacity: 0.82;
+  animation: gd-float-a 8s ease-in-out infinite;
+}
+
+.gd-hero-swatch {
+  top: 56px;
+  right: max(18px, calc(50% - 690px));
+  width: clamp(92px, 8.2vw, 122px);
+  height: auto;
+  opacity: 0.9;
+  animation: gd-float-b 9s ease-in-out infinite;
+}
+
+.gd-hero-crop {
+  bottom: 34px;
+  left: max(14px, calc(50% - 735px));
+  width: 78px;
+  height: auto;
+  opacity: 0.62;
+}
+
+/* Band 2 — About Perimeter (Open Top-Right Pocket + Left Ruler) */
+.gd-about-type {
+  top: 50px;
+  right: max(22px, calc(50% - 610px));
+  width: clamp(130px, 11vw, 164px);
+  height: auto;
+  opacity: 0.78;
+  animation: gd-float-a 8.5s ease-in-out infinite;
+}
+
+.gd-about-ruler {
+  bottom: 58px;
+  left: max(10px, calc(50% - 745px));
+  width: 58px;
+  height: auto;
+  opacity: 0.7;
+  animation: gd-float-b 10s ease-in-out infinite;
+}
+
+/* Band 3 — Selected Works (On Royal Indigo) */
+.gd-work-frame {
+  top: 28px;
+  left: max(10px, calc(50% - 765px));
+  width: clamp(130px, 11vw, 164px);
+  height: auto;
+  opacity: 0.6;
+  animation: gd-float-b 9.5s ease-in-out infinite;
+}
+
+.gd-work-aperture {
+  bottom: 28px;
+  right: max(16px, calc(50% - 735px));
+  width: clamp(100px, 8.6vw, 128px);
+  height: auto;
+  opacity: 0.64;
+  animation: gd-spin-gentle 24s linear infinite;
+}
+
+/* Band 4 — Services Perimeter */
+.gd-services-layers {
+  top: 38px;
+  left: max(10px, calc(50% - 755px));
+  width: clamp(104px, 8.8vw, 132px);
+  height: auto;
+  opacity: 0.72;
+  animation: gd-float-a 8s ease-in-out infinite;
+}
+
+.gd-services-eyedropper {
+  bottom: 34px;
+  right: max(16px, calc(50% - 745px));
+  width: clamp(92px, 8vw, 116px);
+  height: auto;
+  opacity: 0.76;
+  animation: gd-float-b 9s ease-in-out infinite;
+}
+
+/* Band 5 — Experience Perimeter (Golden Ratio in Spacious Bottom-Right) */
+.gd-exp-golden {
+  bottom: 64px;
+  right: max(28px, calc(50% - 610px));
+  width: clamp(132px, 11vw, 160px);
+  height: auto;
+  opacity: 0.76;
+  animation: gd-float-a 9.2s ease-in-out infinite;
+}
+
+.gd-exp-reg {
+  top: 40px;
+  left: max(12px, calc(50% - 745px));
+  width: 82px;
+  height: auto;
+  opacity: 0.54;
+  animation: gd-spin-gentle 28s linear infinite reverse;
+}
+
+/* Band 6 — Contact Perimeter (Cursor Tag + CMYK Print Strip) */
+.gd-contact-cursor {
+  top: 40px;
+  right: max(22px, calc(50% - 735px));
+  width: clamp(134px, 11.2vw, 172px);
+  height: auto;
+  opacity: 0.88;
+  animation: gd-float-b 7.8s ease-in-out infinite;
+}
+
+.gd-contact-cmyk {
+  bottom: 118px;
+  left: max(14px, calc(50% - 755px));
+  width: 138px;
+  height: auto;
+  opacity: 0.78;
+  animation: gd-float-a 8.8s ease-in-out infinite;
+}
+
+[data-theme="dark"] .gd-decor {
+  opacity: 0.6;
+}
+
+@keyframes gd-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(2deg); }
+}
+
+@keyframes gd-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(4deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-2deg); }
+}
+
+@keyframes gd-spin-gentle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Keep margins completely clear on narrower screens so content never overlaps */
+@media (max-width: 1260px) {
+  .gd-hero-bezier,
+  .gd-about-ruler,
+  .gd-work-frame,
+  .gd-services-layers,
+  .gd-services-eyedropper,
+  .gd-exp-reg,
+  .gd-contact-cmyk {
+    opacity: 0.36;
+  }
+}
+
+@media (max-width: 960px) {
+  .gd-decor { display: none; }
+  .gd-hero-swatch,
+  .gd-about-type,
+  .gd-work-aperture,
+  .gd-exp-golden {
+    display: block;
+    opacity: 0.28;
+    transform: scale(0.76);
+  }
 }
 
 /* ==========================================================================
