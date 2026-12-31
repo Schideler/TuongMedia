@@ -313,7 +313,7 @@
       els.brandMark.textContent = p.brandMark;
     }
     if (els.brandName) {
-      els.brandName.textContent = "TM";
+      els.brandName.textContent = lang === "en" ? "Tuong Media" : "Tường Media";
     }
     const headerCtaLabel = document.getElementById("header-cta-label");
     if (headerCtaLabel) {
@@ -385,9 +385,9 @@
     const servicesKicker = document.getElementById("services-kicker");
     const workKicker = document.getElementById("work-kicker");
     const expKicker = document.getElementById("exp-kicker");
-    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "// 01 · ABOUT ME" : "// 01 · VỀ BẢN THÂN";
+    if (aboutKicker) aboutKicker.textContent = lang === "en" ? "01 · ABOUT ME" : "01 · VỀ BẢN THÂN";
     if (aboutLead) aboutLead.textContent = lang === "en" ? "Hello, I'm" : "Xin chào, tôi là";
-    if (aboutName) aboutName.innerHTML = (lang === "en" ? "Nhu Tuong" : "Như Tường") + '<span class="full-stop">.</span>';
+    if (aboutName) aboutName.textContent = lang === "en" ? "Nhu Tuong" : "Như Tường";
     if (aboutTail) {
       aboutTail.textContent =
         lang === "en"
@@ -399,9 +399,9 @@
     if (passDragHint) {
       passDragHint.textContent = lang === "en" ? "✥ DRAG PASS" : "✥ KÉO THẺ";
     }
-    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "// 03 · SERVICES" : "// 03 · CHUYÊN MÔN";
-    if (workKicker) workKicker.textContent = lang === "en" ? "// 02 · SELECTED WORKS" : "// 02 · DỰ ÁN TIÊU BIỂU";
-    if (expKicker) expKicker.textContent = lang === "en" ? "// 04 · EXPERIENCE" : "// 04 · KINH NGHIỆM";
+    if (servicesKicker) servicesKicker.textContent = lang === "en" ? "03 · SERVICES" : "03 · CHUYÊN MÔN";
+    if (workKicker) workKicker.textContent = lang === "en" ? "02 · SELECTED WORKS" : "02 · DỰ ÁN TIÊU BIỂU";
+    if (expKicker) expKicker.textContent = lang === "en" ? "04 · EXPERIENCE" : "04 · KINH NGHIỆM";
 
     if (isSafeUrl(p.cvUrl)) {
       els.heroCvLink.href = p.cvUrl;
@@ -1209,10 +1209,9 @@
 
     const climaxL1 = document.getElementById("climax-line-1");
     const climaxMarker = document.getElementById("climax-marker");
-    if (climaxL1) climaxL1.textContent = lang === "en" ? "LET'S BUILD" : "CÙNG TẠO NÊN";
+    if (climaxL1) climaxL1.textContent = lang === "en" ? "Start your" : "Cùng bắt đầu";
     if (climaxMarker) {
-      climaxMarker.innerHTML =
-        (lang === "en" ? "SOMETHING REAL" : "SẢN PHẨM ĐÁNG NHỚ") + '<span class="full-stop">.</span>';
+      climaxMarker.textContent = lang === "en" ? "next project" : "dự án tiếp theo";
     }
     els.contactLead.textContent = ui.lead;
     els.emailLabel.textContent = ui.emailLabel;
