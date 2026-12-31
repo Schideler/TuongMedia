@@ -187,8 +187,8 @@ button { cursor: pointer; }
   transition: transform 640ms cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.site-intro.is-leaving .intro-curtain,
-.site-intro.is-leaving .intro-blade {
+.site-intro.is-exiting .intro-curtain,
+.site-intro.is-exiting .intro-blade {
   transform: translateY(-104%);
 }
 
@@ -245,11 +245,17 @@ button { cursor: pointer; }
 .intro-flash-wrap { min-height: 22px; }
 
 .intro-flash-word {
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: var(--dark-muted);
+  color: var(--lime);
+  transition: transform 110ms var(--ease), opacity 110ms var(--ease);
+}
+
+.intro-flash-word.is-pulse {
+  transform: scale(1.1);
 }
 
 .intro-brand-box {
@@ -266,8 +272,8 @@ button { cursor: pointer; }
   z-index: 3;
 }
 
-.site-intro.is-brand-reveal .intro-wipe-block {
-  animation: intro-wipe-sweep 760ms cubic-bezier(0.77, 0, 0.175, 1) forwards;
+.site-intro.is-playing .intro-wipe-block {
+  animation: intro-wipe-sweep 760ms cubic-bezier(0.77, 0, 0.175, 1) 700ms forwards;
 }
 
 @keyframes intro-wipe-sweep {
@@ -294,10 +300,10 @@ button { cursor: pointer; }
   letter-spacing: -0.04em;
   opacity: 0;
   transform: translateY(22%);
-  transition: opacity 280ms var(--ease) 280ms, transform 560ms var(--ease) 280ms;
+  transition: opacity 260ms var(--ease) 1020ms, transform 540ms var(--ease) 1020ms;
 }
 
-.site-intro.is-brand-reveal .intro-wordmark {
+.site-intro.is-playing .intro-wordmark {
   opacity: 1;
   transform: translateY(0);
 }
@@ -312,10 +318,14 @@ button { cursor: pointer; }
   letter-spacing: 0.16em;
   color: var(--dark-muted);
   opacity: 0;
-  transition: opacity 420ms var(--ease) 560ms;
+  transform: translateY(8px);
+  transition: opacity 420ms var(--ease) 1360ms, transform 420ms var(--ease) 1360ms;
 }
 
-.site-intro.is-brand-reveal .intro-sub { opacity: 1; }
+.site-intro.is-playing .intro-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .intro-progress-track {
   flex: 1;
