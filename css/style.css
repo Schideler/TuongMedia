@@ -649,13 +649,21 @@ button { cursor: pointer; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px clamp(12px, 1.8vw, 22px);
+  gap: 6px clamp(12px, 1.8vw, 22px);
   font-family: var(--font-sans);
   font-weight: 900;
   font-size: clamp(3rem, 7.6vw, 6.2rem);
-  line-height: 0.96;
+  line-height: 1.06;
   letter-spacing: -0.045em;
   text-transform: uppercase;
+  padding-top: 0.14em;
+  cursor: pointer;
+}
+
+.mt-outline,
+.mt-solid {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .mt-outline {
@@ -667,8 +675,50 @@ button { cursor: pointer; }
   color: var(--ink-deep);
 }
 
-/* On light cream paper, give the lime full-stop a crisp ink highlight box or deep outline */
-.hero-masthead .full-stop,
+/* Kinetic Letter-Drop Effect (Hero Only — Plays Right After Intro Exits) */
+.drop-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, -0.78em, 0) rotate(-6deg);
+  will-change: transform, opacity;
+  transition: transform 240ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.masthead-title.is-dropped .drop-char {
+  animation: hero-char-drop 660ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+  animation-delay: calc(var(--char-i, 0) * 52ms);
+}
+
+.masthead-title.is-drop-ready .drop-char {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.masthead-title.is-drop-ready .drop-char:hover {
+  transform: translate3d(0, -0.1em, 0) rotate(-3deg);
+  color: var(--lime);
+  -webkit-text-stroke-color: var(--ink-deep);
+}
+
+@keyframes hero-char-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -0.82em, 0) rotate(-7deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 0.07em, 0) rotate(2deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -0.025em, 0) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
 .paper-band .full-stop {
   display: inline-block;
   color: #1a1b19;

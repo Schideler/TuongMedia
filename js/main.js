@@ -335,16 +335,12 @@
       els.articleModalClose.setAttribute("aria-label", ui.modalCloseLabel);
     }
 
-    // Neo-Swiss Paper Bento Hero
-    if (els.heroWordmarkTop) {
-      els.heroWordmarkTop.textContent = lang === "en" ? "TUONG" : "TƯỜNG";
-    }
+    // Neo-Swiss Paper Bento Hero (split letters for kinetic drop — Hero only, no dot)
+    const topWord = lang === "en" ? "TUONG" : "TƯỜNG";
+    const bottomWord = "MEDIA";
+    renderHeroDropWordmark(topWord, bottomWord);
     if (els.heroWordmarkBottom) {
       els.heroWordmarkBottom.textContent = lang === "en" ? "// LATEST RECAP · 2–3/11/2026" : "// RECAP MỚI NHẤT · 2–3/11/2026";
-    }
-    const heroMarkerWord = document.getElementById("hero-marker-word");
-    if (heroMarkerWord) {
-      heroMarkerWord.innerHTML = 'MEDIA<span class="full-stop">.</span>';
     }
     const heroReelLabel = document.getElementById("hero-reel-label");
     if (heroReelLabel) {
@@ -450,6 +446,45 @@
     if (state.activeModalArticleId) {
       openArticleModal(state.activeModalArticleId, false);
     }
+  }
+
+  let heroDropTimer = null;
+
+  function renderHeroDropWordmark(topText, bottomText) {
+    const heroMarkerWord = document.getElementById("hero-marker-word");
+    let charIndex = 0;
+
+    function fillChars(target, text) {
+      if (!target) return;
+      target.textContent = "";
+      Array.from(text).forEach(function (ch) {
+        const span = createEl("span", "drop-char", ch);
+        span.style.setProperty("--char-i", String(charIndex));
+        charIndex += 1;
+        target.appendChild(span);
+      });
+    }
+
+    fillChars(els.heroWordmarkTop, topText);
+    fillChars(heroMarkerWord, bottomText);
+
+    if (els.heroTitle && !document.body.classList.contains("intro-active")) {
+      triggerHeroLetterDrop();
+    }
+  }
+
+  function triggerHeroLetterDrop() {
+    if (!els.heroTitle) return;
+    clearTimeout(heroDropTimer);
+    els.heroTitle.classList.remove("is-dropped", "is-drop-ready");
+    void els.heroTitle.offsetWidth;
+    els.heroTitle.classList.add("is-dropped");
+    const count = els.heroTitle.querySelectorAll(".drop-char").length;
+    heroDropTimer = setTimeout(function () {
+      if (!els.heroTitle) return;
+      els.heroTitle.classList.remove("is-dropped");
+      els.heroTitle.classList.add("is-drop-ready");
+    }, count * 52 + 720);
   }
 
   function renderHeroStickers() {
@@ -2614,6 +2649,10 @@
       document.body.classList.remove("intro-active");
       els.siteIntro.classList.add("is-exiting");
 
+      // Fire Hero letter-drop right as the intro curtain lifts so the user sees every letter fall cleanly
+      const dropDelayId = setTimeout(triggerHeroLetterDrop, 260);
+      introRuntime.timers.push(dropDelayId);
+
       const finishId = setTimeout(function () {
         els.siteIntro.hidden = true;
         els.siteIntro.classList.remove("is-playing", "is-exiting");
@@ -2631,6 +2670,10 @@
         (config.marquee && config.marquee[state.lang] && config.marquee[state.lang].length)
           ? config.marquee[state.lang].slice(0, 4)
           : ["Photography", "Videography", "UX UI Design", "Video Editor"];
+
+      if (els.heroTitle) {
+        els.heroTitle.classList.remove("is-dropped", "is-drop-ready");
+      }
 
       if (els.introSkip) {
         els.introSkip.textContent = state.lang === "en" ? "Skip →" : "Bỏ qua →";
@@ -2730,6 +2773,10 @@
         }
         document.addEventListener("visibilitychange", onVisible);
       }
+    }
+
+    if (els.heroTitle) {
+      els.heroTitle.addEventListener("click", triggerHeroLetterDrop);
     }
 
     if (els.introSkip) {
