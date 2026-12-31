@@ -21,9 +21,6 @@
   --line: rgba(67, 70, 217, 0.16);
   --line-strong: rgba(67, 70, 217, 0.34);
 
-  --gd-stroke: #4346d9;
-  --gd-dot: rgba(67, 70, 217, 0.11);
-
   --dark-bg: #4346d9;
   --dark-surface: #3639c2;
   --dark-border: rgba(255, 255, 255, 0.22);
@@ -56,9 +53,6 @@
   --indigo-soft: #242866;
   --line: rgba(255, 246, 153, 0.16);
   --line-strong: rgba(255, 246, 153, 0.34);
-
-  --gd-stroke: #fff699;
-  --gd-dot: rgba(255, 246, 153, 0.09);
   --dark-bg: #0f112c;
   --dark-surface: #191c45;
   --dark-border: rgba(255, 255, 255, 0.16);
@@ -582,10 +576,7 @@ button { cursor: pointer; }
 
 .hero-bento-band {
   position: relative;
-  overflow: clip;
-  background-color: var(--butter);
-  background-image: radial-gradient(var(--gd-dot) 1.35px, transparent 1.35px);
-  background-size: 28px 28px;
+  background: var(--butter);
   color: var(--ink);
   padding: clamp(26px, 3.6vw, 44px) 0 clamp(68px, 7.5vw, 96px);
 }
@@ -1214,8 +1205,6 @@ button { cursor: pointer; }
    ========================================================================== */
 
 .paper-band {
-  position: relative;
-  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   padding: clamp(56px, 6.5vw, 90px) 0;
@@ -1662,10 +1651,7 @@ button { cursor: pointer; }
 
 .dark-work-band {
   position: relative;
-  overflow: clip;
-  background-color: var(--dark-bg);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
-  background-size: 30px 30px;
+  background: var(--dark-bg);
   color: var(--dark-text);
   padding: clamp(64px, 7.5vw, 96px) 0;
 }
@@ -2351,10 +2337,7 @@ button { cursor: pointer; }
 
 .dark-climax-band {
   position: relative;
-  overflow: clip;
-  background-color: var(--butter);
-  background-image: radial-gradient(var(--gd-dot) 1.35px, transparent 1.35px);
-  background-size: 28px 28px;
+  background: var(--butter);
   color: var(--ink);
   padding-top: clamp(64px, 7vw, 96px);
 }
@@ -2389,19 +2372,6 @@ button { cursor: pointer; }
 .climax-accent { color: var(--indigo); }
 
 [data-theme="dark"] .climax-accent { color: #fff699; }
-
-.climax-mark-num {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #4346d9;
-  color: #fff699;
-  display: inline-grid;
-  place-items: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-  flex-shrink: 0;
-}
 
 .contact-dock-grid {
   display: grid;
@@ -2849,194 +2819,92 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
-   GRAPHIC DESIGN PERIMETER ARTBOARD ELEMENTS (Strict 3-Color Mindaro Palette)
+   RESTRAINED IN-FLOW GRAPHIC DESIGN ACCENTS (3 Intentional Grid Touches Only)
    ========================================================================== */
 
-.hero-bento-band > .container,
-.paper-band > .container,
-.dark-work-band > .container,
-.dark-climax-band > .container {
-  position: relative;
-  z-index: 2;
+.hero-graphic-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--indigo-deep);
+  opacity: 0.88;
 }
 
-.gd-artboard-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-  color: var(--gd-stroke);
+.lockup-globe,
+.lockup-stripes {
+  display: block;
+  flex-shrink: 0;
 }
 
-.gd-artboard-layer--on-indigo {
+.lockup-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--indigo-deep);
+}
+
+.colophon-card {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--indigo-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colophon-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.colophon-globe {
+  display: block;
+  flex-shrink: 0;
+}
+
+.colophon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.colophon-title {
+  color: var(--indigo-deep);
+  font-size: 10.5px;
+}
+
+.colophon-sub {
+  color: var(--muted);
+  font-size: 9.5px;
+}
+
+.colophon-bar {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  opacity: 0.78;
+}
+
+.climax-emblem {
+  color: var(--indigo-deep);
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .hero-graphic-lockup,
+[data-theme="dark"] .lockup-code,
+[data-theme="dark"] .colophon-card,
+[data-theme="dark"] .colophon-title,
+[data-theme="dark"] .climax-emblem {
   color: #fff699;
 }
 
-.gd-decor {
-  position: absolute;
-  display: block;
-  overflow: visible;
-  opacity: 0.72;
-  will-change: transform;
-}
-
-/* Band 1 — Hero Perimeter (Twin Globes, Vertical Orbits & [001] Hazard Stripes) */
-.gd-hero-dualglobe {
-  top: 58px;
-  right: max(18px, calc(50% - 715px));
-  width: clamp(134px, 11.5vw, 174px);
-  height: auto;
-  opacity: 0.88;
-  animation: gd-float-b 9s ease-in-out infinite;
-}
-
-.gd-hero-orbital {
-  top: 196px;
-  left: max(8px, calc(50% - 755px));
-  width: clamp(68px, 6.2vw, 94px);
-  height: auto;
-  opacity: 0.78;
-  animation: gd-float-a 8.5s ease-in-out infinite;
-}
-
-.gd-hero-stripes {
-  bottom: 36px;
-  left: max(14px, calc(50% - 745px));
-  width: clamp(148px, 13vw, 190px);
-  height: auto;
-  opacity: 0.76;
-}
-
-/* Band 2 — About Perimeter (Viewfinder Wireframe Globe Tag + Tapered Halftone) */
-.gd-about-globe-tag {
-  top: 48px;
-  right: max(22px, calc(50% - 615px));
-  width: clamp(150px, 12.8vw, 188px);
-  height: auto;
-  opacity: 0.82;
-  animation: gd-float-a 9.2s ease-in-out infinite;
-}
-
-.gd-about-halftone {
-  bottom: 54px;
-  left: max(10px, calc(50% - 755px));
-  width: clamp(62px, 5.6vw, 84px);
-  height: auto;
-  opacity: 0.72;
-}
-
-/* Band 3 — Selected Works (On Royal Indigo: Chevrons + Y2K Stars & Phase Totem) */
-.gd-work-chevrons {
-  top: 26px;
-  left: max(12px, calc(50% - 755px));
-  width: clamp(124px, 10.6vw, 156px);
-  height: auto;
-  opacity: 0.68;
-  animation: gd-float-b 9.5s ease-in-out infinite;
-}
-
-.gd-work-y2k {
-  bottom: 24px;
-  right: max(16px, calc(50% - 745px));
-  width: clamp(104px, 9vw, 134px);
-  height: auto;
-  opacity: 0.76;
-  animation: gd-float-a 8.2s ease-in-out infinite;
-}
-
-/* Band 4 — Services Perimeter (Checkerboard + Arrows & Geometric Totem) */
-.gd-services-checker {
-  top: 34px;
-  left: max(12px, calc(50% - 755px));
-  width: clamp(114px, 9.8vw, 144px);
-  height: auto;
-  opacity: 0.74;
-}
-
-.gd-services-totem {
-  bottom: 34px;
-  right: max(14px, calc(50% - 750px));
-  width: clamp(68px, 6vw, 88px);
-  height: auto;
-  opacity: 0.76;
-  animation: gd-float-b 9s ease-in-out infinite;
-}
-
-/* Band 5 — Experience Perimeter (Streetwear Worldwide Spec Stamp + Plus Matrix) */
-.gd-exp-specbadge {
-  bottom: 62px;
-  right: max(24px, calc(50% - 610px));
-  width: clamp(168px, 14.2vw, 214px);
-  height: auto;
-  opacity: 0.84;
-  animation: gd-float-a 9.4s ease-in-out infinite;
-}
-
-.gd-exp-crossgrid {
-  top: 42px;
-  left: max(12px, calc(50% - 750px));
-  width: clamp(88px, 7.6vw, 112px);
-  height: auto;
-  opacity: 0.66;
-}
-
-/* Band 6 — Contact Perimeter (Striped Capsule + Star & High-Density Barcode) */
-.gd-contact-capsule {
-  top: 40px;
-  right: max(20px, calc(50% - 740px));
-  width: clamp(154px, 13vw, 198px);
-  height: auto;
-  opacity: 0.88;
-  animation: gd-float-b 8s ease-in-out infinite;
-}
-
-.gd-contact-barcode {
-  bottom: 112px;
-  left: max(14px, calc(50% - 755px));
-  width: clamp(154px, 13vw, 196px);
-  height: auto;
-  opacity: 0.82;
-}
-
-[data-theme="dark"] .gd-decor {
-  opacity: 0.66;
-}
-
-@keyframes gd-float-a {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -7px, 0); }
-}
-
-@keyframes gd-float-b {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, 7px, 0); }
-}
-
-/* Keep margins completely clear on narrower screens so content never overlaps */
-@media (max-width: 1260px) {
-  .gd-hero-orbital,
-  .gd-hero-stripes,
-  .gd-about-halftone,
-  .gd-work-chevrons,
-  .gd-services-checker,
-  .gd-services-totem,
-  .gd-exp-crossgrid,
-  .gd-contact-barcode {
-    opacity: 0.34;
-  }
-}
-
-@media (max-width: 960px) {
-  .gd-decor { display: none; }
-  .gd-hero-dualglobe,
-  .gd-about-globe-tag,
-  .gd-work-y2k,
-  .gd-exp-specbadge {
-    display: block;
-    opacity: 0.26;
-    transform: scale(0.76);
-  }
+@media (max-width: 640px) {
+  .climax-emblem { display: none; }
 }
 
 /* ==========================================================================
